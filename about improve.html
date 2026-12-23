@@ -1,0 +1,4783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | DUNHUANG</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================================
+   GLOBAL
+================================ */
+
+:root {
+  --dark: #171c19;
+  --forest: #26342e;
+  --paper: #f5f0e6;
+  --gold: #d8b47c;
+  --red: #b44c2b;
+  --ink: #292723;
+  --muted: #706a60;
+  --nav-height: 90px;
+
+  --title-font: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  --body-font: 'DM Sans', 'Noto Sans SC', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 15px);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body-font);
+  line-height: 1.8;
+  overflow-x: hidden;
+  padding-top: var(--nav-height);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* ================================
+   UNIFIED NAVIGATION
+================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 90px;
+  z-index: 9999;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 25px;
+
+  padding: 15px 4%;
+
+  background: rgba(23, 28, 25, 0.97);
+  backdrop-filter: blur(12px);
+  color: white;
+
+  border-bottom: 1px solid rgba(216,180,124,.3);
+  box-shadow: 0 5px 25px rgba(0,0,0,.15);
+}
+
+/* LOGO */
+
+.logo {
+  font-family: var(--title-font);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+/* CENTER NAVIGATION */
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transition: color .3s;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a.active {
+  color: var(--gold);
+}
+
+/* RIGHT ACTIONS */
+
+.nav-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-switcher {
+  display: flex;
+  gap: 5px;
+}
+
+.language-switcher button,
+.senior-button {
+  min-height: 44px;
+  padding: 8px 12px;
+
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.5);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.senior-button {
+  border-color: var(--gold);
+  border-radius: 5px;
+}
+
+.language-switcher button.active,
+.language-switcher button:hover,
+.senior-button.active,
+.senior-button:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* ================================
+   HERO
+================================ */
+
+.about-hero {
+  position: relative;
+  min-height: 490px;
+  padding: 100px 6%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  color: white;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(216,180,124,.17),
+      transparent 45%
+    ),
+    linear-gradient(
+      125deg,
+      #26342e,
+      #171c19 75%
+    );
+}
+
+.about-hero::before,
+.about-hero::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(216,180,124,.20);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.about-hero::before {
+  width: 520px;
+  height: 520px;
+}
+
+.about-hero::after {
+  width: 420px;
+  height: 420px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--gold);
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.about-hero h1 {
+  margin: 18px 0;
+  font-family: var(--title-font);
+  font-size: clamp(58px, 9vw, 115px);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.hero-divider {
+  width: 70px;
+  height: 1px;
+  margin: 25px auto;
+  background: var(--gold);
+}
+
+.hero-subtitle {
+  color: #eddfc9;
+  font-size: clamp(16px, 2vw, 21px);
+}
+
+/* ================================
+   SECTION HEADINGS
+================================ */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-heading h2 {
+  margin: 12px 0;
+  font-family: var(--title-font);
+  font-size: clamp(43px, 5vw, 66px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.section-heading p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.decor-line {
+  width: 70px;
+  height: 2px;
+  margin: 22px auto;
+  background: var(--gold);
+}
+
+/* ================================
+   WHO WE ARE
+================================ */
+
+.intro-section {
+  padding: 100px 6% 75px;
+  background: #f5f0e6;
+}
+
+.intro-content {
+  max-width: 900px;
+  margin: auto;
+}
+
+/* ================================
+   CREATORS
+================================ */
+
+.creators-section {
+  padding: 75px 6% 115px;
+  background: #fffdf8;
+}
+
+.creators-container {
+  max-width: 1180px;
+  margin: auto;
+}
+
+/* SHARED CHIBI IMAGE */
+
+.creators-image-frame {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto 48px;
+  padding: 30px;
+
+  background: #fffefa;
+  border: 1px solid #e4d7c2;
+  border-radius: 22px;
+
+  box-shadow: 0 18px 55px rgba(69,49,30,.08);
+}
+
+.creators-image-frame::before,
+.creators-image-frame::after {
+  content: "✦";
+  position: absolute;
+  color: #b89260;
+  font-size: 28px;
+}
+
+.creators-image-frame::before {
+  top: 15px;
+  left: 18px;
+}
+
+.creators-image-frame::after {
+  bottom: 15px;
+  right: 18px;
+}
+
+.creators-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+  margin: auto;
+  border-radius: 12px;
+}
+
+.image-caption {
+  margin-top: 25px;
+  color: #94754f;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* CREATOR INFORMATION */
+
+.creators-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+
+  max-width: 980px;
+  margin: auto;
+}
+
+.creator-card {
+  padding: 42px 30px;
+  background: #f7f1e7;
+
+  border: 1px solid #e6d9c6;
+  border-top: 4px solid var(--gold);
+  border-radius: 12px;
+
+  text-align: center;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.creator-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(40,30,20,.08);
+}
+
+.creator-number {
+  display: block;
+  color: #a47c43;
+  font-family: var(--title-font);
+  font-size: 31px;
+  margin-bottom: 8px;
+}
+
+.creator-card h3 {
+  color: #3a332c;
+  font-family: var(--title-font);
+  font-size: clamp(32px, 3vw, 43px);
+  line-height: 1.25;
+}
+
+.creator-initials {
+  color: #9a6947;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin: 12px 0 22px;
+}
+
+.creator-divider {
+  width: 45px;
+  height: 1px;
+  background: #c9aa79;
+  margin: 0 auto 23px;
+}
+
+.creator-info {
+  color: #62584d;
+  font-size: 16px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.creator-info strong {
+  color: #3b332b;
+}
+
+.creator-info a {
+  color: #9a6947;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.creator-info a:hover {
+  color: var(--red);
+}
+
+/* ================================
+   WHY DUNHUANG
+================================ */
+
+.project-section {
+  padding: 110px 6%;
+  background: #eae0d0;
+}
+
+.project-container {
+  max-width: 1150px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.project-decoration {
+  min-height: 360px;
+  padding: 45px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  border-radius: 15px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(216,180,124,.15),
+      transparent 65%
+    ),
+    #26342e;
+
+  color: var(--gold);
+}
+
+.project-symbol {
+  font-size: 65px;
+  margin-bottom: 25px;
+}
+
+.project-decoration h3 {
+  font-family: var(--title-font);
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.project-decoration p {
+  color: #e9ddc9;
+  margin-top: 18px;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.project-text h2 {
+  font-family: var(--title-font);
+  font-size: clamp(43px, 5vw, 65px);
+  line-height: 1.1;
+  margin: 15px 0 25px;
+}
+
+.project-text p {
+  color: #62584d;
+  font-size: 18px;
+  line-height: 2;
+}
+
+/* ================================
+   DESIGN CONCEPT
+================================ */
+
+.concept-section {
+  padding: 110px 6%;
+  background: #fffdf8;
+}
+
+.concept-grid {
+  max-width: 1250px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 25px;
+}
+
+.concept-card {
+  padding: 45px 32px;
+  background: #f8f3eb;
+
+  border: 1px solid #e6d8c3;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.concept-icon {
+  font-size: 45px;
+  color: #ab7d45;
+  margin-bottom: 22px;
+}
+
+.concept-card h3 {
+  font-family: var(--title-font);
+  font-size: 31px;
+  margin-bottom: 15px;
+}
+
+.concept-card p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+.footer {
+  background: var(--dark);
+  text-align: center;
+  color: #e9ddc9;
+  padding: 70px 20px 40px;
+}
+
+.footer h2 {
+  color: var(--gold);
+  font-family: var(--title-font);
+  font-size: 45px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.footer p {
+  font-size: 15px;
+}
+
+.back-home {
+  display: inline-block;
+  margin: 30px auto 40px;
+  padding: 14px 35px;
+
+  border: 1px solid var(--gold);
+  color: var(--gold);
+
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.back-home:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+.footer-bottom {
+  padding-top: 28px;
+  border-top: 1px solid rgba(216,180,124,.25);
+  color: #bfb4a4;
+  font-size: 13px;
+}
+
+/* ================================
+   SENIOR MODE
+================================ */
+
+body.senior-mode {
+  font-size: 23px;
+}
+
+body.senior-mode .nav-links a {
+  font-size: 19px;
+}
+
+body.senior-mode .language-switcher button,
+body.senior-mode .senior-button {
+  font-size: 18px;
+}
+
+body.senior-mode .section-heading p,
+body.senior-mode .project-text p,
+body.senior-mode .creator-info,
+body.senior-mode .concept-card p {
+  font-size: 23px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1250px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 800px) {
+  .creators-grid,
+  .project-container {
+    grid-template-columns: 1fr;
+  }
+
+  .concept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-container {
+    gap: 35px;
+  }
+
+  .creators-image-frame {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 12px 4%;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .nav-actions {
+    gap: 5px;
+  }
+
+  .language-switcher button,
+  .senior-button {
+    padding: 6px 8px;
+    min-height: 38px;
+    font-size: 12px;
+  }
+
+  .nav-links {
+    gap: 10px 14px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .about-hero {
+    min-height: 400px;
+  }
+
+  .about-hero::before {
+    width: 340px;
+    height: 340px;
+  }
+
+  .about-hero::after {
+    width: 280px;
+    height: 280px;
+  }
+
+  .intro-section,
+  .creators-section,
+  .project-section,
+  .concept-section {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+}
+
+@media (max-width: 450px) {
+  .navbar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .logo,
+  .nav-actions,
+  .nav-links {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .creator-card {
+    padding: 35px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =====================================
+   NAVBAR POSITION — MATCH HOME PAGE
+===================================== */
+
+@media (min-width: 1450px) {
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+  }
+
+  /* 导航菜单向右调整，与首页对齐 */
+  .navbar .nav-links {
+    position: absolute;
+    left: 57.5%;
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+
+    gap: 25px;
+    width: max-content;
+    padding: 0;
+  }
+
+  /* Logo 保持在最左侧 */
+  .navbar .logo {
+    flex-shrink: 0;
+  }
+
+  /* 语言切换和长辈模式保持在最右侧 */
+  .navbar .nav-actions {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================================
+     NAVIGATION
+================================ -->
+
+<nav class="navbar" id="navbar">
+
+  <!-- LOGO -->
+
+  <a href="./Dunhuang improve.html#home" class="logo">
+    DUNHUANG<span>.</span>
+  </a>
+
+  <!-- MAIN NAVIGATION -->
+
+  <div class="nav-links">
+
+    <a href="./Dunhuang improve.html#home"
+       data-i18n="navHome">
+      HOME
+    </a>
+
+    <a href="./Dunhuang improve.html#experiences"
+       data-i18n="navExplore">
+      EXPLORE
+    </a>
+
+    <a href="./Dunhuang improve.html#journey"
+       data-i18n="navJourney">
+      JOURNEY
+    </a>
+
+    <a href="./Dunhuang improve.html#stories"
+       data-i18n="navStories">
+      STORIES
+    </a>
+
+    <a href="./Dunhuang improve.html#faq"
+       data-i18n="navFAQ">
+      FAQ
+    </a>
+
+    <a href="./about.html"
+       class="active"
+       aria-current="page"
+       data-i18n="navAbout">
+      ABOUT
+    </a>
+
+  </div>
+
+  <!-- LANGUAGE AND SENIOR MODE -->
+
+  <div class="nav-actions">
+
+    <div class="language-switcher">
+
+      <button type="button"
+              data-lang="en"
+              class="active">
+        EN
+      </button>
+
+      <button type="button"
+              data-lang="zh">
+        中文
+      </button>
+
+      <button type="button"
+              data-lang="ms">
+        BM
+      </button>
+
+    </div>
+
+    <button type="button"
+            class="senior-button"
+            id="seniorButton"
+            aria-pressed="false">
+
+      👓 <span data-i18n="seniorMode">Senior Mode</span>
+
+    </button>
+
+  </div>
+
+</nav>
+
+<!-- ================================
+     HERO
+================================ -->
+
+<header class="about-hero">
+
+  <div class="hero-content">
+
+    <span class="eyebrow" data-i18n="heroLabel">
+      THE PEOPLE BEHIND THE JOURNEY
+    </span>
+
+    <h1 data-i18n="heroTitle">
+      Behind the Journey
+    </h1>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-subtitle" data-i18n="heroSubtitle">
+      Meet the creators of our Dunhuang website.
+    </p>
+
+  </div>
+
+</header>
+
+<!-- ================================
+     WHO WE ARE
+================================ -->
+
+<section class="intro-section">
+
+  <div class="intro-content">
+
+    <div class="section-heading">
+
+      <span class="eyebrow" data-i18n="introLabel">
+        OUR STORY
+      </span>
+
+      <h2 data-i18n="introTitle">
+        Who We Are
+      </h2>
+
+      <div class="decor-line"></div>
+
+      <p data-i18n="introText">
+        We are two Design in Creative Media students
+        from Taylor's University.
+        We created this website to introduce Dunhuang's
+        history, culture, and travel experiences
+        through digital design.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================================
+     MEET THE CREATORS
+================================ -->
+
+<section class="creators-section" id="creators">
+
+  <div class="creators-container">
+
+    <div class="section-heading">
+
+      <span class="eyebrow" data-i18n="creatorsLabel">
+        THE DESIGN TEAM
+      </span>
+
+      <h2 data-i18n="creatorsTitle">
+        Meet the Creators
+      </h2>
+
+      <div class="decor-line"></div>
+
+    </div>
+
+    <!-- SHARED CHIBI IMAGE -->
+
+    <div class="creators-image-frame">
+
+      <img
+        src="./photo/creators.jpg"
+        alt="Xie Feifei and Wang Zijia"
+        class="creators-image"
+      >
+
+      <p class="image-caption" data-i18n="photoCaption">
+        XIE FEIFEI & WANG ZIJIA · OUR CREATIVE TEAM
+      </p>
+
+    </div>
+
+    <!-- CREATOR CARDS -->
+
+    <div class="creators-grid">
+
+      <!-- XIE FEIFEI -->
+
+      <article class="creator-card">
+
+        <span class="creator-number">01</span>
+
+        <h3>Xie Feifei</h3>
+
+        <p class="creator-initials">XFF</p>
+
+        <div class="creator-divider"></div>
+
+        <p class="creator-info">
+          <strong data-i18n="universityLabel">
+            University:
+          </strong>
+          Taylor's University
+        </p>
+
+        <p class="creator-info">
+          <strong data-i18n="majorLabel">
+            Programme:
+          </strong>
+          Design in Creative Media
+        </p>
+
+        <p class="creator-info">
+          <strong data-i18n="yearLabel">
+            Year:
+          </strong>
+          <span data-i18n="yearValue">
+            Year 1 · Semester 2
+          </span>
+        </p>
+
+        <p class="creator-info">
+          <strong data-i18n="studentIdLabel">
+            Student ID:
+          </strong>
+          0394392
+        </p>
+
+        <p class="creator-info">
+          <strong>Email:</strong>
+          <a href="mailto:0394392@sd.taylors.edu.my">
+            0394392@sd.taylors.edu.my
+          </a>
+        </p>
+
+      </article>
+
+      <!-- WANG ZIJIA -->
+
+      <article class="creator-card">
+
+        <span class="creator-number">02</span>
+
+        <h3>Wang Zijia</h3>
+
+        <p class="creator-initials">WZJ</p>
+
+        <div class="creator-divider"></div>
+
+        <p class="creator-info">
+          <strong data-i18n="universityLabel">
+            University:
+          </strong>
+          Taylor's University
+        </p>
+
+        <p class="creator-info">
+          <strong data-i18n="majorLabel">
+            Programme:
+          </strong>
+          Design in Creative Media
+        </p>
+
+        <p class="creator-info">
+          <strong data-i18n="yearLabel">
+            Year:
+          </strong>
+          <span data-i18n="yearValue">
+            Year 1 · Semester 2
+          </span>
+        </p>
+
+        <p class="creator-info">
+          <strong data-i18n="studentIdLabel">
+            Student ID:
+          </strong>
+          0393824
+        </p>
+
+        <p class="creator-info">
+          <strong>Email:</strong>
+          <a href="mailto:0393824@sd.taylors.edu.my">
+            0393824@sd.taylors.edu.my
+          </a>
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================================
+     WHY DUNHUANG
+================================ -->
+
+<section class="project-section">
+
+  <div class="project-container">
+
+    <div class="project-decoration">
+
+      <div class="project-symbol">✦</div>
+
+      <h3>
+        A Thousand Years,<br>
+        A Thousand Stories
+      </h3>
+
+      <p>THE ANCIENT SILK ROAD</p>
+
+    </div>
+
+    <div class="project-text">
+
+      <span class="eyebrow" data-i18n="projectLabel">
+        OUR PROJECT
+      </span>
+
+      <h2 data-i18n="projectTitle">
+        Why Dunhuang?
+      </h2>
+
+      <p data-i18n="projectText">
+        Dunhuang is known for its history, art,
+        and important role along the ancient Silk Road.
+
+        Through this project, we hope to make
+        information about Dunhuang easier to explore.
+
+        Our website brings together cultural stories,
+        travel guides, and interactive experiences
+        to help visitors discover Dunhuang
+        in a more enjoyable way.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================================
+     DESIGN CONCEPT
+================================ -->
+
+<section class="concept-section">
+
+  <div class="section-heading">
+
+    <span class="eyebrow" data-i18n="conceptLabel">
+      OUR DESIGN APPROACH
+    </span>
+
+    <h2 data-i18n="conceptTitle">
+      Our Design Concept
+    </h2>
+
+    <div class="decor-line"></div>
+
+    <p data-i18n="conceptSubtitle">
+      Making cultural exploration more accessible,
+      interactive, and enjoyable.
+    </p>
+
+  </div>
+
+  <div class="concept-grid">
+
+    <div class="concept-card">
+
+      <div class="concept-icon">文</div>
+
+      <h3 data-i18n="concept1Title">
+        Accessibility
+      </h3>
+
+      <p data-i18n="concept1Text">
+        Three languages and a senior-friendly mode
+        help different visitors use the website.
+      </p>
+
+    </div>
+
+    <div class="concept-card">
+
+      <div class="concept-icon">✦</div>
+
+      <h3 data-i18n="concept2Title">
+        Interaction
+      </h3>
+
+      <p data-i18n="concept2Text">
+        Interactive cultural activities and stories
+        create a more engaging experience.
+      </p>
+
+    </div>
+
+    <div class="concept-card">
+
+      <div class="concept-icon">敦</div>
+
+      <h3 data-i18n="concept3Title">
+        Cultural Heritage
+      </h3>
+
+      <p data-i18n="concept3Text">
+        Digital design helps introduce Dunhuang's
+        history, art, and traditional culture.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================================
+     FOOTER
+================================ -->
+
+<footer class="footer">
+
+  <h2>DUNHUANG.</h2>
+
+  <p data-i18n="footerText">
+    The journey ends, but the stories live on.
+  </p>
+
+  <a href="./Dunhuang improve.html"
+     class="back-home"
+     data-i18n="footerButton">
+    ← RETURN TO HOME
+  </a>
+
+  <div class="footer-bottom">
+    © 2026 DUNHUANG · Xie Feifei & Wang Zijia
+  </div>
+
+</footer>
+
+<!-- ================================
+     TRANSLATIONS
+================================ -->
+
+<script>
+
+const translations = {
+
+  /* ENGLISH */
+
+  en: {
+
+    navHome: "HOME",
+    navExplore: "EXPLORE",
+    navJourney: "JOURNEY",
+    navStories: "STORIES",
+    navFAQ: "FAQ",
+    navAbout: "ABOUT",
+
+    seniorMode: "Senior Mode",
+
+    heroLabel: "THE PEOPLE BEHIND THE JOURNEY",
+    heroTitle: "Behind the Journey",
+    heroSubtitle:
+      "Meet the creators of our Dunhuang website.",
+
+    introLabel: "OUR STORY",
+    introTitle: "Who We Are",
+    introText:
+      "We are two Design in Creative Media students from Taylor's University. We created this website to introduce Dunhuang's history, culture, and travel experiences through digital design.",
+
+    creatorsLabel: "THE DESIGN TEAM",
+    creatorsTitle: "Meet the Creators",
+    photoCaption:
+      "XIE FEIFEI & WANG ZIJIA · OUR CREATIVE TEAM",
+
+    universityLabel: "University:",
+    majorLabel: "Programme:",
+    yearLabel: "Year:",
+    yearValue: "Year 1 · Semester 2",
+    studentIdLabel: "Student ID:",
+
+    projectLabel: "OUR PROJECT",
+    projectTitle: "Why Dunhuang?",
+    projectText:
+      "Dunhuang is known for its history, art, and important role along the ancient Silk Road. Through this project, we hope to make information about Dunhuang easier to explore. Our website brings together cultural stories, travel guides, and interactive experiences to help visitors discover Dunhuang in a more enjoyable way.",
+
+    conceptLabel: "OUR DESIGN APPROACH",
+    conceptTitle: "Our Design Concept",
+    conceptSubtitle:
+      "Making cultural exploration more accessible, interactive, and enjoyable.",
+
+    concept1Title: "Accessibility",
+    concept1Text:
+      "Three languages and a senior-friendly mode help different visitors use the website.",
+
+    concept2Title: "Interaction",
+    concept2Text:
+      "Interactive cultural activities and stories create a more engaging experience.",
+
+    concept3Title: "Cultural Heritage",
+    concept3Text:
+      "Digital design helps introduce Dunhuang's history, art, and traditional culture.",
+
+    footerText:
+      "The journey ends, but the stories live on.",
+
+    footerButton:
+      "← RETURN TO HOME"
+
+  },
+
+  /* CHINESE */
+
+  zh: {
+
+    navHome: "首页",
+    navExplore: "探索",
+    navJourney: "旅程",
+    navStories: "历史故事",
+    navFAQ: "常见问题",
+    navAbout: "关于我们",
+
+    seniorMode: "长辈模式",
+
+    heroLabel: "旅程背后的创作者",
+    heroTitle: "旅程背后的我们",
+    heroSubtitle:
+      "认识敦煌网站背后的两位创作者。",
+
+    introLabel: "我们的故事",
+    introTitle: "关于我们",
+    introText:
+      "我们是来自泰莱大学的两名创意媒体设计专业学生。我们希望通过数字设计，向更多人介绍敦煌的历史、文化以及旅游体验。",
+
+    creatorsLabel: "设计团队",
+    creatorsTitle: "认识创作者",
+    photoCaption:
+      "XIE FEIFEI & WANG ZIJIA · 我们的创作团队",
+
+    universityLabel: "学校：",
+    majorLabel: "专业：",
+    yearLabel: "年级：",
+    yearValue: "大学一年级 · 第二学期",
+    studentIdLabel: "学号：",
+
+    projectLabel: "我们的项目",
+    projectTitle: "为什么选择敦煌？",
+    projectText:
+      "敦煌拥有悠久的历史、独特的艺术文化，也是古丝绸之路上的重要城市。通过这个项目，我们希望让敦煌的信息更容易被了解。我们的网站结合了文化故事、旅游指南和互动体验，让游客可以通过更有趣的方式探索敦煌。",
+
+    conceptLabel: "我们的设计方向",
+    conceptTitle: "设计理念",
+    conceptSubtitle:
+      "让文化探索变得更容易、更有互动性，也更有趣。",
+
+    concept1Title: "无障碍体验",
+    concept1Text:
+      "通过三语言切换和长辈模式，让不同用户更容易使用网站。",
+
+    concept2Title: "互动体验",
+    concept2Text:
+      "通过文化互动活动和故事体验，让探索过程更加有趣。",
+
+    concept3Title: "文化传承",
+    concept3Text:
+      "使用数字设计介绍敦煌的历史、艺术和传统文化。",
+
+    footerText:
+      "旅程终有尽时，故事千年不息。",
+
+    footerButton:
+      "← 返回首页"
+
+  },
+
+  /* BAHASA MELAYU */
+
+  ms: {
+
+    navHome: "UTAMA",
+    navExplore: "TEROKAI",
+    navJourney: "KEMBARA",
+    navStories: "KISAH",
+    navFAQ: "SOALAN LAZIM",
+    navAbout: "TENTANG KAMI",
+
+    seniorMode: "Mod Warga Emas",
+
+    heroLabel:
+      "PENCIPTA DI SEBALIK PENGEMBARAAN",
+
+    heroTitle:
+      "Di Sebalik Pengembaraan",
+
+    heroSubtitle:
+      "Kenali pencipta laman web Dunhuang kami.",
+
+    introLabel: "KISAH KAMI",
+    introTitle: "Tentang Kami",
+    introText:
+      "Kami ialah dua pelajar Reka Bentuk dalam Media Kreatif dari Taylor's University. Kami membina laman web ini untuk memperkenalkan sejarah, budaya dan pengalaman pelancongan Dunhuang melalui reka bentuk digital.",
+
+    creatorsLabel: "PASUKAN REKA BENTUK",
+    creatorsTitle: "Kenali Pencipta",
+    photoCaption:
+      "XIE FEIFEI & WANG ZIJIA · PASUKAN KREATIF KAMI",
+
+    universityLabel: "Universiti:",
+    majorLabel: "Program:",
+    yearLabel: "Tahun:",
+    yearValue: "Tahun 1 · Semester 2",
+    studentIdLabel: "Nombor Pelajar:",
+
+    projectLabel: "PROJEK KAMI",
+    projectTitle: "Mengapa Dunhuang?",
+    projectText:
+      "Dunhuang terkenal dengan sejarah, seni dan peranannya dalam Laluan Sutera purba. Melalui projek ini, kami berharap maklumat tentang Dunhuang lebih mudah diterokai. Laman web kami menggabungkan kisah budaya, panduan pelancongan dan pengalaman interaktif supaya pelawat dapat mengenali Dunhuang dengan cara yang lebih menarik.",
+
+    conceptLabel:
+      "PENDEKATAN REKA BENTUK",
+
+    conceptTitle:
+      "Konsep Reka Bentuk Kami",
+
+    conceptSubtitle:
+      "Menjadikan penerokaan budaya lebih mudah, interaktif dan menyeronokkan.",
+
+    concept1Title: "Kebolehcapaian",
+    concept1Text:
+      "Tiga bahasa dan mod mesra warga emas membantu pelbagai pengguna menggunakan laman web.",
+
+    concept2Title: "Interaksi",
+    concept2Text:
+      "Aktiviti budaya dan kisah interaktif menjadikan pengalaman lebih menarik.",
+
+    concept3Title: "Warisan Budaya",
+    concept3Text:
+      "Reka bentuk digital membantu memperkenalkan sejarah, seni dan budaya tradisional Dunhuang.",
+
+    footerText:
+      "Perjalanan berakhir, namun kisah terus hidup.",
+
+    footerButton:
+      "← KEMBALI KE UTAMA"
+
+  }
+
+};
+
+/* ================================
+   LANGUAGE SWITCHING
+================================ */
+
+function changeLanguage(lang) {
+
+  if (!translations[lang]) return;
+
+  const t = translations[lang];
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+
+    const key = el.dataset.i18n;
+
+    if (t[key] !== undefined) {
+      el.textContent = t[key];
+    }
+
+  });
+
+  document.querySelectorAll("[data-lang]").forEach(btn => {
+
+    btn.classList.toggle(
+      "active",
+      btn.dataset.lang === lang
+    );
+
+  });
+
+  document.documentElement.lang =
+    lang === "zh" ? "zh-CN" :
+    lang === "ms" ? "ms" :
+    "en";
+
+  try {
+    localStorage.setItem("dunhuang-language", lang);
+  } catch (error) {}
+
+  updateNavigationHeight();
+
+}
+
+document.querySelectorAll("[data-lang]").forEach(btn => {
+
+  btn.addEventListener("click", () => {
+    changeLanguage(btn.dataset.lang);
+  });
+
+});
+
+/* ================================
+   SENIOR MODE
+================================ */
+
+const seniorButton =
+  document.getElementById("seniorButton");
+
+function setSeniorMode(enabled) {
+
+  document.body.classList.toggle(
+    "senior-mode",
+    enabled
+  );
+
+  seniorButton.classList.toggle(
+    "active",
+    enabled
+  );
+
+  seniorButton.setAttribute(
+    "aria-pressed",
+    String(enabled)
+  );
+
+  try {
+    localStorage.setItem(
+      "dunhuang-senior-mode",
+      String(enabled)
+    );
+  } catch (error) {}
+
+  updateNavigationHeight();
+
+}
+
+seniorButton.addEventListener("click", () => {
+
+  setSeniorMode(
+    !document.body.classList.contains("senior-mode")
+  );
+
+});
+
+/* ================================
+   NAVIGATION HEIGHT
+================================ */
+
+function updateNavigationHeight() {
+
+  const navbar = document.getElementById("navbar");
+
+  if (!navbar) return;
+
+  document.documentElement.style.setProperty(
+    "--nav-height",
+    navbar.offsetHeight + "px"
+  );
+
+}
+
+window.addEventListener(
+  "resize",
+  updateNavigationHeight
+);
+
+if ("ResizeObserver" in window) {
+
+  new ResizeObserver(updateNavigationHeight)
+    .observe(document.getElementById("navbar"));
+
+}
+
+/* ================================
+   INITIALIZATION
+================================ */
+
+let savedLanguage = "en";
+let savedSeniorMode = false;
+
+try {
+
+  savedLanguage =
+    localStorage.getItem("dunhuang-language") || "en";
+
+  savedSeniorMode =
+    localStorage.getItem("dunhuang-senior-mode") === "true";
+
+} catch (error) {}
+
+const urlLang =
+  new URLSearchParams(window.location.search).get("lang");
+
+changeLanguage(
+  translations[urlLang] ? urlLang :
+  translations[savedLanguage] ? savedLanguage :
+  "en"
+);
+
+setSeniorMode(savedSeniorMode);
+
+updateNavigationHeight();
+
+</script>
+
+<!-- DUNHUANG · REVIEWS NAVIGATION -->
+
+<style>
+#dhReviews {
+  scroll-margin-top: 105px;
+}
+
+.navbar .nav-links {
+  gap: clamp(9px, 1.3vw, 22px);
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const HOME_PAGE = "./Dunhuang improve.html";
+
+  const labels = {
+    en: "REVIEWS",
+    zh: "旅人说",
+    ms: "ULASAN"
+  };
+
+  const nav = document.querySelector(
+    ".navbar .nav-links, #navLinks"
+  );
+
+  if (!nav) return;
+
+  function getLanguage() {
+    const value = (
+      document.documentElement.lang || "en"
+    ).toLowerCase();
+
+    if (value.startsWith("zh")) return "zh";
+
+    if (
+      value.startsWith("ms") ||
+      value.startsWith("bm")
+    ) return "ms";
+
+    return "en";
+  }
+
+  function updateReviewsNavigation() {
+    const language = getLanguage();
+
+    const onHomepage =
+      document.getElementById("dhReviews") !== null;
+
+    const href = onHomepage
+      ? "#dhReviews"
+      : HOME_PAGE +
+        "?lang=" + language +
+        "#dhReviews";
+
+    let link = nav.querySelector(
+      '[data-dh-reviews-nav="true"]'
+    );
+
+    if (!link) {
+
+      link = document.createElement("a");
+
+      link.dataset.dhReviewsNav = "true";
+
+      // Find FAQ so Reviews appears before it.
+
+      const faq = Array.from(
+        nav.querySelectorAll("a")
+      ).find(a =>
+        a.getAttribute("href")?.includes("#faq") ||
+        a.dataset.i18n === "navFAQ"
+      );
+
+      // Support existing <ul><li> navigation
+      // and newer directly rendered <a> links.
+
+      if (nav.tagName === "UL") {
+
+        const li = document.createElement("li");
+        li.appendChild(link);
+
+        const faqItem = faq
+          ? faq.closest("li")
+          : null;
+
+        if (
+          faqItem &&
+          faqItem.parentElement === nav
+        ) {
+          nav.insertBefore(li, faqItem);
+        } else {
+          nav.appendChild(li);
+        }
+
+      } else {
+
+        if (faq && faq.parentElement === nav) {
+          nav.insertBefore(link, faq);
+        } else {
+          nav.appendChild(link);
+        }
+
+      }
+
+    }
+
+    if (link.textContent !== labels[language]) {
+      link.textContent = labels[language];
+    }
+
+    if (link.getAttribute("href") !== href) {
+      link.setAttribute("href", href);
+    }
+
+  }
+
+  // Re-add the link if a page rebuilds its
+  // navigation during language switching.
+
+  const navObserver = new MutationObserver(
+    updateReviewsNavigation
+  );
+
+  navObserver.observe(nav, {
+    childList: true
+  });
+
+  // Update wording when HTML language changes.
+
+  new MutationObserver(
+    updateReviewsNavigation
+  ).observe(
+    document.documentElement,
+    {
+      attributes: true,
+      attributeFilter: ["lang"]
+    }
+  );
+
+  // Support language buttons.
+
+  document.querySelectorAll(
+    "[data-lang]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+      setTimeout(updateReviewsNavigation, 0);
+    });
+
+  });
+
+  updateReviewsNavigation();
+
+})();
+</script>
+
+<!-- END REVIEWS NAVIGATION -->
+
+<!-- ===================================
+   DUNHUANG · GLOBAL FLOATING TOOLS
+   AI GUIDE + BACK TO TOP
+=================================== -->
+
+<style>
+.dh-global-tools {
+  position: fixed !important;
+  right: 30px;
+  bottom: 30px;
+  z-index: 20000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+}
+
+.dh-global-tools button {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  cursor: pointer;
+  transition: transform .3s ease;
+  box-shadow: 0 8px 25px #0004;
+}
+
+.dh-global-tools button:hover {
+  transform: translateY(-4px);
+}
+
+.dh-global-ai {
+  background: #171c19;
+  border: 2px solid #d8b47c;
+  color: #d8b47c;
+}
+
+.dh-global-top {
+  background: #d8b47c;
+  border: none;
+  color: #171c19;
+}
+
+/* AI CHAT WINDOW */
+
+.dh-global-chat {
+  position: fixed;
+  right: 120px;
+  bottom: 30px;
+  z-index: 20001;
+
+  width: min(450px, calc(100vw - 150px));
+  height: min(650px, calc(100dvh - 60px));
+
+  background: #fffaf0;
+  border: 1px solid #d8b47c;
+  border-radius: 16px;
+  box-shadow: 0 15px 50px #0006;
+  overflow: hidden;
+}
+
+.dh-global-chat[hidden] {
+  display: none !important;
+}
+
+.dh-global-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fffaf0;
+}
+
+.dh-global-close {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #51342c;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.dh-global-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 35px;
+  text-align: center;
+  color: #85583c;
+  background: #fffaf0;
+  font-size: 14px;
+}
+
+/* SENIOR MODE */
+
+body.senior-mode .dh-global-tools button {
+  width: 82px;
+  height: 82px;
+  font-size: 38px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+  .dh-global-tools {
+    right: 18px;
+    bottom: 20px;
+    gap: 16px;
+  }
+
+  .dh-global-tools button {
+    width: 55px;
+    height: 55px;
+    font-size: 26px;
+  }
+
+  .dh-global-chat {
+    right: 10px;
+    bottom: 160px;
+    width: calc(100vw - 20px);
+    height: min(560px, calc(100dvh - 180px));
+  }
+}
+</style>
+
+
+<script>
+(function () {
+  "use strict";
+
+  // 原本的敦煌首页文件名
+  const HOME_PAGE = "./Dunhuang%20AI.html";
+
+  // 避免在已有按钮的页面重复创建
+  const hasOriginalAI =
+    !!document.getElementById("aiFloating");
+
+  const hasOriginalTop =
+    !!document.querySelector(".floating-top");
+
+  if (hasOriginalAI && hasOriginalTop) return;
+
+  const tools = document.createElement("div");
+  tools.className = "dh-global-tools";
+
+  // Create buttons
+  const aiButton = document.createElement("button");
+  aiButton.className = "dh-global-ai";
+  aiButton.type = "button";
+  aiButton.textContent = "✦";
+  aiButton.title = "Dunhuang AI Guide";
+  aiButton.setAttribute("aria-label", "Open AI Guide");
+
+  const topButton = document.createElement("button");
+  topButton.className = "dh-global-top";
+  topButton.type = "button";
+  topButton.textContent = "↑";
+  topButton.title = "Back to Top";
+  topButton.setAttribute("aria-label", "Back to Top");
+
+  if (!hasOriginalAI) tools.appendChild(aiButton);
+  if (!hasOriginalTop) tools.appendChild(topButton);
+
+  document.body.appendChild(tools);
+
+  /* BACK TO TOP */
+
+  topButton.addEventListener("click", function () {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  /* AI WINDOW */
+
+  if (hasOriginalAI) return;
+
+  const panel = document.createElement("div");
+  panel.className = "dh-global-chat";
+  panel.hidden = true;
+
+  const frame = document.createElement("iframe");
+  frame.className = "dh-global-frame";
+  frame.title = "Dunhuang AI Guide";
+
+  const close = document.createElement("button");
+  close.className = "dh-global-close";
+  close.type = "button";
+  close.textContent = "×";
+  close.setAttribute("aria-label", "Close AI Guide");
+
+  const loading = document.createElement("div");
+  loading.className = "dh-global-loading";
+  loading.textContent = "Opening Dunhuang AI Guide...";
+
+  panel.append(frame, loading, close);
+  document.body.appendChild(panel);
+
+  let loaded = false;
+
+  function getLanguage() {
+    const lang = (
+      document.documentElement.lang || "en"
+    ).toLowerCase();
+
+    if (lang.startsWith("zh")) return "zh";
+    if (lang.startsWith("ms") || lang.startsWith("bm")) return "ms";
+    return "en";
+  }
+
+  /* Reuse the real AI window from homepage */
+
+  frame.addEventListener("load", function () {
+
+    try {
+      const doc = frame.contentDocument;
+
+      if (!doc || !doc.getElementById("aiFloating")) {
+        throw new Error("Homepage AI not found");
+      }
+
+      // Hide homepage content inside the iframe.
+      // Show only the original AI chat.
+      const style = doc.createElement("style");
+
+      style.textContent = `
+        html, body {
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+          background: #fffaf0 !important;
+        }
+
+        body > :not(#aiWindow) {
+          display: none !important;
+        }
+
+        #aiWindow {
+          position: fixed !important;
+          inset: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          max-width: none !important;
+          max-height: none !important;
+          border-radius: 0 !important;
+          display: flex !important;
+          box-shadow: none !important;
+          z-index: 100 !important;
+        }
+
+        #aiWindow[hidden] {
+          display: none !important;
+        }
+
+        #aiClose {
+          display: none !important;
+        }
+      `;
+
+      doc.head.appendChild(style);
+
+      // Set language to match the current page
+      const languageButton = doc.querySelector(
+        '.language-switcher button[data-lang="' +
+        getLanguage() + '"]'
+      );
+
+      languageButton?.click();
+
+      // Open homepage's existing AI functionality
+      const button = doc.getElementById("aiFloating");
+
+      const aiWindow = doc.getElementById("aiWindow");
+
+      if (aiWindow.hidden) {
+        button.click();
+      }
+
+      loaded = true;
+      loading.style.display = "none";
+
+    } catch (error) {
+
+      loading.innerHTML = "";
+
+      const fallback = document.createElement("a");
+      fallback.href = HOME_PAGE;
+      fallback.textContent = "Open AI on Homepage ↗";
+      fallback.style.color = "#96583f";
+
+      loading.appendChild(fallback);
+
+      console.warn("AI guide:", error);
+    }
+
+  });
+
+
+  /* OPEN AI */
+
+  function openAI() {
+
+    panel.hidden = false;
+    aiButton.setAttribute("aria-expanded", "true");
+
+    if (!loaded && !frame.src) {
+      frame.src = HOME_PAGE;
+    }
+
+  }
+
+
+  /* CLOSE AI */
+
+  function closeAI() {
+
+    panel.hidden = true;
+    aiButton.setAttribute("aria-expanded", "false");
+
+    try {
+      frame.contentWindow.speechSynthesis?.cancel();
+    } catch {}
+
+  }
+
+
+  aiButton.addEventListener("click", () => {
+
+    if (panel.hidden) {
+      openAI();
+    } else {
+      closeAI();
+    }
+
+  });
+
+  close.addEventListener("click", closeAI);
+
+  document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape" && !panel.hidden) {
+      closeAI();
+    }
+
+  });
+
+})();
+</script>
+
+<!-- END GLOBAL FLOATING TOOLS -->
+
+<!-- ==========================================
+     DUNHUANG · FLOATING HOME BUTTON
+     BACK TO HOMEPAGE
+     EN / 中文 / BM
+========================================== -->
+
+<style>
+
+/* HOME BUTTON */
+
+.dh-floating-home {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid #d8b47c;
+
+  background: #96583f;
+  color: #fffaf3;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,.25);
+
+  transition:
+    background .3s,
+    transform .3s,
+    box-shadow .3s;
+}
+
+.dh-floating-home:hover {
+  background: #75432f;
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.3);
+}
+
+.dh-floating-home:focus-visible {
+  outline: 3px solid #d8b47c;
+  outline-offset: 4px;
+}
+
+.dh-floating-home-icon {
+  font-size: 27px;
+  line-height: 1;
+}
+
+.dh-floating-home-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+/* Fallback if page has no floating container */
+
+.dh-floating-home.dh-home-standalone {
+  position: fixed;
+  right: 30px;
+  bottom: 205px;
+  z-index: 20000;
+}
+
+/* Senior mode */
+
+body.senior-mode .dh-floating-home {
+  width: 82px;
+  height: 82px;
+}
+
+body.senior-mode .dh-floating-home-icon {
+  font-size: 34px;
+}
+
+/* Mobile */
+
+@media(max-width:700px) {
+
+  .dh-floating-home {
+    width: 55px;
+    height: 55px;
+  }
+
+  .dh-floating-home-icon {
+    font-size: 23px;
+  }
+
+  .dh-floating-home-text {
+    font-size: 9px;
+  }
+
+  .dh-floating-home.dh-home-standalone {
+    right: 18px;
+    bottom: 170px;
+  }
+
+  body.senior-mode .dh-floating-home {
+    width: 65px;
+    height: 65px;
+  }
+
+}
+
+</style>
+
+
+<script>
+(function () {
+  "use strict";
+
+  /* ======================================
+     01 · HOMEPAGE LINK
+  ====================================== */
+
+  const HOME_PAGE = "./Dunhuang Improve.html#home";
+
+
+  /* ======================================
+     02 · DO NOT SHOW ON HOMEPAGE
+  ====================================== */
+
+  const filename = decodeURIComponent(
+    window.location.pathname.split("/").pop() || ""
+  ).toLowerCase();
+
+  const homeFiles = [
+    "dunhuang improve.html",
+    "dunhuang ai.html",
+    "index.html"
+  ];
+
+  if (homeFiles.includes(filename)) return;
+
+
+  /* ======================================
+     03 · THREE LANGUAGES
+  ====================================== */
+
+  const translations = {
+
+    en: {
+      text: "HOME",
+      title: "Back to Homepage"
+    },
+
+    zh: {
+      text: "主页",
+      title: "返回主页"
+    },
+
+    ms: {
+      text: "UTAMA",
+      title: "Kembali ke Laman Utama"
+    }
+
+  };
+
+
+  function getLanguage() {
+
+    const code = (
+      document.documentElement.lang || "en"
+    ).toLowerCase();
+
+    if (code.startsWith("zh")) return "zh";
+    if (code.startsWith("ms")) return "ms";
+
+    return "en";
+
+  }
+
+
+  /* ======================================
+     04 · CREATE BUTTON
+  ====================================== */
+
+  function initHomeButton() {
+
+    if (
+      document.querySelector(".dh-floating-home")
+    ) return;
+
+
+    const home = document.createElement("a");
+
+    home.className = "dh-floating-home";
+    home.href = HOME_PAGE;
+
+
+    const icon = document.createElement("span");
+
+    icon.className = "dh-floating-home-icon";
+    icon.textContent = "⌂";
+
+
+    const label = document.createElement("span");
+
+    label.className = "dh-floating-home-text";
+
+
+    home.append(icon, label);
+
+
+    /* ==================================
+       05 · POSITION ABOVE AI
+    ================================== */
+
+    const floatingControls = document.querySelector(
+      ".dh-global-tools, .floating-controls"
+    );
+
+
+    if (floatingControls) {
+
+      // Place HOME above existing AI button
+
+      floatingControls.prepend(home);
+
+    } else {
+
+      // Fallback for pages with another layout
+
+      home.classList.add("dh-home-standalone");
+
+      document.body.appendChild(home);
+
+      function positionAboveAI() {
+
+        const ai = document.querySelector(
+          "#aiFloating, .dh-global-ai, .ai-floating"
+        );
+
+        if (!ai) return;
+
+        const rect = ai.getBoundingClientRect();
+
+        if (!rect.width || !rect.height) return;
+
+        const size = home.offsetWidth;
+
+        home.style.bottom =
+          Math.max(
+            12,
+            window.innerHeight - rect.top + 18
+          ) + "px";
+
+        home.style.right =
+          Math.max(
+            12,
+            window.innerWidth - rect.right +
+            (rect.width - size) / 2
+          ) + "px";
+
+      }
+
+      positionAboveAI();
+
+      window.addEventListener(
+        "resize",
+        positionAboveAI
+      );
+
+    }
+
+
+    /* ==================================
+       06 · UPDATE LANGUAGE
+    ================================== */
+
+    function updateHomeLanguage() {
+
+      const t = translations[getLanguage()];
+
+      label.textContent = t.text;
+
+      home.title = t.title;
+
+      home.setAttribute(
+        "aria-label",
+        t.title
+      );
+
+    }
+
+
+    const observer = new MutationObserver(
+      updateHomeLanguage
+    );
+
+    observer.observe(
+      document.documentElement,
+      {
+        attributes: true,
+        attributeFilter: ["lang"]
+      }
+    );
+
+
+    updateHomeLanguage();
+
+  }
+
+
+  /* ======================================
+     07 · INITIALIZATION
+  ====================================== */
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initHomeButton
+    );
+
+  } else {
+
+    initHomeButton();
+
+  }
+
+})();
+</script>
+
+<!-- END FLOATING HOME BUTTON -->
+<style>
+
+/* ==========================================
+   ABOUT · 敦煌全站统一视觉
+========================================== */
+
+/* 01 · 页面背景 */
+
+body {
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+
+    background: #f5f0e6 !important;
+    padding-top: var(--nav-height, 90px);
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        url("./photo/dunhuang-long-bg.png")
+        center top / 100% auto repeat-y;
+
+    opacity: 0.75;
+}
+
+/* 仅移除各部分的大面积纯色背景，
+   不修改内部卡片及框架 */
+
+.intro-section,
+.creators-section,
+.project-section,
+.concept-section {
+    background: transparent !important;
+}
+
+.section-heading > .eyebrow,
+.project-text > .eyebrow {
+    color: #a4774e;
+}
+
+
+/* ==========================================
+   02 · 飞天鼠标
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    html, body, body * {
+        cursor:
+            url("./photo/apsara-mouse-large.png")
+            6 14, auto !important;
+    }
+
+    a, button, select, label {
+        cursor:
+            url("./photo/apsara-mouse-large.png")
+            6 14, pointer !important;
+    }
+
+    input, textarea,
+    [contenteditable="true"] {
+        cursor: text !important;
+    }
+
+}
+
+
+/* ==========================================
+   03 · 导航栏
+========================================== */
+
+#navbar {
+
+    position: fixed !important;
+    display: grid !important;
+
+    grid-template-columns:
+        auto minmax(0, 1fr) auto !important;
+
+    align-items: center;
+
+    gap: clamp(8px, 1.2vw, 25px) !important;
+
+    min-height: 90px;
+    padding: 15px 4% !important;
+
+    background: transparent !important;
+
+    border: none !important;
+    box-shadow: none !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    isolation: isolate;
+    overflow: visible !important;
+
+    z-index: 9999;
+
+}
+
+#navbar::before {
+
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        #171c19
+        url("./photo/navbar-dunhuang-bg.png")
+        center / 100% 100% no-repeat;
+
+    opacity: 0;
+
+    transition: opacity 0.5s ease;
+
+}
+
+#navbar.dh-scrolled::before {
+    opacity: 1;
+}
+
+
+/* Logo */
+
+#navbar .logo {
+
+    grid-column: 1;
+    grid-row: 1;
+
+    color: #65432e !important;
+
+}
+
+
+/* 语言及长辈模式 */
+
+#navbar .nav-actions {
+
+    grid-column: 3;
+    grid-row: 1;
+
+    margin: 0 !important;
+
+}
+
+#navbar .nav-actions button {
+
+    background: transparent;
+
+    color: #65432e !important;
+
+    border-color: rgba(101, 67, 46, 0.45);
+
+}
+
+#navbar.dh-scrolled .logo,
+#navbar.dh-scrolled .nav-actions button {
+
+    color: #fff9ed !important;
+
+}
+
+#navbar .nav-actions button.active,
+#navbar .nav-actions button:hover {
+
+    background: #d8b47c !important;
+
+    color: #171c19 !important;
+
+    border-color: #d8b47c;
+
+}
+
+
+/* ==========================================
+   04 · 七个灯笼导航
+========================================== */
+
+#navbar .nav-links {
+
+    position: static !important;
+    transform: none !important;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    width: auto !important;
+
+    display: flex !important;
+    justify-content: center;
+    align-items: flex-start;
+
+    flex-wrap: nowrap;
+
+    gap: 8px !important;
+
+    margin: 0;
+    padding: 0;
+
+    --lantern-width: clamp(78px, 6.2vw, 116px);
+
+}
+
+.dh-about-lantern {
+
+    position: relative;
+
+    flex: 0 0 var(--lantern-width);
+
+    height: 60px;
+
+}
+
+#navbar .dh-about-lantern > a {
+
+    position: absolute;
+
+    top: -4px;
+    left: 0;
+
+    width: 100%;
+    aspect-ratio: 480 / 699;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        url("./photo/nav-lantern.png")
+        center / contain no-repeat;
+
+    padding: 0 13% 9%;
+
+    color: #f5e6be !important;
+
+    font-size: clamp(10px, 0.83vw, 14px);
+
+    font-weight: 600;
+    line-height: 1.25;
+
+    letter-spacing: 0;
+
+    text-align: center;
+    white-space: normal;
+
+    text-shadow: 0 1px 4px #111;
+
+    transform-origin: top center;
+
+    animation:
+        dhAboutSway 5s ease-in-out infinite;
+
+    z-index: 2;
+
+}
+
+@keyframes dhAboutSway {
+
+    0%, 100% {
+        transform: rotate(-1.5deg);
+    }
+
+    50% {
+        transform: rotate(1.5deg);
+    }
+
+}
+
+.dh-about-lantern:nth-child(even) > a {
+    animation-delay: -2.5s !important;
+}
+
+.dh-about-lantern:hover,
+.dh-about-lantern:focus-within {
+    z-index: 20;
+}
+
+#navbar .dh-about-lantern:hover > a,
+#navbar .dh-about-lantern:focus-within > a {
+
+    animation-play-state: paused;
+
+    filter: brightness(1.15);
+
+}
+
+
+/* ==========================================
+   05 · 飘带下拉菜单
+========================================== */
+
+.dh-about-ribbon {
+
+    position: absolute;
+
+    top: calc(var(--lantern-width) * 1.45625 - 8px);
+    left: 50%;
+
+    width: 190px;
+
+    max-height: calc(100vh - 190px);
+
+    overflow-y: auto;
+
+    padding: 25px 20px 30px;
+
+    background:
+        url("./photo/nav-ribbon.png")
+        center / 100% 100% no-repeat;
+
+    filter: drop-shadow(0 8px 12px #0003);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateX(-50%) scaleY(0.8);
+
+    transform-origin: top center;
+
+    transition: 0.3s ease;
+
+    z-index: 1;
+
+}
+
+.dh-about-lantern:hover > .dh-about-ribbon,
+.dh-about-lantern:focus-within > .dh-about-ribbon {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateX(-50%) scaleY(1);
+
+}
+
+#navbar .dh-about-ribbon a {
+
+    display: block;
+
+    padding: 10px 4px;
+
+    color: #584329 !important;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.4;
+    letter-spacing: 0;
+
+    text-align: center;
+    white-space: normal;
+
+    border-bottom:
+        1px solid rgba(143, 107, 59, 0.2);
+
+}
+
+#navbar .dh-about-ribbon a:last-child {
+    border-bottom: none;
+}
+
+#navbar .dh-about-ribbon a:hover {
+
+    color: #9b492e !important;
+
+    background: rgba(157, 111, 49, 0.12);
+
+}
+
+body.senior-mode #navbar .dh-about-lantern > a {
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   06 · 与 Accommodation、Season 同款标题
+========================================== */
+
+.about-hero {
+
+    display: block !important;
+
+    min-height: 0 !important;
+
+    padding: 115px 6% 35px !important;
+
+    background: transparent !important;
+
+    overflow: visible !important;
+
+    color: #65402a;
+
+}
+
+.about-hero::before,
+.about-hero::after {
+    display: none !important;
+}
+
+
+/* 标题框 */
+
+.about-hero .hero-content {
+
+    position: relative;
+    isolation: isolate;
+
+    display: block;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 80px auto 0;
+
+    padding: 95px 15% 75px;
+
+    text-align: center;
+
+}
+
+
+/* 标题框背景图片 */
+
+.about-hero .hero-content::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        url("./photo/accommodation-title-panel.png")
+        center / 100% 100% no-repeat;
+
+    opacity: 0.75;
+
+}
+
+
+/* 顶部莲花 */
+
+.dh-about-title-ornament {
+
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 108% !important;
+    max-width: none !important;
+
+    height: auto !important;
+
+    transform: translate(-50%, -50%);
+
+    opacity: 0.9;
+
+    z-index: 3;
+    pointer-events: none;
+
+}
+
+
+/* 上方小标题 */
+
+.about-hero .eyebrow {
+
+    margin: 0;
+
+    color: #a4774e !important;
+
+    font-family:
+        "DM Sans",
+        "Noto Sans SC",
+        sans-serif;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+    line-height: 1.7;
+
+}
+
+
+/* 英文、马来文标题 */
+
+.about-hero h1 {
+
+    font-family:
+        "Cormorant Garamond",
+        "Noto Serif SC",
+        serif;
+
+    font-size: clamp(36px, 5.4vw, 76px);
+
+    font-weight: 600;
+    line-height: 1.15;
+
+    color: #65402a !important;
+
+    margin: 18px 0 22px;
+
+    text-wrap: balance;
+
+}
+
+
+/* 中文标题 */
+
+html[lang^="zh"] .about-hero h1 {
+
+    font-size: clamp(38px, 6vw, 85px);
+
+}
+
+
+/* 移除原来的小横线 */
+
+.about-hero .hero-divider {
+    display: none;
+}
+
+
+/* 副标题 */
+
+.about-hero .hero-subtitle {
+
+    max-width: 740px;
+
+    margin: 0 auto;
+
+    color: #795e49 !important;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   07 · Check-in 同款底部引导框
+========================================== */
+
+.dh-about-bottom-banner {
+
+    box-sizing: border-box;
+
+    width: min(1450px, 92%);
+
+    margin: 30px auto 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    background: #171c19;
+
+    color: #fff9ed;
+
+    border-style: solid;
+    border-color: transparent;
+
+    border-width: 66px 18px 15px;
+
+    border-image:
+        url("./photo/footer-outer-frame.png")
+        156 55 42 55 stretch;
+
+    padding: 14px 18px 20px;
+
+}
+
+.dh-about-bottom-banner h2 {
+
+    font-family: var(--title-font);
+
+    font-size: 32px;
+    font-weight: 500;
+
+    margin: 0 0 8px;
+
+    color: #fff9ed;
+
+}
+
+.dh-about-bottom-banner p {
+
+    color: #dfd7c9;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    margin: 0;
+
+}
+
+.dh-about-bottom-banner .back-home {
+
+    margin: 0;
+
+    padding: 13px 17px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #d8b47c88;
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    color: #d8b47c;
+
+}
+
+.dh-about-bottom-banner .back-home:hover {
+
+    background: #d8b47c;
+
+    color: #171c19;
+
+}
+
+
+/* 纯深绿色 Footer，保留两位创作者署名 */
+
+footer.footer.dh-about-footer {
+
+    background: #171c19 !important;
+
+    border: none !important;
+    border-image: none !important;
+
+    padding: 27px 20px !important;
+
+    color: #d8b47c !important;
+
+}
+
+footer.dh-about-footer .footer-bottom {
+
+    padding: 0;
+
+    border: none;
+
+    color: #d8b47c;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   08 · 平板适配
+========================================== */
+
+@media (max-width: 1249px) {
+
+    #navbar {
+
+        grid-template-columns: 1fr auto !important;
+
+        gap: 10px !important;
+
+    }
+
+    #navbar .nav-actions {
+
+        grid-column: 2;
+        grid-row: 1;
+
+    }
+
+    #navbar .nav-links {
+
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        flex-wrap: wrap;
+
+        gap: 10px 18px !important;
+
+    }
+
+    .dh-about-lantern {
+
+        flex: 0 0 auto;
+
+        height: auto;
+
+    }
+
+    #navbar .dh-about-lantern > a {
+
+        position: static;
+
+        aspect-ratio: auto;
+
+        background: none;
+
+        padding: 4px;
+
+        font-size: 13px;
+
+        color: #65432e !important;
+
+        animation: none;
+
+        text-shadow: none;
+
+    }
+
+    #navbar.dh-scrolled .dh-about-lantern > a {
+
+        color: #fff9ed !important;
+
+    }
+
+    .dh-about-ribbon {
+
+        top: 100%;
+
+    }
+
+    .about-hero {
+
+        padding-top: 45px !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   09 · 手机适配
+========================================== */
+
+@media (max-width: 700px) {
+
+    .about-hero .hero-content {
+
+        padding: 48px 14% 40px;
+
+        margin-top: 40px;
+
+    }
+
+    .about-hero h1,
+    html[lang^="zh"] .about-hero h1 {
+
+        font-size: clamp(28px, 6vw, 42px);
+
+    }
+
+    .about-hero .eyebrow {
+
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+    .about-hero .hero-subtitle {
+
+        font-size: 13px;
+
+    }
+
+    .dh-about-bottom-banner {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        border-width: 40px 12px 12px;
+
+        padding: 12px 14px 16px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #navbar {
+
+        grid-template-columns: 1fr !important;
+
+        justify-items: center;
+
+    }
+
+    #navbar .logo,
+    #navbar .nav-actions,
+    #navbar .nav-links {
+
+        grid-column: 1;
+        grid-row: auto;
+
+    }
+
+    #navbar .nav-actions {
+        flex-wrap: wrap;
+    }
+
+    .dh-about-ribbon {
+
+        position: fixed;
+
+        top: var(--nav-height, 170px);
+
+        left: 50%;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #navbar .dh-about-lantern > a {
+        animation: none;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+(function () {
+
+    "use strict";
+
+    const nav = document.getElementById("navbar");
+
+    const menu = nav?.querySelector(".nav-links");
+
+    if (!nav || !menu || nav.dataset.dhAboutStyle) return;
+
+    nav.dataset.dhAboutStyle = "true";
+
+
+    /* ==========================================
+       01 · 添加标题莲花
+    ========================================== */
+
+    const hero = document.querySelector(
+        ".about-hero .hero-content"
+    );
+
+    if (hero) {
+
+        const ornament = document.createElement("img");
+
+        ornament.src = "./photo/ticket-divider.png";
+
+        ornament.className =
+            "dh-about-title-ornament";
+
+        ornament.alt = "";
+
+        hero.prepend(ornament);
+
+    }
+
+
+    /* ==========================================
+       02 · 页面链接和语言
+    ========================================== */
+
+    const HOME = "./Dunhuang improve.html";
+
+    function getLanguage() {
+
+        const lang =
+            document.documentElement.lang.toLowerCase();
+
+        if (lang.startsWith("zh")) return "zh";
+        if (lang.startsWith("ms")) return "ms";
+
+        return "en";
+
+    }
+
+    function homeURL(section, action = "") {
+
+        return HOME +
+            "?lang=" + getLanguage() +
+
+            (
+                action
+                    ? "&dhNav=" + encodeURIComponent(action)
+                    : ""
+            ) +
+
+            "#" + section;
+
+    }
+
+    function pageURL(page) {
+
+        return page + "?lang=" + getLanguage();
+
+    }
+
+
+    /* ==========================================
+       03 · 三语下拉菜单
+    ========================================== */
+
+    const submenus = {
+
+        navExplore: [
+
+            ["Cultural History", "历史文化",
+             "Sejarah Budaya", "history"],
+
+            ["Adventure", "沙漠探险",
+             "Pengembaraan", "adventure"],
+
+            ["Nature", "自然风光",
+             "Alam Semula Jadi", "nature"],
+
+            ["Gastronomy", "敦煌美食",
+             "Gastronomi", "food"],
+
+            ["Cultural Experiences", "文化体验",
+             "Pengalaman Budaya", "experience"]
+
+        ],
+
+        navJourney: [
+
+            ["Ticket Booking", "门票预约",
+             "Tempahan Tiket", "./ticket improve.html"],
+
+            ["Transport Guide", "交通指南",
+             "Panduan Pengangkutan", "./transport improve.html"],
+
+            ["Accommodation", "住宿推荐",
+             "Penginapan", "./accommodation improve.html"],
+
+            ["Best Season", "最佳季节",
+             "Musim Terbaik", "./season improve.html"],
+
+            ["Travel Strategy", "旅行攻略",
+             "Strategi Perjalanan", "./strategy.html"],
+
+            ["Check-in", "敦煌打卡",
+             "Daftar Masuk", "./checkin.html"],
+
+            ["Travel Memories", "旅行回忆",
+             "Kenangan Perjalanan", "./memories.html"]
+
+        ],
+
+        navStories: [
+
+            ["Nine-Colored Deer", "九色鹿的传说",
+             "Rusa Sembilan Warna", "story-0"],
+
+            ["Flying Apsaras", "飞天的极乐世界",
+             "Apsara Terbang", "story-1"],
+
+            ["Library Cave", "藏经洞的发现",
+             "Gua Manuskrip", "story-2"]
+
+        ],
+
+        navFAQ: [
+
+            ["Location", "敦煌位置",
+             "Lokasi", "faq-0"],
+
+            ["Attractions", "推荐景点",
+             "Tarikan", "faq-1"],
+
+            ["Best Time to Visit", "最佳旅游时间",
+             "Masa Terbaik", "faq-2"],
+
+            ["Historical Significance", "历史意义",
+             "Kepentingan Sejarah", "faq-3"],
+
+            ["Ticket Reservations", "门票预约",
+             "Tempahan Tiket", "faq-4"]
+
+        ]
+
+    };
+
+
+    const sections = {
+
+        navHome: "home",
+        navExplore: "experiences",
+        navJourney: "journey",
+        navStories: "stories",
+        navFAQ: "faq"
+
+    };
+
+
+    /* ==========================================
+       04 · 保留原导航链接，添加灯笼
+    ========================================== */
+
+    const links = Array.from(
+        menu.querySelectorAll(":scope > a")
+    );
+
+    links.forEach(link => {
+
+        const item = document.createElement("div");
+
+        item.className = "dh-about-lantern";
+
+        link.before(item);
+
+        item.appendChild(link);
+
+        const key = link.dataset.i18n;
+
+        if (submenus[key]) {
+
+            const ribbon = document.createElement("div");
+
+            ribbon.className = "dh-about-ribbon";
+
+            item.appendChild(ribbon);
+
+        }
+
+    });
+
+
+    function updateNavigation() {
+
+        const lang = getLanguage();
+
+        const index = {
+            en: 0,
+            zh: 1,
+            ms: 2
+        }[lang];
+
+        menu.querySelectorAll(
+            ".dh-about-lantern"
+        ).forEach(item => {
+
+            const link = item.querySelector(":scope > a");
+
+            const key = link.dataset.i18n;
+
+            if (sections[key]) {
+
+                link.href = homeURL(sections[key]);
+
+            }
+
+            if (key === "navAbout") {
+
+                const currentPage = new URL(
+                    window.location.href
+                );
+
+                currentPage.searchParams.set("lang", lang);
+
+                link.href = currentPage.href;
+
+            }
+
+            if (link.dataset.dhReviewsNav === "true") {
+
+                link.textContent = [
+                    "REVIEWS",
+                    "旅人说",
+                    "ULASAN"
+                ][index];
+
+                link.href = homeURL("dhReviews");
+
+            }
+
+            const ribbon = item.querySelector(
+                ".dh-about-ribbon"
+            );
+
+            if (ribbon && submenus[key]) {
+
+                ribbon.replaceChildren();
+
+                submenus[key].forEach(data => {
+
+                    const a = document.createElement("a");
+
+                    a.textContent = data[index];
+
+                    a.href = key === "navJourney"
+
+                        ? pageURL(data[3])
+
+                        : homeURL(sections[key], data[3]);
+
+                    ribbon.appendChild(a);
+
+                });
+
+            }
+
+        });
+
+        const logo = nav.querySelector(".logo");
+
+        if (logo) logo.href = homeURL("home");
+
+        const homeButton = document.querySelector(
+            ".dh-floating-home"
+        );
+
+        if (homeButton) {
+
+            homeButton.href = homeURL("home");
+
+        }
+
+        const backHome = document.querySelector(
+            ".dh-about-bottom-banner .back-home"
+        );
+
+        if (backHome) {
+
+            backHome.href = homeURL("home");
+
+        }
+
+    }
+
+
+    /* ==========================================
+       05 · 将原 Footer 内容移动到引导框
+       不删除任何原有文字及署名
+    ========================================== */
+
+    const footer = document.querySelector("footer.footer");
+
+    if (footer) {
+
+        const heading = footer.querySelector(":scope > h2");
+
+        const description = footer.querySelector(":scope > p");
+
+        const button = footer.querySelector(".back-home");
+
+        if (heading && description && button) {
+
+            const banner = document.createElement("section");
+
+            banner.className = "dh-about-bottom-banner";
+
+            const text = document.createElement("div");
+
+            text.appendChild(heading);
+            text.appendChild(description);
+
+            banner.appendChild(text);
+            banner.appendChild(button);
+
+            footer.before(banner);
+
+            footer.classList.add("dh-about-footer");
+
+        }
+
+    }
+
+
+    /* ==========================================
+       06 · 滚动导航和三语同步
+    ========================================== */
+
+    function syncNavbar() {
+
+        nav.classList.toggle(
+            "dh-scrolled",
+            window.scrollY > 30
+        );
+
+        document.documentElement.style.setProperty(
+
+            "--nav-height",
+
+            nav.offsetHeight + "px"
+
+        );
+
+    }
+
+    window.addEventListener(
+        "scroll",
+        syncNavbar,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        "resize",
+        syncNavbar
+    );
+
+    if ("ResizeObserver" in window) {
+
+        new ResizeObserver(syncNavbar).observe(nav);
+
+    }
+
+    new MutationObserver(
+        updateNavigation
+    ).observe(document.documentElement, {
+
+        attributes: true,
+        attributeFilter: ["lang"]
+
+    });
+
+    updateNavigation();
+
+    syncNavbar();
+
+})();
+
+</script>
+<style>
+
+/* ==========================================
+   ABOUT · COMPACT LAYOUT
+========================================== */
+
+
+/* 01 · 减少各部分之间的距离 */
+
+.intro-section {
+    padding: 30px 6% 20px !important;
+}
+
+.creators-section {
+    padding: 25px 6% 35px !important;
+}
+
+.project-section {
+    padding: 35px 6% !important;
+}
+
+.concept-section {
+    padding: 35px 6% 45px !important;
+}
+
+
+/* 02 · 统一内容宽度 */
+
+.intro-content,
+.creators-container,
+.project-container,
+.concept-grid {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* 03 · 标题和正文间距 */
+
+.section-heading {
+    margin-bottom: 26px !important;
+}
+
+.section-heading h2 {
+    margin: 8px 0 12px !important;
+}
+
+.decor-line {
+    margin: 12px auto 16px !important;
+}
+
+.section-heading p {
+    max-width: 900px;
+    line-height: 1.8;
+}
+
+.intro-section .section-heading {
+    margin-bottom: 0 !important;
+}
+
+
+/* ==========================================
+   04 · 创作者区域左右排列
+========================================== */
+
+.creators-container {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+
+    gap: 22px 28px;
+
+    align-items: center;
+
+}
+
+
+/* 标题横跨两列 */
+
+.creators-container > .section-heading {
+
+    grid-column: 1 / -1;
+
+    margin-bottom: 0 !important;
+
+}
+
+
+/* 左边：原有合照框 */
+
+.creators-image-frame {
+
+    grid-column: 1;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
+    padding: 22px;
+
+}
+
+.creators-image {
+
+    width: 100%;
+
+    height: auto;
+
+    max-height: 650px;
+
+    object-fit: contain;
+
+}
+
+.image-caption {
+
+    margin-top: 15px;
+
+}
+
+
+/* 右边：两位创作者信息 */
+
+.creators-grid {
+
+    grid-column: 2;
+
+    width: 100%;
+    max-width: none;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+
+    margin: 0;
+
+}
+
+.creator-card {
+
+    padding: 24px 28px !important;
+
+}
+
+.creator-number {
+
+    margin-bottom: 3px;
+
+}
+
+.creator-initials {
+
+    margin: 7px 0 12px;
+
+}
+
+.creator-divider {
+
+    margin-bottom: 12px;
+
+}
+
+.creator-info {
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================
+   05 · 项目介绍
+========================================== */
+
+.project-container {
+
+    gap: 30px;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+}
+
+.project-decoration {
+
+    min-height: 300px;
+
+    padding: 30px;
+
+}
+
+.project-symbol {
+    margin-bottom: 12px;
+}
+
+.project-text h2 {
+
+    margin: 10px 0 15px;
+
+}
+
+.project-text p {
+
+    line-height: 1.85;
+
+}
+
+
+/* ==========================================
+   06 · 设计理念
+========================================== */
+
+.concept-grid {
+
+    gap: 18px;
+
+}
+
+.concept-card {
+
+    padding: 28px 24px;
+
+}
+
+.concept-icon {
+
+    margin-bottom: 12px;
+
+}
+
+.concept-card h3 {
+
+    margin-bottom: 10px;
+
+}
+
+
+/* ==========================================
+   07 · 底部留白
+========================================== */
+
+.dh-about-bottom-banner {
+
+    margin-top: 12px;
+
+    margin-bottom: 40px;
+
+}
+
+
+/* ==========================================
+   08 · 手机和小屏幕适配
+========================================== */
+
+@media (max-width: 800px) {
+
+    .creators-container,
+    .project-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+    }
+
+    .creators-image-frame,
+    .creators-grid {
+
+        grid-column: 1;
+
+    }
+
+    .concept-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+    }
+
+    .creator-card,
+    .concept-card {
+
+        padding: 24px 20px !important;
+
+    }
+
+    .intro-section,
+    .creators-section,
+    .project-section,
+    .concept-section {
+
+        padding-top: 25px !important;
+
+        padding-bottom: 25px !important;
+
+    }
+
+}
+
+</style>
+<style>
+
+/* ==========================================
+   MEET THE CREATORS · 敦煌装饰外框
+========================================== */
+
+.creators-section .creators-container {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 0 auto;
+
+    /* 透明边框 */
+
+    border-style: solid;
+
+    border-color: transparent;
+
+    border-width: 135px 130px 110px;
+
+    border-image-source:
+        url("./photo/creators-outer-frame.png");
+
+    border-image-slice: 300 290 250 290;
+
+    border-image-repeat: stretch;
+
+    /* 内容与边框的距离 */
+
+    padding: 8px 10px 15px;
+
+    background: transparent;
+
+}
+
+
+/* 标题与内容距离 */
+
+.creators-container > .section-heading {
+
+    grid-column: 1 / -1;
+
+    margin-bottom: 12px !important;
+
+}
+
+
+/* 手机端适配 */
+
+@media (max-width: 800px) {
+
+    .creators-section .creators-container {
+
+        border-width: 65px 45px 52px;
+
+        padding: 5px;
+
+    }
+
+}
+
+</style>
+<style>
+
+/* ==========================================
+   01 · 取消原来包住全部内容的大框
+========================================== */
+
+.creators-section .creators-container {
+
+    display: flex !important;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 1450px;
+
+    margin: 0 auto;
+
+    padding: 0 !important;
+
+    border: none !important;
+    border-image: none !important;
+
+    background: transparent;
+
+    gap: 20px;
+
+}
+
+
+/* ==========================================
+   02 · 认识创作者：独立标题框
+========================================== */
+
+.creators-container > .section-heading {
+
+    box-sizing: border-box;
+
+    width: min(680px, 100%);
+
+    margin: 0 auto !important;
+
+    padding: 12px 28px;
+
+    border: 26px solid transparent;
+
+    border-image:
+        url("./photo/strategy-pass-cover.png")
+        300 stretch;
+
+    background: rgba(255, 249, 237, 0.4);
+
+}
+
+.creators-container > .section-heading h2 {
+
+    margin: 8px 0 !important;
+
+    font-size: clamp(30px, 4vw, 58px);
+
+}
+
+.creators-container > .section-heading .decor-line {
+
+    display: none;
+
+}
+
+
+/* ==========================================
+   03 · 照片与人物介绍的独立大框
+========================================== */
+
+.dh-creators-content {
+
+    box-sizing: border-box;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 25px;
+
+    width: 100%;
+
+    border-style: solid;
+    border-color: transparent;
+
+    border-width: 85px 85px 75px;
+
+    border-image-source:
+        url("./photo/creators-outer-frame.png");
+
+    border-image-slice: 300 290 250 290;
+
+    border-image-repeat: stretch;
+
+    padding: 5px 10px;
+
+    background: transparent;
+
+}
+
+
+/* 左边合照 */
+
+.dh-creators-content .creators-image-frame {
+
+    grid-column: 1;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
+}
+
+
+/* 右边人物介绍 */
+
+.dh-creators-content .creators-grid {
+
+    grid-column: 2;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+
+}
+
+
+/* ==========================================
+   04 · 手机适配
+========================================== */
+
+@media (max-width: 800px) {
+
+    .dh-creators-content {
+
+        grid-template-columns: 1fr;
+
+        border-width: 55px 35px 45px;
+
+        padding: 5px;
+
+    }
+
+    .dh-creators-content .creators-image-frame,
+    .dh-creators-content .creators-grid {
+
+        grid-column: 1;
+
+    }
+
+    .creators-container > .section-heading {
+
+        border-width: 20px;
+
+        padding: 8px 10px;
+
+    }
+
+}
+
+</style>
+
+
+<script>
+
+(function () {
+
+    const container = document.querySelector(
+        ".creators-container"
+    );
+
+    if (!container) return;
+
+    if (container.querySelector(".dh-creators-content")) {
+        return;
+    }
+
+    const photo = container.querySelector(
+        ".creators-image-frame"
+    );
+
+    const info = container.querySelector(
+        ".creators-grid"
+    );
+
+    if (!photo || !info) return;
+
+    const frame = document.createElement("div");
+
+    frame.className = "dh-creators-content";
+
+    container.appendChild(frame);
+
+    frame.appendChild(photo);
+    frame.appendChild(info);
+
+})();
+</script>
+<style>
+
+/* ==========================================
+   ABOUT · CREATOR LAYOUT REFINEMENT
+========================================== */
+
+/* 01 · 整个区域向外扩展 */
+
+.creators-section {
+
+    padding-left: 2.5% !important;
+    padding-right: 2.5% !important;
+
+}
+
+.creators-section .creators-container {
+
+    width: 100%;
+
+    max-width: 1600px;
+
+    gap: 24px;
+
+}
+
+
+/* ==========================================
+   02 · 认识创作者标题框
+========================================== */
+
+.creators-container > .section-heading {
+
+    width: min(850px, 100%) !important;
+
+    border-width: 36px !important;
+
+    border-image-slice: 225 225 !important;
+
+    padding: 15px 35px !important;
+
+    margin: 0 auto !important;
+
+}
+
+
+/* ==========================================
+   03 · 下方完整装饰框
+========================================== */
+
+.dh-creators-content {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: start !important;
+
+    gap: 30px;
+
+    box-sizing: border-box;
+
+    /* 完整显示四角飘带 */
+
+    border: none !important;
+
+    border-image: none !important;
+
+    background:
+        url("./photo/creators-outer-frame.png")
+        center / 100% 100% no-repeat;
+
+    /* 以原图比例为基础，减少压缩 */
+
+    aspect-ratio: 4 / 3;
+
+    padding: 19% 12% 12% !important;
+
+}
+
+
+/* ==========================================
+   04 · 左边：图片和团队介绍
+========================================== */
+
+.dh-creators-left {
+
+    grid-column: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-self: start;
+
+    width: 100%;
+
+    min-width: 0;
+
+    gap: 20px;
+
+}
+
+
+/* 图片向上对齐 */
+
+.dh-creators-left .creators-image-frame {
+
+    width: 100%;
+
+    margin: 0 !important;
+
+    padding: 20px;
+
+}
+
+
+/* Who We Are 直接放到照片下方 */
+
+.dh-creators-left .intro-section {
+
+    width: 100%;
+
+    padding: 5px 12px !important;
+
+    margin: 0 !important;
+
+    background: transparent !important;
+
+}
+
+.dh-creators-left .intro-content {
+
+    width: 100%;
+
+    margin: 0;
+
+}
+
+.dh-creators-left .section-heading {
+
+    margin: 0 !important;
+
+    text-align: center;
+
+}
+
+.dh-creators-left .section-heading h2 {
+
+    font-size: clamp(28px, 3.5vw, 48px);
+
+    margin: 8px 0 12px;
+
+}
+
+.dh-creators-left .section-heading p {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+}
+
+.dh-creators-left .decor-line {
+
+    margin: 12px auto;
+
+}
+
+
+/* ==========================================
+   05 · 右边人物介绍卡片
+========================================== */
+
+.dh-creators-content .creators-grid {
+
+    grid-column: 2;
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+
+    align-self: start;
+
+}
+
+.dh-creators-content .creator-card {
+
+    width: 100%;
+
+    height: auto;
+
+    padding: 28px 25px !important;
+
+}
+
+
+/* ==========================================
+   06 · 小屏幕适配
+========================================== */
+
+@media (max-width: 800px) {
+
+    .dh-creators-content {
+
+        grid-template-columns: 1fr;
+
+        aspect-ratio: auto;
+
+        gap: 24px;
+
+        background: transparent;
+
+        border-style: solid !important;
+
+        border-color: transparent !important;
+
+        border-width: 65px 40px 55px !important;
+
+        border-image:
+            url("./photo/creators-outer-frame.png")
+            300 290 250 290 stretch !important;
+
+        padding: 8px !important;
+
+    }
+
+    .dh-creators-left,
+    .dh-creators-content .creators-grid {
+
+        grid-column: 1;
+
+    }
+
+    .creators-container > .section-heading {
+
+        border-width: 24px !important;
+
+        padding: 10px !important;
+
+    }
+
+}
+
+</style>
+
+
+<script>
+
+(function () {
+
+    const frame = document.querySelector(
+        ".dh-creators-content"
+    );
+
+    const intro = document.querySelector(
+        ".intro-section"
+    );
+
+    const photo = document.querySelector(
+        ".creators-image-frame"
+    );
+
+    if (!frame || !intro || !photo) return;
+
+    if (frame.querySelector(".dh-creators-left")) {
+        return;
+    }
+
+    /* 创建左侧区域 */
+
+    const left = document.createElement("div");
+
+    left.className = "dh-creators-left";
+
+    frame.prepend(left);
+
+    /* 将照片和 Who We Are 归到一起 */
+
+    left.appendChild(photo);
+
+    left.appendChild(intro);
+
+})();
+
+</script>
+<style>
+
+/* 整个创作者板块往上移动 */
+
+.creators-section {
+
+    padding-top: 0 !important;
+
+    margin-top: -15px;
+
+}
+
+.dh-creators-content {
+
+    position: relative;
+
+}
+
+
+/* 标题移到两侧飘带之间 */
+
+.dh-creators-content > .dh-creators-heading {
+
+    position: absolute;
+
+    top: 7.5%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 58%;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    border: none !important;
+
+    border-image: none !important;
+
+    background: transparent !important;
+
+    text-align: center;
+
+    z-index: 2;
+
+}
+
+
+/* 上方小标题 */
+
+.dh-creators-heading .eyebrow {
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    color: #a4774e;
+
+}
+
+
+/* Meet the Creators */
+
+.dh-creators-heading h2 {
+
+    font-size: clamp(30px, 4vw, 58px);
+
+    line-height: 1.15;
+
+    margin: 10px 0 0 !important;
+
+    color: #65402a;
+
+}
+
+.dh-creators-heading .decor-line {
+
+    display: none !important;
+
+}
+
+
+/* 手机端 */
+
+@media (max-width: 800px) {
+
+    .dh-creators-content > .dh-creators-heading {
+
+        position: static;
+
+        transform: none;
+
+        grid-column: 1 / -1;
+
+        width: 100%;
+
+        margin-bottom: 12px !important;
+
+    }
+
+    .dh-creators-heading h2 {
+
+        font-size: 32px;
+
+    }
+
+}
+
+</style>
+
+
+<script>
+
+(function () {
+
+    const heading = document.querySelector(
+        ".creators-container > .section-heading"
+    );
+
+    const frame = document.querySelector(
+        ".dh-creators-content"
+    );
+
+    if (!heading || !frame) return;
+
+    heading.classList.add("dh-creators-heading");
+
+    frame.prepend(heading);
+
+})();
+
+</script>
+<style>
+
+/* 取消上方标题区域的底部留白 */
+
+.about-hero {
+    padding-bottom: 0 !important;
+}
+
+
+/* 创作者板块整体往上移动 */
+
+.creators-section {
+
+    margin-top: -50px !important;
+
+    padding-top: 0 !important;
+
+}
+
+
+/* 手机端避免重叠 */
+
+@media (max-width: 800px) {
+
+    .creators-section {
+        margin-top: 0 !important;
+    }
+
+}
+
+</style>
+</body>
+</html>

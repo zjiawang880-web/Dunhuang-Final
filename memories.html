@@ -1,0 +1,8712 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>My Dunhuang Memories | DUNHUANG</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --night: #171c19;
+  --brown: #96583f;
+  --darkbrown: #51342c;
+  --gold: #d8b47c;
+  --paper: #f7efe5;
+  --cream: #fffaf3;
+  --line: #e6d2bc;
+  --muted: #927d70;
+  --serif: "Cormorant Garamond", "Noto Serif SC", serif;
+  --sans: "DM Sans", "Noto Sans SC", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 140px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--darkbrown);
+  font-family: var(--sans);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 90px;
+  padding: 15px 4%;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 25px;
+  align-items: center;
+
+  background: transparent;
+  color: white;
+  transition: background .25s;
+}
+
+.navbar.scrolled,
+body.senior-mode .navbar {
+  background: rgba(23,28,25,.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 25px #0003;
+}
+
+.logo {
+  font: 600 36px var(--serif);
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-actions,
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lang-btn,
+.senior-button {
+  min-height: 46px;
+  padding: 9px 13px;
+
+  background: transparent;
+  border: 1px solid #ffffff80;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.senior-button {
+  border-color: var(--gold);
+  border-radius: 5px;
+}
+
+.lang-btn.active,
+.lang-btn:hover,
+.senior-button:hover,
+.senior-button.active {
+  background: var(--gold);
+  color: var(--night);
+  border-color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  min-height: 550px;
+  padding: 156px 7% 95px;
+  color: var(--cream);
+
+  background: linear-gradient(
+    112deg,
+    #5e372f 0%,
+    #8e5d49 51%,
+    #c58960 100%
+  );
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -140px;
+  top: 40px;
+
+  width: 610px;
+  height: 610px;
+  border: 1px solid #f0d3aa55;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -170px;
+
+  height: 240px;
+  border-radius: 50%;
+  background: #ddad8350;
+  z-index: -1;
+}
+
+.hero-inner {
+  max-width: 1320px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1fr .7fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.eyebrow {
+  color: #ebc995;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font: 500 clamp(60px,7vw,100px)/1.03 var(--serif);
+  margin: 21px 0 23px;
+}
+
+.hero h1 em {
+  color: #eecb96;
+  font-weight: 400;
+}
+
+.hero p {
+  max-width: 660px;
+  color: #f8e8d9;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.hero-actions a {
+  padding: 13px 20px;
+  border: 1px solid #edc89999;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff6e6;
+}
+
+.hero-actions a:hover {
+  background: #ffffff17;
+}
+
+.hero-book {
+  position: relative;
+  margin: auto;
+
+  width: min(290px,76%);
+  height: 360px;
+
+  transform: rotate(8deg);
+  border-radius: 5px 17px 17px 5px;
+
+  background: linear-gradient(
+    120deg,
+    #d9b98c 0%,
+    #f5e5c6 17%,
+    #f9efda 100%
+  );
+
+  box-shadow:
+    20px 22px 0 #50332450,
+    0 25px 60px #24110e4d;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  color: #96583f;
+  border-left: 12px solid #c99b70;
+}
+
+.hero-book::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid #cda777;
+}
+
+.hero-book .emblem {
+  font-size: 74px;
+  color: #b99460;
+  line-height: 1;
+}
+
+.hero-book strong {
+  font: 600 34px/1.05 var(--serif);
+  margin-top: 23px;
+}
+
+.hero-book small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 17px;
+}
+
+/* THREE TRAVEL STAGES */
+
+.stage-strip {
+  padding: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(15px,5vw,70px);
+  flex-wrap: wrap;
+
+  background: #eadeca;
+  border-bottom: 1px solid #d7c3ac;
+  color: #846b59;
+}
+
+.stage-strip a,
+.stage-strip span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.stage-strip .current {
+  color: #96583f;
+}
+
+.stage-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ab8868;
+}
+
+/* MAIN CONTENT */
+
+.page {
+  width: min(1370px,92%);
+  margin: auto;
+  padding: 76px 0 95px;
+}
+
+.section-intro {
+  text-align: center;
+  margin: 0 auto 40px;
+  max-width: 750px;
+}
+
+.section-intro h2 {
+  font: 500 clamp(45px,5vw,69px)/1.12 var(--serif);
+  margin: 13px 0;
+  color: #51342c;
+}
+
+.section-intro p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns:
+    minmax(0,1.7fr)
+    minmax(260px,.83fr);
+
+  gap: 23px;
+  align-items: start;
+}
+
+.card {
+  background: #fffdf9;
+  border: 1px solid #e7d5c2;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px #6a3f290c;
+  padding: 29px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.overline {
+  display: block;
+  color: #ab825f;
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  font-weight: 700;
+}
+
+.card-title h3 {
+  font: 600 32px var(--serif);
+  margin: 6px 0 0;
+}
+
+.subtle {
+  color: #957e6d;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* EDITOR */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.field label {
+  color: #744d39;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  background: #fffaf3;
+  border: 1px solid #dfc9b3;
+  border-radius: 8px;
+  padding: 13px 14px;
+  color: #553b31;
+  outline: none;
+  font-size: 13px;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: #a26c4b;
+  box-shadow: 0 0 0 3px #96583f18;
+}
+
+.field textarea {
+  min-height: 122px;
+  line-height: 1.85;
+  resize: vertical;
+}
+
+/* PHOTO UPLOAD */
+
+.photo-upload {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 80px;
+  padding: 16px;
+
+  border: 1px dashed #cfae91;
+  background: #f9f0e5;
+  border-radius: 10px;
+
+  color: #895b43;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.photo-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.photo-strip {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+.photo-tile {
+  position: relative;
+  width: 92px;
+  height: 96px;
+
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #eddfcd;
+}
+
+.photo-tile.selected {
+  border-color: #96583f;
+}
+
+.photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.photo-tile button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+
+  background: #51342ce5;
+  color: white;
+  border: 0;
+  border-radius: 50%;
+
+  width: 24px;
+  height: 24px;
+  font-size: 15px;
+}
+
+.photo-tile span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  background: #51342cb8;
+  color: white;
+  text-align: center;
+  font-size: 9px;
+  padding: 3px;
+  pointer-events: none;
+}
+
+/* PHOTO REMIX */
+
+.remix {
+  margin-top: 28px;
+  padding: 22px;
+
+  background: #f7ecdf;
+  border: 1px solid #ead1b8;
+  border-radius: 12px;
+}
+
+.remix-heading h4 {
+  font: 600 27px var(--serif);
+  margin: 7px 0;
+}
+
+.remix-heading p {
+  font-size: 12px;
+  color: #917a68;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.template-tabs {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 20px 0 15px;
+}
+
+.template-tab {
+  border: 1px solid #d6b89b;
+  background: #fffaf3;
+  color: #82553c;
+
+  padding: 11px 17px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.template-tab.active {
+  background: #96583f;
+  border-color: #96583f;
+  color: white;
+}
+
+.remix-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.poster-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0,1fr)
+    minmax(0,.8fr);
+
+  gap: 18px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.poster-frame {
+  padding: 10px;
+  background: #ddc7a8;
+  border-radius: 10px;
+  box-shadow: 0 13px 28px #6c44302b;
+  min-width: 0;
+}
+
+.poster-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f0e4d1;
+  border-radius: 3px;
+}
+
+.poster-hint {
+  font-size: 12px;
+  color: #896c58;
+  line-height: 2;
+}
+
+.poster-hint strong {
+  color: #6c4b39;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  border: 1px solid #96583f;
+  background: #96583f;
+  color: white;
+
+  border-radius: 8px;
+  padding: 13px 18px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.btn:hover {
+  background: #7a4934;
+}
+
+.btn.secondary {
+  background: #fffaf3;
+  color: #96583f;
+}
+
+.btn.secondary:hover {
+  background: #f3e2cc;
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.status {
+  font-size: 12px;
+  color: #86644e;
+  line-height: 1.7;
+  min-height: 18px;
+  margin: 12px 0 0;
+}
+
+/* SAVED MEMORY LIST */
+
+.sidebar {
+  position: sticky;
+  top: 112px;
+}
+
+.memory-items {
+  display: grid;
+  gap: 11px;
+  max-height: 650px;
+  overflow: auto;
+  padding-right: 3px;
+}
+
+.memory-item {
+  display: grid;
+  grid-template-columns: 69px 1fr;
+  gap: 12px;
+
+  padding: 10px;
+  border: 1px solid #ead7c4;
+  background: #fffaf3;
+  border-radius: 10px;
+}
+
+.memory-item img,
+.memory-thumb-fallback {
+  width: 69px;
+  height: 77px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #e8d5bd;
+
+  display: grid;
+  place-items: center;
+  color: #a67e58;
+  font-size: 25px;
+}
+
+.memory-info {
+  min-width: 0;
+}
+
+.memory-info strong {
+  display: block;
+  font-size: 14px;
+  color: #704833;
+  overflow-wrap: anywhere;
+}
+
+.memory-info small {
+  display: block;
+  color: #a18874;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.memory-tools {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.memory-tools button {
+  border: 1px solid #dfc6ad;
+  border-radius: 5px;
+  background: #fffdf7;
+  color: #845940;
+
+  font-size: 11px;
+  padding: 5px 7px;
+}
+
+.memory-tools button:hover {
+  background: #f1deca;
+}
+
+.memory-empty {
+  font-size: 13px;
+  color: #a18874;
+  line-height: 1.8;
+
+  border: 1px dashed #d9bd9d;
+  padding: 24px 16px;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.finish-btn {
+  width: 100%;
+  margin-top: 20px;
+  background: #754636;
+  padding: 16px;
+
+  border-radius: 8px;
+  color: #fff7e8;
+  font-size: 14px;
+  font-weight: 700;
+  border: 0;
+}
+
+.finish-btn:hover {
+  background: #96583f;
+}
+
+.finish-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.privacy-note {
+  margin-top: 15px;
+  font-size: 11px;
+  color: #9b8069;
+  line-height: 1.8;
+}
+
+/* FLIPBOOK */
+
+#bookStage {
+  margin-top: 15px;
+}
+
+.book-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  flex-direction: column;
+}
+
+.book {
+  position: relative;
+  width: min(690px,100%);
+  min-height: 650px;
+  padding: 13px 13px 13px 24px;
+
+  border-radius: 6px 21px 21px 6px;
+  background: #764a36;
+
+  box-shadow:
+    14px 18px 0 #a17d5b52,
+    23px 28px 45px #49312633;
+
+  perspective: 1800px;
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 12px;
+
+  background: repeating-linear-gradient(
+    to right,
+    #b98b67 0px,
+    #b98b67 2px,
+    #e0c5a0 3px,
+    #f1dfbc 4px
+  );
+
+  border-radius: 3px;
+}
+
+.book-page {
+  position: relative;
+  min-height: 625px;
+  padding: 34px 39px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    105deg,
+    #e8d4b8 0%,
+    #fffaf0 9%,
+    #fff9eb 100%
+  );
+
+  border: 1px solid #dcc4a5;
+  border-radius: 3px 14px 14px 3px;
+  box-shadow: inset 13px 0 18px #87684b15;
+}
+
+.book-page.flip-next {
+  animation: pageNext .55s ease both;
+  transform-origin: left center;
+}
+
+.book-page.flip-prev {
+  animation: pagePrev .55s ease both;
+  transform-origin: left center;
+}
+
+@keyframes pageNext {
+  0% {
+    transform: rotateY(-65deg);
+    opacity: .35;
+  }
+
+  100% {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pagePrev {
+  0% {
+    transform: rotateY(65deg);
+    opacity: .35;
+  }
+
+  100% {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+}
+
+.book-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ab8262;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.book-cover-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 525px;
+  gap: 18px;
+}
+
+.book-cover-content .big-symbol {
+  font-size: 94px;
+  color: #b28e5d;
+  line-height: 1;
+}
+
+.book-cover-content h2 {
+  font: 600 clamp(44px,6vw,76px)/1.04 var(--serif);
+  color: #925740;
+  margin: 0;
+}
+
+.book-cover-content p {
+  font-size: 13px;
+  color: #9d795d;
+  letter-spacing: 2px;
+}
+
+.book-entry-image {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+
+  background: #ead8be;
+  border-radius: 7px;
+  border: 1px solid #e5d1b9;
+  margin: 20px 0;
+}
+
+.book-entry-title {
+  font: 600 clamp(31px,4vw,49px)/1.1 var(--serif);
+  margin: 8px 0;
+  color: #734832;
+  overflow-wrap: anywhere;
+}
+
+.book-entry-date {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #ac8664;
+}
+
+.book-entry-diary {
+  font-size: 13px;
+  line-height: 1.95;
+  color: #765947;
+
+  white-space: pre-wrap;
+  overflow-y: auto;
+  max-height: 127px;
+  overflow-wrap: anywhere;
+}
+
+.book-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.book-controls button {
+  min-width: 135px;
+}
+
+.book-count {
+  min-width: 85px;
+  text-align: center;
+  font-size: 12px;
+  color: #805d44;
+}
+
+.end-symbol {
+  font-size: 76px;
+  color: #bc9767;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 28px 20px;
+  background: #171c19;
+  color: #d8b47c;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* SENIOR MODE */
+
+body.senior-mode .subtle,
+body.senior-mode .field label,
+body.senior-mode .memory-info small,
+body.senior-mode .book-entry-diary {
+  font-size: 18px;
+}
+
+body.senior-mode .nav-links a {
+  font-size: 18px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1240px) {
+  .navbar {
+    grid-template-columns: auto 1fr;
+    row-gap: 10px;
+  }
+
+  .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .sidebar {
+    top: 145px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero p {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-book {
+    width: 205px;
+    height: 250px;
+  }
+
+  .hero-book strong {
+    font-size: 24px;
+  }
+
+  .hero-book .emblem {
+    font-size: 52px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .poster-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 13px 4%;
+    gap: 10px;
+  }
+
+  .logo,
+  .nav-actions,
+  .nav-links {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .nav-actions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    gap: 9px 15px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .logo {
+    font-size: 30px;
+  }
+
+  .lang-btn,
+  .senior-button {
+    min-height: 39px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 205px 6% 65px;
+  }
+
+  .hero h1 {
+    font-size: 53px;
+  }
+
+  .stage-strip {
+    gap: 12px;
+  }
+
+  .page {
+    padding: 55px 0;
+  }
+
+  .card {
+    padding: 19px;
+  }
+
+  .form-grid,
+  .remix-controls,
+  .poster-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-frame {
+    max-width: 440px;
+    margin: auto;
+  }
+
+  .book {
+    min-height: 530px;
+    padding-left: 18px;
+  }
+
+  .book-page {
+    min-height: 510px;
+    padding: 25px 20px;
+  }
+
+  .book-entry-image {
+    height: 245px;
+  }
+
+  .book-entry-diary {
+    max-height: 105px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar" id="navbar" aria-label="Main navigation">
+
+  <a class="logo" href="./Dunhuang Improve.html#home">
+    DUNHUANG<span>.</span>
+  </a>
+
+  <ul class="nav-links">
+
+    <li>
+      <a href="./Dunhuang Improve.html#home" data-i="navHome">
+        HOME
+      </a>
+    </li>
+
+    <li>
+      <a href="./Dunhuang Improve.html#experiences" data-i="navExplore">
+        EXPLORE
+      </a>
+    </li>
+
+    <li>
+      <a href="./Dunhuang Improve.html#journey" data-i="navJourney">
+        JOURNEY
+      </a>
+    </li>
+
+    <li>
+      <a href="./Dunhuang Improve.html#storyJourney" data-i="navStories">
+        STORIES
+      </a>
+    </li>
+
+    <li>
+      <a href="./Dunhuang Improve.html#faq" data-i="navFAQ">
+        FAQ
+      </a>
+    </li>
+
+    <li>
+      <a href="./about.html" data-i="navAbout">
+        ABOUT
+      </a>
+    </li>
+
+  </ul>
+
+  <div class="nav-actions">
+
+    <div class="language-switcher">
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-lang="ms">BM</button>
+    </div>
+
+    <button type="button" class="senior-button" id="seniorButton">
+      👓 <span data-i="senior">Senior Mode</span>
+    </button>
+
+  </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+  <div class="hero-inner">
+
+    <div>
+
+      <span class="eyebrow">
+        DUNHUANG · MEMORY COLLECTION
+      </span>
+
+      <h1 data-html="heroTitle">
+        The Journey<br>
+        <em>Lives On.</em>
+      </h1>
+
+      <p data-i="heroText">
+        Add your favourite places, photos and diary entries.
+        Turn every memory into a page worth keeping.
+      </p>
+
+      <div class="hero-actions">
+
+        <a href="#workStage" data-i="heroStart">
+          CREATE MY MEMORY BOOK ↗
+        </a>
+
+        <a href="./checkin.html" data-i="backCheckin">
+          BACK TO CHECK-IN
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-book" aria-hidden="true">
+      <span class="emblem">✧</span>
+      <strong>My Dunhuang<br>Memory Book</strong>
+      <small>EXPLORE · REMEMBER · KEEP</small>
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- THREE STAGES -->
+
+
+<style>
+/* ==========================================
+   DUNHUANG · THREE TRAVEL STAGES
+========================================== */
+
+.dh-stage-nav {
+  width: 100%;
+  background: #efe1cc;
+  border-top: 1px solid #d6b89b;
+  border-bottom: 1px solid #d6b89b;
+  padding: 17px 5%;
+}
+
+.dh-stage-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+}
+
+.dh-stage-link {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-height: 70px;
+  padding: 11px 16px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  color: #967b67;
+  text-decoration: none;
+  text-align: center;
+
+  transition: background .2s, color .2s;
+}
+
+.dh-stage-number {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: .8;
+}
+
+.dh-stage-text {
+  font-family:
+    "Noto Serif SC",
+    "Cormorant Garamond",
+    serif;
+
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.dh-stage-link:hover {
+  background: #f9f0e4;
+  color: #96583f;
+  border-color: #dcc1a5;
+}
+
+.dh-stage-link.active {
+  background: #96583f;
+  color: #fff8ea;
+  border-color: #96583f;
+}
+
+.dh-stage-link.active .dh-stage-number {
+  color: #e9c89b;
+}
+
+.dh-stage-link:focus-visible {
+  outline: 3px solid #b78655;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+
+  .dh-stage-nav {
+    padding: 12px 3%;
+  }
+
+  .dh-stage-inner {
+    gap: 6px;
+  }
+
+  .dh-stage-link {
+    padding: 10px 5px;
+    min-height: 76px;
+  }
+
+  .dh-stage-number {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .dh-stage-text {
+    font-size: 12px;
+  }
+}
+
+body.senior-mode .dh-stage-text {
+  font-size: 20px;
+}
+</style>
+
+
+<nav class="dh-stage-nav" aria-label="Travel stages">
+
+  <div class="dh-stage-inner">
+
+    <a
+      href="./strategy.html"
+      class="dh-stage-link"
+      data-stage="strategy"
+    >
+      <span class="dh-stage-number">
+        01 · STRATEGY
+      </span>
+
+      <span class="dh-stage-text"></span>
+    </a>
+
+
+    <a
+      href="./checkin.html"
+      class="dh-stage-link"
+      data-stage="checkin"
+    >
+      <span class="dh-stage-number">
+        02 · CHECK-IN
+      </span>
+
+      <span class="dh-stage-text"></span>
+    </a>
+
+
+    <a
+      href="./memories.html"
+      class="dh-stage-link"
+      data-stage="memories"
+    >
+      <span class="dh-stage-number">
+        03 · MEMORIES
+      </span>
+
+      <span class="dh-stage-text"></span>
+    </a>
+
+  </div>
+
+</nav>
+
+
+<script>
+(function () {
+  "use strict";
+
+  const bar = document.querySelector(".dh-stage-nav");
+
+  if (!bar) return;
+
+  const labels = {
+
+    zh: {
+      strategy: "把向往写成路线",
+      checkin: "把路线走成故事",
+      memories: "把故事留成回忆"
+    },
+
+    en: {
+      strategy: "Turn Dreams into Plans",
+      checkin: "Turn Plans into Stories",
+      memories: "Turn Stories into Memories"
+    },
+
+    ms: {
+      strategy: "Ubah Impian Jadi Rancangan",
+      checkin: "Ubah Rancangan Jadi Cerita",
+      memories: "Ubah Cerita Jadi Kenangan"
+    }
+
+  };
+
+
+  const currentFile = decodeURIComponent(
+    window.location.pathname.split("/").pop()
+  ).toLowerCase();
+
+
+  function updateStageBar() {
+
+    const pageLang =
+      document.documentElement.lang.toLowerCase();
+
+    const language = pageLang.startsWith("zh")
+      ? "zh"
+      : pageLang.startsWith("ms")
+        ? "ms"
+        : "en";
+
+
+    bar.querySelectorAll("[data-stage]").forEach(link => {
+
+      const stage = link.dataset.stage;
+
+      const text = link.querySelector(".dh-stage-text");
+
+      if (text) {
+        text.textContent = labels[language][stage];
+      }
+
+
+      const active = currentFile === stage + ".html";
+
+      link.classList.toggle("active", active);
+
+      if (active) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
+    });
+
+  }
+
+
+  new MutationObserver(updateStageBar).observe(
+    document.documentElement,
+    {
+      attributes: true,
+      attributeFilter: ["lang"]
+    }
+  );
+
+
+  updateStageBar();
+
+})();
+</script>
+
+
+
+<main class="page">
+
+<!-- MEMORY EDITOR -->
+
+<section id="workStage">
+
+  <div class="section-intro">
+
+    <span class="eyebrow" style="color:#a47353">
+      TRAVEL JOURNAL · PHOTO REMIX
+    </span>
+
+    <h2 data-i="sectionTitle">
+      Collect Your Dunhuang Moments
+    </h2>
+
+    <p data-i="sectionText">
+      One place, one memory. Create your own pages and
+      finish with a book you can flip through.
+    </p>
+
+  </div>
+
+  <div class="workspace">
+
+    <section class="card" id="memoryEditor">
+
+      <div class="card-title">
+
+        <div>
+          <span class="overline">01 · CREATE A MEMORY</span>
+          <h3 id="editorHeading" data-i="addMemory">Add a Place</h3>
+        </div>
+
+        <button type="button" class="btn secondary"
+                id="newEntryBtn" data-i="newMemory">
+          ＋ New
+        </button>
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="memoryPlace" data-i="placeLabel">
+            Place / Attraction
+          </label>
+          <input id="memoryPlace" maxlength="90"
+                 data-placeholder="placeHolder"
+                 placeholder="e.g. Mogao Caves" required>
+        </div>
+
+        <div class="field">
+          <label for="memoryDate" data-i="dateLabel">
+            Date
+          </label>
+          <input id="memoryDate" type="date">
+        </div>
+
+      </div>
+
+      <div class="field">
+
+        <label for="memoryPhotos" data-i="photoLabel">
+          My Travel Photos
+        </label>
+
+        <label class="photo-upload">
+          📷
+          <span data-i="uploadText">
+            Click to add photos (up to 6)
+          </span>
+          <input type="file" id="memoryPhotos"
+                 accept="image/*" multiple>
+        </label>
+
+        <div class="photo-strip" id="photoStrip"></div>
+
+      </div>
+
+      <div class="field">
+
+        <label for="memoryDiary" data-i="diaryLabel">
+          My Travel Diary
+        </label>
+
+        <textarea id="memoryDiary" maxlength="3000"
+                  data-placeholder="diaryHolder"
+                  placeholder="What happened today? What will you remember?"></textarea>
+
+      </div>
+
+
+      <!-- PHOTO REMIX UNDER THE DIARY -->
+
+      <section class="remix">
+
+        <div class="remix-heading">
+          <span class="overline">02 · PHOTO REMIX LAB</span>
+
+          <h4 data-i="remixTitle">
+            Turn Your Memory into Art
+          </h4>
+
+          <p data-i="remixText">
+            Choose a photo and a template.
+            Your location and diary become a travel poster.
+          </p>
+        </div>
+
+        <div class="template-tabs">
+
+          <button type="button"
+                  class="template-tab active"
+                  data-template="map"
+                  data-i="tplMap">
+            🗺️ Map-Inspired
+          </button>
+
+          <button type="button"
+                  class="template-tab"
+                  data-template="scrapbook"
+                  data-i="tplScrap">
+            ✂️ Dunhuang Scrapbook
+          </button>
+
+        </div>
+
+        <div class="remix-controls">
+
+          <div class="field">
+            <label for="posterFilter" data-i="filterLabel">
+              Photo Filter
+            </label>
+
+            <select id="posterFilter">
+              <option value="warm" data-i="filterWarm">
+                Warm Desert
+              </option>
+              <option value="natural" data-i="filterNatural">
+                Natural
+              </option>
+              <option value="film" data-i="filterFilm">
+                Retro Film
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="posterCaption" data-i="captionLabel">
+              Poster Caption (optional)
+            </label>
+
+            <input id="posterCaption" maxlength="90"
+                   data-placeholder="captionHolder"
+                   placeholder="One beautiful moment">
+          </div>
+
+        </div>
+
+        <div class="poster-layout">
+
+          <div class="poster-frame">
+            <canvas id="posterCanvas" width="900" height="1100"
+                    aria-label="Poster preview"></canvas>
+          </div>
+
+          <div class="poster-hint">
+
+            <strong data-i="posterPreview">
+              LIVE POSTER PREVIEW
+            </strong>
+
+            <p data-i="posterTip">
+              The map-inspired style uses an artistic map
+              pattern, not real road coordinates.
+              Upload a photo to personalize it.
+            </p>
+
+            <button type="button" class="btn secondary"
+                    id="downloadPoster" data-i="downloadPoster">
+              ↓ Download Poster PNG
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <div class="action-row">
+
+        <button type="button" class="btn"
+                id="saveMemory" data-i="saveMemory">
+          ✓ Save This Memory
+        </button>
+
+        <button type="button" class="btn secondary"
+                id="clearMemory" data-i="clearMemory">
+          Clear Editor
+        </button>
+
+      </div>
+
+      <p class="status" id="editorStatus" role="status"></p>
+
+    </section>
+
+
+    <!-- SAVED ENTRIES -->
+
+    <aside class="card sidebar">
+
+      <div class="card-title">
+
+        <div>
+          <span class="overline">MY DUNHUANG STORY</span>
+          <h3 data-i="myPages">My Memory Pages</h3>
+        </div>
+
+        <span class="overline" id="memoryCount">0</span>
+
+      </div>
+
+      <div class="memory-items" id="memoryList"></div>
+
+      <button type="button" id="finishBook"
+              class="finish-btn" data-i="finish">
+        FINISH · OPEN MY BOOK ↗
+      </button>
+
+      <p class="privacy-note" id="storageNote" data-i="storageNote">
+        Photos and diaries are stored only in this browser,
+        not uploaded to a server.
+      </p>
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+<!-- FINISHED FLIPBOOK -->
+
+<section id="bookStage" hidden>
+
+  <div class="section-intro">
+
+    <span class="eyebrow" style="color:#a47353">
+      DUNHUANG · TRAVEL MEMORIES
+    </span>
+
+    <h2 data-i="bookTitle">
+      My Dunhuang Memory Book
+    </h2>
+
+    <p data-i="bookDescription">
+      One place on every page.
+      Turn the pages to relive the journey.
+    </p>
+
+  </div>
+
+  <div class="book-shell">
+
+    <div class="book">
+      <div class="book-page" id="bookPage"
+           aria-live="polite"></div>
+    </div>
+
+    <div class="book-controls">
+
+      <button type="button" class="btn secondary"
+              id="prevPage" data-i="prev">
+        ← Previous
+      </button>
+
+      <span class="book-count" id="pageCount"></span>
+
+      <button type="button" class="btn secondary"
+              id="nextPage" data-i="next">
+        Next →
+      </button>
+
+      <button type="button" class="btn"
+              id="editBook" data-i="backEdit">
+        ✎ Edit My Memories
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<footer class="footer">
+  DUNHUANG · THE SILK ROAD EXPERIENCE · 2026
+</footer>
+
+
+<script>
+(() => {
+"use strict";
+
+const $ = s => document.querySelector(s);
+
+/* THREE LANGUAGES */
+
+const dict = {
+  zh: {
+    navHome: "首页",
+    navExplore: "探索",
+    navJourney: "旅程",
+    navStories: "历史故事",
+    navFAQ: "常见问题",
+    navAbout: "关于我们",
+    senior: "长辈模式",
+
+    heroTitle: "我曾到过<br><em>敦煌。</em>",
+    heroText:
+      "添加去过的地点、上传自己的照片、写下旅行日记。让每一段回忆，都成为一本书里独一无二的一页。",
+    heroStart: "开始制作我的回忆录 ↗",
+    backCheckin: "返回旅行打卡",
+
+    stageBefore: "01 · 旅行前",
+    stageDuring: "02 · 我已经在敦煌",
+    stageNow: "03 · 我已经去过",
+
+    sectionTitle: "把敦煌，装进回忆里",
+    sectionText:
+      "自己添加地点、照片和日记，最后制作一本可以翻页的旅行回忆书。",
+
+    addMemory: "添加旅行地点",
+    editMemory: "编辑旅行回忆",
+    newMemory: "＋ 新建",
+
+    placeLabel: "地点名称",
+    placeHolder: "例如：鸣沙山月牙泉",
+    dateLabel: "旅行日期",
+    photoLabel: "上传我的旅行照片",
+    uploadText: "点击添加照片（最多 6 张）",
+    diaryLabel: "我的旅行日记",
+    diaryHolder: "今天发生了什么？有哪些瞬间想记住？",
+
+    remixTitle: "把这段回忆做成一张图",
+    remixText:
+      "选择照片和模板，自动把地点、日期和日记变成纪念海报。",
+
+    tplMap: "🗺️ 地图坐标风",
+    tplScrap: "✂️ 敦煌手账风",
+
+    filterLabel: "照片滤镜",
+    filterWarm: "沙漠暖色",
+    filterNatural: "原始色彩",
+    filterFilm: "复古胶片",
+
+    captionLabel: "海报标题（可选）",
+    captionHolder: "例如：把这一刻留在敦煌",
+    posterPreview: "实时 P 图预览",
+    posterTip:
+      "地图风使用艺术化的道路纹理，并非真实路线图。上传照片后即可替换示意背景。",
+    downloadPoster: "↓ 下载 PNG 海报",
+
+    saveMemory: "✓ 保存这段回忆",
+    clearMemory: "清空编辑区",
+    myPages: "我的回忆页",
+    finish: "FINISH · 打开回忆书 ↗",
+
+    storageNote:
+      "照片和日记只保存在当前浏览器，不会上传到服务器。建议下载海报留存；清除浏览器数据可能丢失记录。",
+
+    bookTitle: "我的敦煌旅行回忆录",
+    bookDescription:
+      "一页一个地点，像翻书一样重新走一遍敦煌。",
+    prev: "← 上一页",
+    next: "下一页 →",
+    backEdit: "✎ 返回编辑",
+
+    empty: "还没有回忆。先从一个地点开始吧！",
+    edit: "编辑",
+    delete: "删除",
+    up: "↑",
+    down: "↓",
+    photoNum: "封面照片",
+
+    confirmDelete: "确定删除这条回忆吗？",
+    needPlace: "请先填写地点名称。",
+    saved: "回忆已经保存到本浏览器！",
+    saveFail:
+      "保存失败，浏览器空间可能不足。请删除部分照片或导出备份。",
+    photoLimit: "每条回忆最多上传 6 张照片。",
+    photoError: "图片读取失败，请换一张照片。",
+    noStorage:
+      "当前浏览器无法持久保存记录，请使用 Live Server 和常规浏览器窗口。",
+    unsaved:
+      "当前编辑内容还没保存，确定仍要打开回忆书吗？",
+    bookEmpty: "先保存至少一条回忆，再点击 Finish。",
+
+    coverSubtitle: "一本由我亲手制作的敦煌旅行日记",
+    endTitle: "旅程结束，回忆未完。",
+    endText: "谢谢敦煌，下一次再见。",
+    diaryEmpty: "这一天的故事，留在心里。"
+  },
+
+  en: {
+    navHome: "HOME",
+    navExplore: "EXPLORE",
+    navJourney: "JOURNEY",
+    navStories: "STORIES",
+    navFAQ: "FAQ",
+    navAbout: "ABOUT",
+    senior: "Senior Mode",
+
+    heroTitle: "The Journey<br><em>Lives On.</em>",
+    heroText:
+      "Add your favourite places, photos and diary entries. Turn every memory into a page worth keeping.",
+    heroStart: "CREATE MY MEMORY BOOK ↗",
+    backCheckin: "BACK TO CHECK-IN",
+
+    stageBefore: "01 · BEFORE THE TRIP",
+    stageDuring: "02 · IN DUNHUANG",
+    stageNow: "03 · MY MEMORIES",
+
+    sectionTitle: "Collect Your Dunhuang Moments",
+    sectionText:
+      "Add places, photos and diary entries, then finish your very own flipbook.",
+
+    addMemory: "Add a Place",
+    editMemory: "Edit a Memory",
+    newMemory: "＋ New",
+
+    placeLabel: "Place / Attraction",
+    placeHolder: "e.g. Mogao Caves",
+    dateLabel: "Travel Date",
+    photoLabel: "My Travel Photos",
+    uploadText: "Click to add photos (up to 6)",
+    diaryLabel: "My Travel Diary",
+    diaryHolder: "What happened today? What will you remember?",
+
+    remixTitle: "Turn Your Memory into Art",
+    remixText:
+      "Choose a photo and template to make a personal travel poster.",
+    tplMap: "🗺️ Map-Inspired",
+    tplScrap: "✂️ Dunhuang Scrapbook",
+
+    filterLabel: "Photo Filter",
+    filterWarm: "Warm Desert",
+    filterNatural: "Natural",
+    filterFilm: "Retro Film",
+
+    captionLabel: "Poster Caption (optional)",
+    captionHolder: "One beautiful moment",
+    posterPreview: "LIVE POSTER PREVIEW",
+    posterTip:
+      "The map-inspired template uses artistic road patterns, not a real street map. Add your own photo to personalize it.",
+    downloadPoster: "↓ Download Poster PNG",
+
+    saveMemory: "✓ Save This Memory",
+    clearMemory: "Clear Editor",
+    myPages: "My Memory Pages",
+    finish: "FINISH · OPEN MY BOOK ↗",
+
+    storageNote:
+      "Photos and diaries stay only in this browser; they are not uploaded to a server. Download posters to keep copies, and avoid clearing site data.",
+
+    bookTitle: "My Dunhuang Memory Book",
+    bookDescription:
+      "One place on each page. Flip through the story of your journey.",
+    prev: "← Previous",
+    next: "Next →",
+    backEdit: "✎ Edit My Memories",
+
+    empty: "No memories yet. Start with a place you visited!",
+    edit: "Edit",
+    delete: "Delete",
+    up: "↑",
+    down: "↓",
+    photoNum: "Cover photo",
+
+    confirmDelete: "Delete this memory?",
+    needPlace: "Please enter a place name.",
+    saved: "Memory saved in this browser!",
+    saveFail:
+      "Could not save. Browser storage may be full. Remove some photos or export a copy.",
+    photoLimit: "Maximum 6 photos per memory.",
+    photoError: "This image could not be opened. Try another file.",
+    noStorage:
+      "Permanent browser storage is unavailable. Use Live Server in a normal browser window.",
+    unsaved: "You have unsaved edits. Open the book anyway?",
+    bookEmpty: "Save at least one memory before you finish.",
+
+    coverSubtitle: "A travel diary made by me",
+    endTitle: "The journey ends. The memories stay.",
+    endText: "Thank you, Dunhuang. Until next time.",
+    diaryEmpty: "A moment I will always remember."
+  },
+
+  ms: {
+    navHome: "LAMAN UTAMA",
+    navExplore: "TEROKAI",
+    navJourney: "PERJALANAN",
+    navStories: "CERITA",
+    navFAQ: "SOALAN LAZIM",
+    navAbout: "TENTANG KAMI",
+    senior: "Mod Warga Emas",
+
+    heroTitle: "Kenangan<br><em>Dunhuang Saya.</em>",
+    heroText:
+      "Tambah lokasi, foto dan catatan perjalanan. Jadikan setiap kenangan satu halaman istimewa.",
+    heroStart: "CIPTA BUKU KENANGAN ↗",
+    backCheckin: "KEMBALI KE CHECK-IN",
+
+    stageBefore: "01 · SEBELUM PERJALANAN",
+    stageDuring: "02 · DI DUNHUANG",
+    stageNow: "03 · KENANGAN SAYA",
+
+    sectionTitle: "Simpan Detik Indah di Dunhuang",
+    sectionText:
+      "Tambah tempat, foto dan diari, kemudian hasilkan buku kenangan yang boleh diselak.",
+
+    addMemory: "Tambah Tempat",
+    editMemory: "Edit Kenangan",
+    newMemory: "＋ Baharu",
+
+    placeLabel: "Nama Tempat",
+    placeHolder: "Contoh: Gua Mogao",
+    dateLabel: "Tarikh Lawatan",
+    photoLabel: "Foto Perjalanan",
+    uploadText: "Klik untuk tambah foto (maksimum 6)",
+    diaryLabel: "Diari Perjalanan",
+    diaryHolder: "Apa yang berlaku hari ini?",
+
+    remixTitle: "Ubah Kenangan Menjadi Poster",
+    remixText:
+      "Pilih foto dan templat untuk menghasilkan poster perjalanan.",
+    tplMap: "🗺️ Gaya Peta",
+    tplScrap: "✂️ Buku Skrap Dunhuang",
+
+    filterLabel: "Penapis Foto",
+    filterWarm: "Hangat Gurun",
+    filterNatural: "Asal",
+    filterFilm: "Filem Retro",
+
+    captionLabel: "Kapsyen Poster (pilihan)",
+    captionHolder: "Satu detik yang indah",
+    posterPreview: "PRATONTON POSTER",
+    posterTip:
+      "Templat peta menggunakan corak jalan artistik, bukan peta sebenar. Tambah foto anda untuk menjadikannya peribadi.",
+    downloadPoster: "↓ Muat Turun PNG",
+
+    saveMemory: "✓ Simpan Kenangan",
+    clearMemory: "Kosongkan Editor",
+    myPages: "Halaman Kenangan",
+    finish: "FINISH · BUKA BUKU ↗",
+
+    storageNote:
+      "Foto dan diari hanya disimpan dalam pelayar ini, bukan dimuat naik ke pelayan. Muat turun poster untuk simpanan.",
+
+    bookTitle: "Buku Kenangan Dunhuang Saya",
+    bookDescription:
+      "Satu tempat setiap halaman, seperti sebuah buku perjalanan.",
+    prev: "← Sebelumnya",
+    next: "Seterusnya →",
+    backEdit: "✎ Kembali Edit",
+
+    empty: "Belum ada kenangan. Mulakan dengan satu tempat!",
+    edit: "Edit",
+    delete: "Padam",
+    up: "↑",
+    down: "↓",
+    photoNum: "Foto utama",
+
+    confirmDelete: "Padam kenangan ini?",
+    needPlace: "Sila masukkan nama tempat.",
+    saved: "Kenangan disimpan dalam pelayar!",
+    saveFail: "Tidak dapat menyimpan. Ruang pelayar mungkin penuh.",
+    photoLimit: "Maksimum 6 foto setiap kenangan.",
+    photoError: "Foto gagal dibaca. Cuba fail lain.",
+    noStorage:
+      "Storan kekal tidak tersedia. Gunakan Live Server dalam pelayar biasa.",
+    unsaved:
+      "Ada perubahan belum disimpan. Teruskan membuka buku?",
+    bookEmpty: "Simpan sekurang-kurangnya satu kenangan dahulu.",
+
+    coverSubtitle: "Diari perjalanan ciptaan saya",
+    endTitle: "Perjalanan tamat. Kenangan kekal.",
+    endText: "Terima kasih, Dunhuang. Jumpa lagi.",
+    diaryEmpty: "Detik indah yang akan dikenang."
+  }
+};
+
+
+/* GENERAL SETTINGS */
+
+let language =
+  localStorage.getItem("dunhuang-language") || "en";
+
+if (!dict[language]) {
+  language = "en";
+}
+
+const t = () => dict[language];
+
+const esc = s => String(s ?? "").replace(
+  /[&<>"']/g,
+  c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]
+);
+
+function setLanguage(code) {
+  if (!dict[code]) return;
+
+  language = code;
+
+  document.documentElement.lang =
+    code === "zh" ? "zh-CN" : code;
+
+  localStorage.setItem("dunhuang-language", code);
+
+  document.querySelectorAll("[data-i]").forEach(el => {
+    el.textContent = t()[el.dataset.i] ?? "";
+  });
+
+  document.querySelectorAll("[data-html]").forEach(el => {
+    el.innerHTML = t()[el.dataset.html] ?? "";
+  });
+
+  document.querySelectorAll("[data-placeholder]").forEach(el => {
+    el.placeholder = t()[el.dataset.placeholder] ?? "";
+  });
+
+  document.querySelectorAll("[data-lang]").forEach(el => {
+    el.classList.toggle(
+      "active",
+      el.dataset.lang === code
+    );
+  });
+
+  document.title =
+    (
+      code === "zh"
+        ? "我的敦煌回忆录"
+        : code === "ms"
+          ? "Kenangan Dunhuang Saya"
+          : "My Dunhuang Memories"
+    ) + " | DUNHUANG";
+
+  renderList();
+  renderBook();
+  renderPhotos();
+
+  $("#editorHeading").textContent =
+    draft.id ? t().editMemory : t().addMemory;
+
+  drawSoon();
+}
+
+document.querySelectorAll("[data-lang]").forEach(b => {
+  b.addEventListener("click", () => {
+    setLanguage(b.dataset.lang);
+  });
+});
+
+
+/* SENIOR MODE */
+
+function setSenior(on) {
+  document.body.classList.toggle("senior-mode", on);
+
+  $("#seniorButton").classList.toggle("active", on);
+
+  localStorage.setItem(
+    "dunhuang-senior-mode",
+    String(on)
+  );
+}
+
+$("#seniorButton").addEventListener("click", () => {
+  setSenior(
+    !document.body.classList.contains("senior-mode")
+  );
+});
+
+setSenior(
+  localStorage.getItem("dunhuang-senior-mode") === "true"
+);
+
+
+/* NAVBAR */
+
+function navbarScroll() {
+  const bar = $("#navbar");
+
+  bar.classList.toggle(
+    "scrolled",
+    window.scrollY > 25
+  );
+
+  document.documentElement.style.scrollPaddingTop =
+    (bar.offsetHeight + 15) + "px";
+}
+
+window.addEventListener("scroll", navbarScroll, {
+  passive: true
+});
+
+window.addEventListener("resize", navbarScroll);
+
+navbarScroll();
+
+
+/* LOCAL DATABASE */
+
+const DB_NAME = "dunhuang-memory-book-v1";
+const DB_STORE = "memories";
+
+let db = null;
+let entries = [];
+let draft = {};
+let dirty = false;
+let bookIndex = 0;
+
+const today = () => {
+  const d = new Date();
+
+  return new Date(
+    d.getTime() - d.getTimezoneOffset() * 60000
+  ).toISOString().slice(0, 10);
+};
+
+function blankDraft() {
+  return {
+    id: null,
+    place: "",
+    date: today(),
+    diary: "",
+    caption: "",
+    photos: [],
+    photoIndex: 0,
+    template: "map",
+    filter: "warm",
+    order: entries.length
+  };
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) {
+      reject(Error("IndexedDB unavailable"));
+      return;
+    }
+
+    const req = indexedDB.open(DB_NAME, 1);
+
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(DB_STORE)) {
+        req.result.createObjectStore(
+          DB_STORE,
+          { keyPath: "id" }
+        );
+      }
+    };
+
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbAll() {
+  return new Promise((resolve, reject) => {
+    const req = db
+      .transaction(DB_STORE, "readonly")
+      .objectStore(DB_STORE)
+      .getAll();
+
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbPut(record) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+
+    tx.objectStore(DB_STORE).put(record);
+
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function dbDelete(id) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+
+    tx.objectStore(DB_STORE).delete(id);
+
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function msg(s) {
+  $("#editorStatus").textContent = s;
+}
+
+
+/* EDIT MEMORY */
+
+function setDraft(next) {
+  draft = JSON.parse(JSON.stringify(next));
+  dirty = false;
+
+  $("#memoryPlace").value = draft.place;
+  $("#memoryDate").value = draft.date;
+  $("#memoryDiary").value = draft.diary;
+  $("#posterCaption").value = draft.caption;
+  $("#posterFilter").value = draft.filter;
+
+  $("#editorHeading").textContent =
+    draft.id ? t().editMemory : t().addMemory;
+
+  document.querySelectorAll("[data-template]").forEach(b => {
+    b.classList.toggle(
+      "active",
+      b.dataset.template === draft.template
+    );
+  });
+
+  $("#memoryPhotos").value = "";
+
+  renderPhotos();
+  drawSoon();
+}
+
+function resetDraft() {
+  setDraft(blankDraft());
+  msg("");
+}
+
+function markDirty() {
+  dirty = true;
+  drawSoon();
+}
+
+
+/* UNIFIED MEMORY SAVE SYSTEM */
+
+let memorySaving = false;
+
+async function commitMemory(force = false) {
+
+  if (memorySaving) return false;
+
+  if (!dirty && !force) return true;
+
+  if (!draft.place.trim()) {
+
+    msg(t().needPlace);
+    $("#memoryPlace").focus();
+
+    return false;
+  }
+
+  if (!db) {
+    msg(t().noStorage);
+    return false;
+  }
+
+  memorySaving = true;
+
+  $("#newEntryBtn").disabled = true;
+  $("#saveMemory").disabled = true;
+  $("#finishBook").disabled = true;
+
+  try {
+
+    clearTimeout(paintTimer);
+
+    await paintPoster();
+
+    const memoryId = draft.id || (
+      window.crypto?.randomUUID?.() ||
+      "memory-" + Date.now() + "-" +
+      Math.random().toString(16).slice(2)
+    );
+
+    const oldRecord = entries.find(
+      item => item.id === memoryId
+    );
+
+    const record = {
+
+      ...draft,
+
+      id: memoryId,
+
+      place: draft.place.trim(),
+      diary: draft.diary.trim(),
+      caption: draft.caption.trim(),
+
+      posterData: canvas.toDataURL(
+        "image/jpeg",
+        0.85
+      ),
+
+      order: oldRecord?.order ?? entries.length
+
+    };
+
+    await dbPut(record);
+
+    const index = entries.findIndex(
+      item => item.id === memoryId
+    );
+
+    if (index >= 0) {
+
+      entries[index] = record;
+
+    } else {
+
+      entries.push(record);
+
+    }
+
+    entries.sort((a, b) => a.order - b.order);
+
+    draft.id = memoryId;
+    dirty = false;
+
+    renderList();
+
+    msg(t().saved);
+
+    return true;
+
+  } catch (error) {
+
+    console.error(error);
+    msg(t().saveFail);
+
+    return false;
+
+  } finally {
+
+    memorySaving = false;
+
+    $("#newEntryBtn").disabled = false;
+    $("#saveMemory").disabled = false;
+    $("#finishBook").disabled = false;
+
+  }
+}
+
+
+/* 新建下一页 */
+
+$("#newEntryBtn").addEventListener("click", async () => {
+
+  const success = await commitMemory();
+
+  if (!success) return;
+
+  resetDraft();
+
+  $("#memoryPlace").focus();
+
+});
+
+/* CLEAR EDITOR — PREVENT ACCIDENTAL LOSS */
+
+$("#clearMemory").addEventListener("click", () => {
+
+  if (dirty) {
+
+    const message = language === "zh"
+      ? "当前内容还没有保存，确定清空吗？"
+      : language === "ms"
+        ? "Perubahan belum disimpan. Kosongkan editor?"
+        : "Your changes are not saved. Clear the editor?";
+
+    if (!confirm(message)) return;
+
+  }
+
+  resetDraft();
+
+});
+
+
+[
+  ["#memoryPlace", "place"],
+  ["#memoryDate", "date"],
+  ["#memoryDiary", "diary"],
+  ["#posterCaption", "caption"]
+].forEach(([selector, key]) => {
+  $(selector).addEventListener("input", e => {
+    draft[key] = e.target.value;
+    markDirty();
+  });
+});
+
+$("#posterFilter").addEventListener("change", e => {
+  draft.filter = e.target.value;
+  markDirty();
+});
+
+document.querySelectorAll("[data-template]").forEach(b => {
+  b.addEventListener("click", () => {
+    draft.template = b.dataset.template;
+
+    markDirty();
+
+    document.querySelectorAll("[data-template]").forEach(x => {
+      x.classList.toggle("active", x === b);
+    });
+  });
+});
+
+
+/* PHOTO UPLOAD AND COMPRESSION */
+
+async function fileToDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const fileReader = new FileReader();
+
+    fileReader.onload = () => {
+      const img = new Image();
+
+      img.onload = () => {
+        const max = 1500;
+
+        const ratio = Math.min(
+          1,
+          max / Math.max(img.width, img.height)
+        );
+
+        const c = document.createElement("canvas");
+
+        c.width = Math.max(
+          1,
+          Math.round(img.width * ratio)
+        );
+
+        c.height = Math.max(
+          1,
+          Math.round(img.height * ratio)
+        );
+
+        const cx = c.getContext("2d");
+
+        cx.fillStyle = "#fffaf0";
+        cx.fillRect(0, 0, c.width, c.height);
+        cx.drawImage(img, 0, 0, c.width, c.height);
+
+        resolve(c.toDataURL("image/jpeg", .79));
+      };
+
+      img.onerror = () => reject(Error("Invalid image"));
+      img.src = fileReader.result;
+    };
+
+    fileReader.onerror = () => reject(fileReader.error);
+    fileReader.readAsDataURL(file);
+  });
+}
+
+$("#memoryPhotos").addEventListener("change", async e => {
+  const selected = [...e.target.files];
+
+  e.target.value = "";
+
+  for (const file of selected) {
+    if (draft.photos.length >= 6) {
+      msg(t().photoLimit);
+      break;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      continue;
+    }
+
+    try {
+      const data = await fileToDataURL(file);
+
+      draft.photos.push({
+        data,
+        name: file.name
+      });
+
+      draft.photoIndex = draft.photos.length - 1;
+      dirty = true;
+
+    } catch (err) {
+      msg(t().photoError);
+    }
+  }
+
+  renderPhotos();
+  drawSoon();
+});
+
+function renderPhotos() {
+  $("#photoStrip").innerHTML = draft.photos.map(
+    (photo, i) => `
+      <div class="photo-tile ${
+        draft.photoIndex === i ? "selected" : ""
+      }">
+
+        <img
+          src="${photo.data}"
+          alt="Photo ${i + 1}"
+          data-select-photo="${i}"
+        >
+
+        <button
+          type="button"
+          data-remove-photo="${i}"
+          aria-label="Remove photo"
+        >
+          ×
+        </button>
+
+        ${
+          draft.photoIndex === i
+            ? `<span>${esc(t().photoNum)}</span>`
+            : ""
+        }
+      </div>
+    `
+  ).join("");
+}
+
+$("#photoStrip").addEventListener("click", e => {
+  const rm = e.target.closest("[data-remove-photo]");
+
+  if (rm) {
+    const i = Number(rm.dataset.removePhoto);
+
+    draft.photos.splice(i, 1);
+
+    draft.photoIndex = Math.max(
+      0,
+      Math.min(draft.photoIndex, draft.photos.length - 1)
+    );
+
+    markDirty();
+    renderPhotos();
+    return;
+  }
+
+  const img = e.target.closest("[data-select-photo]");
+
+  if (img) {
+    draft.photoIndex = Number(img.dataset.selectPhoto);
+
+    markDirty();
+    renderPhotos();
+  }
+});
+
+
+/* POSTER CANVAS */
+
+const canvas = $("#posterCanvas");
+const ctx = canvas.getContext("2d");
+
+let paintVersion = 0;
+let paintTimer = 0;
+
+const imgCache = new Map();
+
+function loadImage(data) {
+  if (!data) {
+    return Promise.resolve(null);
+  }
+
+  if (imgCache.has(data)) {
+    return imgCache.get(data);
+  }
+
+  const promise = new Promise(resolve => {
+    const img = new Image();
+
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = data;
+  });
+
+  imgCache.set(data, promise);
+
+  if (imgCache.size > 12) {
+    imgCache.delete(imgCache.keys().next().value);
+  }
+
+  return promise;
+}
+
+function rect(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function coverImage(img, x, y, w, h) {
+
+  if (!img) return;
+
+  const factor = Math.min(
+    w / img.width,
+    h / img.height
+  );
+
+  const iw = img.width * factor;
+  const ih = img.height * factor;
+
+  ctx.save();
+
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+
+  /* 照片周围的留白颜色 */
+
+  ctx.fillStyle = draft.template === "scrapbook"
+    ? "#f5ecdd"
+    : "#e8c18c";
+
+  ctx.fillRect(x, y, w, h);
+
+  /* 保留原来的滤镜功能 */
+
+  ctx.filter = {
+    warm: "sepia(.20) saturate(1.25) contrast(1.03)",
+    natural: "none",
+    film: "sepia(.36) saturate(.75) contrast(.93)"
+  }[draft.filter] || "none";
+
+  ctx.drawImage(
+    img,
+    x + (w - iw) / 2,
+    y + (h - ih) / 2,
+    iw,
+    ih
+  );
+
+  ctx.restore();
+}
+
+function textLines(
+  text, x, y, width, lineHeight, limit, font, color
+) {
+  ctx.font = font;
+  ctx.fillStyle = color;
+
+  let line = "";
+  let count = 0;
+
+  for (const char of Array.from(String(text || ""))) {
+    if (char === "\n") {
+      if (line) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+        count++;
+        line = "";
+      }
+
+      if (count >= limit) break;
+      continue;
+    }
+
+    if (ctx.measureText(line + char).width > width && line) {
+      ctx.fillText(line, x, y);
+      y += lineHeight;
+      count++;
+      line = "";
+
+      if (count >= limit) break;
+    }
+
+    line += char;
+  }
+
+  if (line && count < limit) {
+    ctx.fillText(line, x, y);
+  }
+
+  return y;
+}
+
+function posterText() {
+  return (
+    draft.caption.trim() ||
+    draft.diary.trim().replace(/\s+/g, " ").slice(0, 90) ||
+    (
+      language === "zh"
+        ? "我的敦煌旅行回忆"
+        : "DUNHUANG, MY STORY"
+    )
+  );
+}
+
+
+/* MEMORY BOOK COVER IMAGES */
+
+const memoryCovers = {
+  map: "./photo/memory-map-cover.png",
+  scrapbook: "./photo/memory-scrapbook-cover.png"
+};
+
+
+/* 绘制封面背景 */
+
+function drawMemoryBackground(bg) {
+  ctx.save();
+
+  ctx.globalAlpha = 1;
+  ctx.filter = "none";
+
+  rect(0, 0, 900, 1100, "#f4e6ce");
+
+  if (bg) {
+    ctx.drawImage(bg, 0, 0, 900, 1100);
+  }
+
+  ctx.restore();
+}
+
+
+/* 绘制地点、日期和旅行文字 */
+
+function drawMemoryDetails(titleY, dateY, captionY) {
+  ctx.save();
+
+  ctx.textAlign = "left";
+  ctx.textBaseline = "alphabetic";
+
+  textLines(
+    draft.place.trim() || "DUNHUANG",
+    90, titleY, 720, 42, 2,
+    "bold 40px 'Noto Serif SC', Georgia, serif",
+    "#674332"
+  );
+
+  textLines(
+    draft.date || "",
+    90, dateY, 720, 26, 1,
+    "22px Georgia, serif",
+    "#946b48"
+  );
+
+  textLines(
+    posterText(),
+    90, captionY, 720, 29, 3,
+    "24px 'Noto Sans SC', Arial",
+    "#674332"
+  );
+
+  ctx.restore();
+}
+
+
+/* MULTIPLE PHOTO LAYOUT */
+
+function drawMemoryPhotoGrid(images, x, y, w, h) {
+
+  const photos = images.filter(Boolean);
+  const count = photos.length;
+
+  if (!count) return;
+
+  const gap = 10;
+
+  const cols = count === 1 ? 1 :
+               count <= 2 ? 2 : 3;
+
+  const rows = Math.ceil(count / cols);
+
+  const cellW = (w - gap * (cols - 1)) / cols;
+  const cellH = (h - gap * (rows - 1)) / rows;
+
+  ctx.save();
+
+  ctx.fillStyle = draft.template === "scrapbook"
+    ? "#f5ecdd"
+    : "#e8c18c";
+
+  ctx.fillRect(x, y, w, h);
+
+  photos.forEach((img, i) => {
+
+    const row = Math.floor(i / cols);
+    const col = i % cols;
+
+    const remaining = count - row * cols;
+    const rowCount = Math.min(remaining, cols);
+
+    const offset = (cols - rowCount) *
+                   (cellW + gap) / 2;
+
+    const px = x + col * (cellW + gap) + offset;
+    const py = y + row * (cellH + gap);
+
+    coverImage(img, px, py, cellW, cellH);
+
+  });
+
+  ctx.restore();
+}
+
+
+/* TEMPLATE 1: MAP INSPIRED */
+
+function drawMapPoster(images, bg) {
+
+  drawMemoryBackground(bg);
+
+  drawMemoryPhotoGrid(
+    images,
+    105,
+    488,
+    706,
+    292
+  );
+
+  drawMemoryDetails(850, 925, 966);
+}
+
+
+/* TEMPLATE 2: DUNHUANG SCRAPBOOK */
+
+function drawScrapPoster(images, bg) {
+
+  drawMemoryBackground(bg);
+
+  ctx.save();
+
+  ctx.translate(448, 440);
+  ctx.rotate(-0.045);
+
+  drawMemoryPhotoGrid(
+    images,
+    -300,
+    -228,
+    600,
+    456
+  );
+
+  ctx.restore();
+
+  drawMemoryDetails(832, 909, 950);
+}
+
+
+/* UPDATE POSTER */
+
+async function paintPoster() {
+
+  const ticket = ++paintVersion;
+
+  const mode = draft.template === "scrapbook"
+    ? "scrapbook"
+    : "map";
+
+  const [images, bg] = await Promise.all([
+
+    Promise.all(
+      draft.photos.map(photo =>
+        loadImage(photo.data)
+      )
+    ),
+
+    loadImage(memoryCovers[mode])
+
+  ]);
+
+  if (ticket !== paintVersion) return;
+
+  ctx.clearRect(0, 0, 900, 1100);
+
+  if (mode === "scrapbook") {
+
+    drawScrapPoster(images, bg);
+
+  } else {
+
+    drawMapPoster(images, bg);
+
+  }
+}
+
+function drawSoon() {
+  clearTimeout(paintTimer);
+  paintTimer = setTimeout(paintPoster, 100);
+}
+
+
+/* DOWNLOAD PNG */
+
+$("#downloadPoster").addEventListener("click", async () => {
+  await paintPoster();
+
+  canvas.toBlob(blob => {
+    if (!blob) return;
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+
+    a.download =
+      (draft.place.trim() || "dunhuang-memory")
+        .replace(/[\\/:*?"<>|]/g, "-") +
+      "-poster.png";
+
+    a.click();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 2000);
+
+  }, "image/png");
+});
+
+
+/* SAVED MEMORY LIST */
+
+function renderList() {
+  $("#memoryCount").textContent = entries.length;
+
+  $("#finishBook").disabled = false;
+
+  $("#memoryList").innerHTML = entries.length
+    ? entries.map((m, i) => `
+      <div class="memory-item">
+
+        ${
+          m.photos?.length
+            ? `<img src="${m.photos[0].data}" alt="">`
+            : `<div class="memory-thumb-fallback">✧</div>`
+        }
+
+        <div class="memory-info">
+
+          <strong>${esc(m.place)}</strong>
+          <small>${esc(m.date || "")}</small>
+
+          <div class="memory-tools">
+
+            <button type="button" data-edit="${esc(m.id)}">
+              ${esc(t().edit)}
+            </button>
+
+            <button type="button"
+                    data-up="${esc(m.id)}"
+                    ${i === 0 ? "disabled" : ""}>
+              ↑
+            </button>
+
+            <button type="button"
+                    data-down="${esc(m.id)}"
+                    ${i === entries.length - 1 ? "disabled" : ""}>
+              ↓
+            </button>
+
+            <button type="button" data-delete="${esc(m.id)}">
+              ${esc(t().delete)}
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    `).join("")
+    : `<div class="memory-empty">${esc(t().empty)}</div>`;
+}
+
+
+/* UPDATE PAGE ORDER */
+
+async function persistOrder() {
+  try {
+    for (let i = 0; i < entries.length; i++) {
+      entries[i].order = i;
+      await dbPut(entries[i]);
+    }
+  } catch (e) {
+    msg(t().saveFail);
+  }
+}
+
+
+/* EDIT / DELETE / REORDER */
+
+$("#memoryList").addEventListener("click", async e => {
+  const edit = e.target.closest("[data-edit]");
+
+  if (edit) {
+    const found = entries.find(
+      x => x.id === edit.dataset.edit
+    );
+
+    if (found) {
+      setDraft(found);
+
+      $("#workStage").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    return;
+  }
+
+  const del = e.target.closest("[data-delete]");
+
+  if (del) {
+    if (!confirm(t().confirmDelete)) return;
+
+    try {
+      await dbDelete(del.dataset.delete);
+
+      entries = entries.filter(
+        x => x.id !== del.dataset.delete
+      );
+
+      if (draft.id === del.dataset.delete) {
+        resetDraft();
+      }
+
+      await persistOrder();
+      renderList();
+
+    } catch (err) {
+      msg(t().saveFail);
+    }
+
+    return;
+  }
+
+  const step = e.target.closest("[data-up],[data-down]");
+
+  if (step) {
+    const id = step.dataset.up || step.dataset.down;
+
+    const index = entries.findIndex(
+      x => x.id === id
+    );
+
+    const next =
+      index + (step.hasAttribute("data-up") ? -1 : 1);
+
+    if (next < 0 || next >= entries.length) return;
+
+    [entries[index], entries[next]] =
+      [entries[next], entries[index]];
+
+    await persistOrder();
+    renderList();
+  }
+});
+
+
+/* SAVE MEMORY */
+
+$("#saveMemory").addEventListener("click", async () => {
+
+  const success = await commitMemory(true);
+
+  if (!success) return;
+
+  $("#editorHeading").textContent = t().editMemory;
+
+  msg(t().saved);
+
+});
+
+
+/* NEXT MEMORY PAGE BUTTON */
+
+dict.zh.nextMemoryPage = "保存并编辑下一页 →";
+dict.en.nextMemoryPage = "Save & Edit Next Page →";
+dict.ms.nextMemoryPage = "Simpan & Sunting Halaman Seterusnya →";
+
+let nextMemoryButton = document.getElementById(
+  "nextMemoryPage"
+);
+
+if (!nextMemoryButton) {
+
+  nextMemoryButton = document.createElement("button");
+
+  nextMemoryButton.type = "button";
+  nextMemoryButton.id = "nextMemoryPage";
+  nextMemoryButton.className = "btn secondary";
+
+  nextMemoryButton.setAttribute(
+    "data-i",
+    "nextMemoryPage"
+  );
+
+  $("#saveMemory").after(nextMemoryButton);
+
+}
+
+nextMemoryButton.textContent = t().nextMemoryPage;
+
+
+/* EDIT NEXT PAGE */
+
+nextMemoryButton.addEventListener("click", async () => {
+
+  if (nextMemoryButton.disabled || memorySaving) return;
+
+  nextMemoryButton.disabled = true;
+
+  try {
+
+    const success = await commitMemory(true);
+
+    if (!success) return;
+
+    const currentIndex = entries.findIndex(
+      item => item.id === draft.id
+    );
+
+    const nextIndex = currentIndex + 1;
+
+    if (entries[nextIndex]) {
+
+      setDraft(entries[nextIndex]);
+
+    } else {
+
+      const currentTemplate = draft.template;
+
+      setDraft({
+        ...blankDraft(),
+        template: currentTemplate
+      });
+
+    }
+
+    const pageNumber = nextIndex + 1;
+
+    const messages = {
+      zh: `正在编辑第 ${pageNumber} 页`,
+      en: `Editing page ${pageNumber}`,
+      ms: `Menyunting halaman ${pageNumber}`
+    };
+
+    msg(messages[language] || messages.en);
+
+    $("#memoryEditor").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } finally {
+
+    nextMemoryButton.disabled = false;
+
+  }
+
+});
+/* PREVIOUS MEMORY PAGE BUTTON */
+
+dict.zh.prevMemoryPage = "← 编辑上一页";
+dict.en.prevMemoryPage = "← Edit Previous Page";
+dict.ms.prevMemoryPage = "← Sunting Halaman Sebelumnya";
+
+const prevMemoryButton = document.createElement("button");
+
+prevMemoryButton.type = "button";
+prevMemoryButton.id = "prevMemoryPage";
+prevMemoryButton.className = "btn secondary";
+
+prevMemoryButton.setAttribute(
+  "data-i",
+  "prevMemoryPage"
+);
+
+prevMemoryButton.textContent = t().prevMemoryPage;
+
+/* 放在保存按钮左边 */
+
+$("#saveMemory").before(prevMemoryButton);
+
+
+/* EDIT PREVIOUS PAGE */
+
+prevMemoryButton.addEventListener("click", async () => {
+
+  if (memorySaving || prevMemoryButton.disabled) return;
+
+  prevMemoryButton.disabled = true;
+
+  try {
+
+    let previousIndex;
+
+    /* 当前是尚未填写的新页面 */
+
+    if (!draft.id && !dirty) {
+
+      previousIndex = entries.length - 1;
+
+    } else {
+
+      /* 自动保存当前页面 */
+
+      const success = await commitMemory(true);
+
+      if (!success) return;
+
+      const currentIndex = entries.findIndex(
+        item => item.id === draft.id
+      );
+
+      previousIndex = currentIndex - 1;
+
+    }
+
+    /* 已经是第一页 */
+
+    if (previousIndex < 0) {
+
+      const messages = {
+        zh: "已经是第一页了。",
+        en: "You are already on the first page.",
+        ms: "Anda sudah berada di halaman pertama."
+      };
+
+      msg(messages[language] || messages.en);
+
+      return;
+    }
+
+    /* 打开上一页 */
+
+    const previousMemory = entries[previousIndex];
+
+    if (!previousMemory) return;
+
+    setDraft(previousMemory);
+
+    const pageNumber = previousIndex + 1;
+
+    const messages = {
+      zh: `正在编辑第 ${pageNumber} 页`,
+      en: `Editing page ${pageNumber}`,
+      ms: `Menyunting halaman ${pageNumber}`
+    };
+
+    msg(messages[language] || messages.en);
+
+    $("#memoryEditor").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } finally {
+
+    prevMemoryButton.disabled = false;
+
+  }
+
+});
+/* FLIPBOOK */
+
+function renderBook() {
+
+  if ($("#bookStage").hidden) return;
+
+  const n = entries.length;
+  const el = $("#bookPage");
+
+  if (!el) return;
+
+  /* 使用第一条旅行回忆的模板作为整本书的主题 */
+
+  const bookTheme = entries[0]?.template === "scrapbook"
+    ? "scrapbook"
+    : "map";
+
+  const bookCover = bookTheme === "scrapbook"
+    ? "./photo/memory-scrapbook-cover.png"
+    : "./photo/memory-map-cover.png";
+
+  $("#pageCount").textContent =
+    `${bookIndex + 1} / ${n + 2}`;
+
+  $("#prevPage").disabled = bookIndex === 0;
+  $("#nextPage").disabled = bookIndex === n + 1;
+
+
+  /* COVER · 回忆书封面 */
+
+  if (bookIndex === 0) {
+
+    const coverTitle = {
+      zh: "我的敦煌回忆",
+      en: "MY DUNHUANG<br>MEMORIES",
+      ms: "KENANGAN<br>DUNHUANG SAYA"
+    }[language] || "MY DUNHUANG<br>MEMORIES";
+
+    el.innerHTML = `
+
+      <div class="dh-book-front ${bookTheme}">
+
+        <img class="dh-book-cover-art"
+             src="${bookCover}"
+             alt="">
+
+        <div class="dh-book-front-meta">
+          <span>DUNHUANG · MEMORY BOOK</span>
+          <span>✦ ${new Date().getFullYear()}</span>
+        </div>
+
+        <div class="dh-book-front-text">
+
+          <h2>${coverTitle}</h2>
+
+          <p>${esc(t().coverSubtitle)}</p>
+
+          <span class="overline">
+            ${n} PLACES · ${n} MEMORIES
+          </span>
+
+        </div>
+
+      </div>
+
+    `;
+
+    return;
+  }
+
+
+  /* 内页淡化背景 */
+
+  const paperBackground = `
+    <img class="dh-book-paper"
+         src="${bookCover}"
+         alt="">
+  `;
+
+
+  /* END PAGE · 最后一页 */
+
+  if (bookIndex === n + 1) {
+
+    el.innerHTML = `
+
+      ${paperBackground}
+
+      <div class="book-meta">
+        <span>DUNHUANG · THE END</span>
+        <span>✧</span>
+      </div>
+
+      <div class="book-cover-content">
+
+        <div class="end-symbol">✦</div>
+
+        <h2>${esc(t().endTitle)}</h2>
+
+        <p>${esc(t().endText)}</p>
+
+      </div>
+    `;
+
+    return;
+  }
+
+
+  /* MEMORY PAGE · 旅行回忆内页 */
+
+  const m = entries[bookIndex - 1];
+
+  const picture =
+    m.posterData ||
+    m.photos?.[m.photoIndex]?.data ||
+    m.photos?.[0]?.data;
+
+  el.innerHTML = `
+
+    ${paperBackground}
+
+    <div class="book-meta">
+
+      <span>
+        MEMORY ${String(bookIndex).padStart(2, "0")}
+      </span>
+
+      <span>${esc(m.date || "")}</span>
+
+    </div>
+
+    ${
+      picture
+        ? `
+          <img class="book-entry-image"
+               src="${picture}"
+               alt="${esc(m.place)}">
+        `
+        : `
+          <div class="book-entry-image memory-thumb-fallback">
+            ✧
+          </div>
+        `
+    }
+
+    <div class="book-entry-date">
+      DUNHUANG · TRAVEL JOURNAL
+    </div>
+
+    <h3 class="book-entry-title">
+      ${esc(m.place)}
+    </h3>
+
+    <div class="book-entry-diary">
+      ${esc(m.diary || t().diaryEmpty)}
+    </div>
+
+  `;
+}
+
+function flip(dir) {
+  bookIndex = Math.max(
+    0,
+    Math.min(entries.length + 1, bookIndex + dir)
+  );
+
+  renderBook();
+
+  const el = $("#bookPage");
+
+  el.classList.remove("flip-prev", "flip-next");
+
+  void el.offsetWidth;
+
+  el.classList.add(
+    dir > 0 ? "flip-next" : "flip-prev"
+  );
+}
+
+
+/* FINISH */
+
+$("#finishBook").addEventListener("click", async () => {
+
+  const success = await commitMemory();
+
+  if (!success) return;
+
+  if (!entries.length) {
+    msg(t().bookEmpty);
+    return;
+  }
+
+  bookIndex = 0;
+
+  $("#workStage").hidden = true;
+  $("#bookStage").hidden = false;
+
+  renderBook();
+
+  $("#bookStage").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+});
+
+$("#finishBook").addEventListener("click", () => {
+  if (!entries.length) {
+    msg(t().bookEmpty);
+    return;
+  }
+
+  if (dirty && !confirm(t().unsaved)) {
+    return;
+  }
+
+  bookIndex = 0;
+
+  $("#workStage").hidden = true;
+  $("#bookStage").hidden = false;
+
+  renderBook();
+
+  $("#bookStage").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+$("#prevPage").addEventListener("click", () => {
+  flip(-1);
+});
+
+$("#nextPage").addEventListener("click", () => {
+  flip(1);
+});
+
+$("#editBook").addEventListener("click", () => {
+  $("#bookStage").hidden = true;
+  $("#workStage").hidden = false;
+
+  $("#workStage").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+document.addEventListener("keydown", e => {
+  if ($("#bookStage").hidden) return;
+
+  if (e.key === "ArrowLeft") flip(-1);
+  if (e.key === "ArrowRight") flip(1);
+});
+
+
+/* ==========================================
+   DUNHUANG MEMORY BOOK
+   EXPORT COMPLETE BOOK AS PDF
+
+   Cover + Memory Pages + Ending
+   English / Chinese / Malay
+========================================== */
+
+(function () {
+
+  "use strict";
+
+  /* ======================================
+     01 · EXPORT BUTTON
+  ====================================== */
+
+  const editButton = document.getElementById(
+    "editBook"
+  );
+
+  if (!editButton) return;
+
+  if (document.getElementById(
+    "dhExportMemoryPDF"
+  )) return;
+
+
+  const exportButton = document.createElement(
+    "button"
+  );
+
+  exportButton.type = "button";
+  exportButton.id = "dhExportMemoryPDF";
+  exportButton.className = "btn secondary";
+
+
+  /* Place after Edit My Memories */
+
+  editButton.after(exportButton);
+
+
+  /* ======================================
+     02 · BUTTON STYLE
+  ====================================== */
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+
+    #dhExportMemoryPDF {
+      background: #96583f;
+      color: #fffaf3;
+
+      border: 1px solid #96583f;
+      border-radius: 8px;
+
+      padding: 13px 22px;
+
+      font-size: 13px;
+      font-weight: 700;
+
+      cursor: pointer;
+
+      transition:
+        background .25s,
+        transform .25s;
+    }
+
+    #dhExportMemoryPDF:hover {
+      background: #74412f;
+      transform: translateY(-3px);
+    }
+
+    #dhExportMemoryPDF:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+
+    /* Print content is hidden on screen */
+
+    #dhMemoryPrintRoot {
+      display: none;
+    }
+
+
+    /* ==================================
+       COMPLETE BOOK PDF LAYOUT
+    ================================== */
+
+    @media print {
+
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+
+        background: white !important;
+      }
+
+      body > :not(#dhMemoryPrintRoot) {
+        display: none !important;
+      }
+
+      #dhMemoryPrintRoot {
+        display: block !important;
+
+        width: 100% !important;
+        position: static !important;
+      }
+
+      #dhMemoryPrintRoot,
+      #dhMemoryPrintRoot * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+
+      /* One book page per PDF page */
+
+      .dh-memory-print-sheet {
+        width: 210mm;
+        min-height: 297mm;
+
+        box-sizing: border-box;
+        padding: 10mm;
+
+        background: #f7efe5 !important;
+
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .dh-memory-print-sheet:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+
+      /* Brown book frame */
+
+      .dh-memory-print-book {
+        position: relative;
+
+        width: 100%;
+        min-height: 277mm;
+
+        box-sizing: border-box;
+
+        padding:
+          4mm 4mm 4mm 7mm;
+
+        background: #764a36 !important;
+
+        border: 3mm solid #764a36;
+        border-radius: 7mm;
+
+        overflow: hidden;
+      }
+
+
+      /* Decorative book spine */
+
+      .dh-memory-print-book::before {
+        content: "";
+
+        position: absolute;
+
+        left: 2mm;
+        top: 0;
+        bottom: 0;
+
+        width: 3mm;
+
+        background:
+          repeating-linear-gradient(
+            90deg,
+            #b98b67 0 1px,
+            #eed9b7 2px 3px,
+            #aa7655 4px 5px
+          );
+      }
+
+
+      /* Cream-colored paper */
+
+      #dhMemoryPrintRoot .book-page {
+        position: relative;
+
+        width: 100%;
+        min-height: 262mm;
+
+        box-sizing: border-box;
+
+        padding: 12mm 10mm;
+
+        overflow: visible !important;
+
+        background:
+          linear-gradient(
+            105deg,
+            #eee0c9 0%,
+            #fffaf0 9%,
+            #fff9eb 100%
+          ) !important;
+
+        border-radius: 2mm 5mm 5mm 2mm;
+        border: 1px solid #dcc4a5;
+        box-shadow: none !important;
+
+        transform: none !important;
+        animation: none !important;
+      }
+
+
+      /* Cover and ending page */
+
+      #dhMemoryPrintRoot .book-cover-content {
+        min-height: 228mm;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+      }
+
+      #dhMemoryPrintRoot .book-cover-content h2 {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+
+      /* Support illustrated cover if added */
+
+      #dhMemoryPrintRoot .dh-cover-v2 {
+        min-height: 252mm;
+        height: 252mm;
+      }
+
+
+      /* Memory photos */
+
+      #dhMemoryPrintRoot .book-entry-image {
+        display: block;
+
+        width: 100%;
+        height: 125mm !important;
+
+        object-fit: contain;
+
+        margin: 15px auto;
+
+        background: #f2e6d5;
+      }
+
+
+      /* Print full diary text */
+
+      #dhMemoryPrintRoot .book-entry-diary {
+        max-height: none !important;
+
+        height: auto !important;
+
+        overflow: visible !important;
+
+        white-space: pre-wrap;
+
+        font-size: 13px;
+        line-height: 1.85;
+      }
+
+
+      /* Do not show interactive buttons */
+
+      #dhMemoryPrintRoot button {
+        display: none !important;
+      }
+
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+
+  /* ======================================
+     03 · THREE LANGUAGES
+  ====================================== */
+
+  const labels = {
+
+    zh: "↓ 导出整本回忆书 PDF",
+
+    en: "↓ EXPORT MEMORY BOOK · PDF",
+
+    ms: "↓ EKSPORT BUKU KENANGAN · PDF"
+
+  };
+
+
+  function updateExportButton() {
+
+    const code = (
+      document.documentElement.lang || "en"
+    ).toLowerCase();
+
+    const langCode = code.startsWith("zh")
+      ? "zh"
+      : code.startsWith("ms")
+        ? "ms"
+        : "en";
+
+    exportButton.textContent = labels[langCode];
+
+  }
+
+
+  updateExportButton();
+
+
+  new MutationObserver(
+    updateExportButton
+  ).observe(
+    document.documentElement,
+    {
+      attributes: true,
+      attributeFilter: ["lang"]
+    }
+  );
+
+
+  /* ======================================
+     04 · COLLECT EVERY BOOK PAGE
+
+     Reuse your original renderBook()
+     instead of rebuilding memories.
+
+     This preserves:
+     - Cover
+     - Uploaded photos
+     - Place names
+     - Travel dates
+     - Diary content
+     - Final ending page
+  ====================================== */
+
+  function collectBookPages() {
+
+    const originalIndex = bookIndex;
+
+    const result = [];
+
+    const totalPages = entries.length + 2;
+
+
+    try {
+
+      for (
+        let index = 0;
+        index < totalPages;
+        index++
+      ) {
+
+        bookIndex = index;
+
+        renderBook();
+
+        const page = document.getElementById(
+          "bookPage"
+        );
+
+        result.push(page.innerHTML);
+
+      }
+
+    } finally {
+
+      /* Restore current page */
+
+      bookIndex = originalIndex;
+
+      renderBook();
+
+    }
+
+
+    return result;
+
+  }
+
+
+  /* ======================================
+     05 · CREATE PRINTABLE BOOK
+  ====================================== */
+
+  let activePrintRoot = null;
+
+
+  function buildPrintableBook(pages) {
+
+    if (activePrintRoot) {
+      activePrintRoot.remove();
+    }
+
+
+    const root = document.createElement("div");
+
+    root.id = "dhMemoryPrintRoot";
+
+
+    root.innerHTML = pages.map(page => `
+
+      <section class="dh-memory-print-sheet">
+
+        <div class="dh-memory-print-book">
+
+          <div class="book-page">
+
+            ${page}
+
+          </div>
+
+        </div>
+
+      </section>
+
+    `).join("");
+
+
+    document.body.appendChild(root);
+
+    activePrintRoot = root;
+
+    return root;
+
+  }
+
+
+  /* ======================================
+     06 · WAIT FOR PHOTOS AND FONTS
+  ====================================== */
+
+  async function preparePrint(root) {
+
+    if (document.fonts?.ready) {
+
+      await document.fonts.ready;
+
+    }
+
+
+    const images = Array.from(
+      root.querySelectorAll("img")
+    );
+
+
+    await Promise.allSettled(
+
+      images.map(image => {
+
+        if (
+          typeof image.decode === "function"
+        ) {
+
+          return image.decode();
+
+        }
+
+        if (image.complete) {
+          return Promise.resolve();
+        }
+
+        return new Promise(resolve => {
+
+          image.addEventListener(
+            "load",
+            resolve,
+            { once: true }
+          );
+
+          image.addEventListener(
+            "error",
+            resolve,
+            { once: true }
+          );
+
+        });
+
+      })
+
+    );
+
+  }
+
+
+  /* ======================================
+     07 · CLEAN UP AFTER PRINTING
+  ====================================== */
+
+  window.addEventListener("afterprint", () => {
+
+    if (activePrintRoot) {
+
+      activePrintRoot.remove();
+
+      activePrintRoot = null;
+
+    }
+
+  });
+
+
+  /* ======================================
+     08 · EXPORT BUTTON CLICK
+  ====================================== */
+
+  exportButton.addEventListener(
+    "click",
+    async function () {
+
+      if (!entries.length) return;
+
+      if (
+        document.getElementById(
+          "bookStage"
+        ).hidden
+      ) return;
+
+
+      exportButton.disabled = true;
+
+
+      try {
+
+        /* Collect cover, memories, end */
+
+        const pages = collectBookPages();
+
+
+        /* Create complete printable book */
+
+        const root = buildPrintableBook(pages);
+
+
+        /* Ensure uploaded photos are ready */
+
+        await preparePrint(root);
+
+
+        /* Open browser PDF export */
+
+        window.print();
+
+
+      } catch (error) {
+
+        console.error(
+          "Memory book export failed:",
+          error
+        );
+
+        alert(
+          "Export failed. Please try again."
+        );
+
+      } finally {
+
+        exportButton.disabled = false;
+
+      }
+
+    }
+  );
+
+
+})();
+
+/* END MEMORY BOOK PDF EXPORT */
+
+/* INITIALIZATION */
+
+async function init() {
+  draft = blankDraft();
+
+  setDraft(draft);
+  setLanguage(language);
+
+  try {
+    db = await openDB();
+
+    entries = (await dbAll()).sort(
+      (a, b) => (a.order ?? 0) - (b.order ?? 0)
+    );
+
+    resetDraft();
+    renderList();
+
+  } catch (err) {
+    console.warn("Memory storage unavailable", err);
+
+    $("#storageNote").textContent = t().noStorage;
+    $("#saveMemory").disabled = true;
+
+    renderList();
+  }
+}
+
+init();
+
+})();
+</script>
+
+<!-- DUNHUANG · REVIEWS NAVIGATION -->
+
+<style>
+#dhReviews {
+  scroll-margin-top: 105px;
+}
+
+.navbar .nav-links {
+  gap: clamp(9px, 1.3vw, 22px);
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const HOME_PAGE = "./Dunhuang improve.html";
+
+  const labels = {
+    en: "REVIEWS",
+    zh: "旅人说",
+    ms: "ULASAN"
+  };
+
+  const nav = document.querySelector(
+    ".navbar .nav-links, #navLinks"
+  );
+
+  if (!nav) return;
+
+  function getLanguage() {
+    const value = (
+      document.documentElement.lang || "en"
+    ).toLowerCase();
+
+    if (value.startsWith("zh")) return "zh";
+
+    if (
+      value.startsWith("ms") ||
+      value.startsWith("bm")
+    ) return "ms";
+
+    return "en";
+  }
+
+  function updateReviewsNavigation() {
+    const language = getLanguage();
+
+    const onHomepage =
+      document.getElementById("dhReviews") !== null;
+
+    const href = onHomepage
+      ? "#dhReviews"
+      : HOME_PAGE +
+        "?lang=" + language +
+        "#dhReviews";
+
+    let link = nav.querySelector(
+      '[data-dh-reviews-nav="true"]'
+    );
+
+    if (!link) {
+
+      link = document.createElement("a");
+
+      link.dataset.dhReviewsNav = "true";
+
+      // Find FAQ so Reviews appears before it.
+
+      const faq = Array.from(
+        nav.querySelectorAll("a")
+      ).find(a =>
+        a.getAttribute("href")?.includes("#faq") ||
+        a.dataset.i18n === "navFAQ"
+      );
+
+      // Support existing <ul><li> navigation
+      // and newer directly rendered <a> links.
+
+      if (nav.tagName === "UL") {
+
+        const li = document.createElement("li");
+        li.appendChild(link);
+
+        const faqItem = faq
+          ? faq.closest("li")
+          : null;
+
+        if (
+          faqItem &&
+          faqItem.parentElement === nav
+        ) {
+          nav.insertBefore(li, faqItem);
+        } else {
+          nav.appendChild(li);
+        }
+
+      } else {
+
+        if (faq && faq.parentElement === nav) {
+          nav.insertBefore(link, faq);
+        } else {
+          nav.appendChild(link);
+        }
+
+      }
+
+    }
+
+    if (link.textContent !== labels[language]) {
+      link.textContent = labels[language];
+    }
+
+    if (link.getAttribute("href") !== href) {
+      link.setAttribute("href", href);
+    }
+
+  }
+
+  // Re-add the link if a page rebuilds its
+  // navigation during language switching.
+
+  const navObserver = new MutationObserver(
+    updateReviewsNavigation
+  );
+
+  navObserver.observe(nav, {
+    childList: true
+  });
+
+  // Update wording when HTML language changes.
+
+  new MutationObserver(
+    updateReviewsNavigation
+  ).observe(
+    document.documentElement,
+    {
+      attributes: true,
+      attributeFilter: ["lang"]
+    }
+  );
+
+  // Support language buttons.
+
+  document.querySelectorAll(
+    "[data-lang]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+      setTimeout(updateReviewsNavigation, 0);
+    });
+
+  });
+
+  updateReviewsNavigation();
+
+})();
+</script>
+
+<!-- END REVIEWS NAVIGATION -->
+
+<!-- ===================================
+   DUNHUANG · GLOBAL FLOATING TOOLS
+   AI GUIDE + BACK TO TOP
+=================================== -->
+
+<style>
+.dh-global-tools {
+  position: fixed !important;
+  right: 30px;
+  bottom: 30px;
+  z-index: 20000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+}
+
+.dh-global-tools button {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  cursor: pointer;
+  transition: transform .3s ease;
+  box-shadow: 0 8px 25px #0004;
+}
+
+.dh-global-tools button:hover {
+  transform: translateY(-4px);
+}
+
+.dh-global-ai {
+  background: #171c19;
+  border: 2px solid #d8b47c;
+  color: #d8b47c;
+}
+
+.dh-global-top {
+  background: #d8b47c;
+  border: none;
+  color: #171c19;
+}
+
+/* AI CHAT WINDOW */
+
+.dh-global-chat {
+  position: fixed;
+  right: 120px;
+  bottom: 30px;
+  z-index: 20001;
+
+  width: min(450px, calc(100vw - 150px));
+  height: min(650px, calc(100dvh - 60px));
+
+  background: #fffaf0;
+  border: 1px solid #d8b47c;
+  border-radius: 16px;
+  box-shadow: 0 15px 50px #0006;
+  overflow: hidden;
+}
+
+.dh-global-chat[hidden] {
+  display: none !important;
+}
+
+.dh-global-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fffaf0;
+}
+
+.dh-global-close {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #51342c;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.dh-global-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 35px;
+  text-align: center;
+  color: #85583c;
+  background: #fffaf0;
+  font-size: 14px;
+}
+
+/* SENIOR MODE */
+
+body.senior-mode .dh-global-tools button {
+  width: 82px;
+  height: 82px;
+  font-size: 38px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+  .dh-global-tools {
+    right: 18px;
+    bottom: 20px;
+    gap: 16px;
+  }
+
+  .dh-global-tools button {
+    width: 55px;
+    height: 55px;
+    font-size: 26px;
+  }
+
+  .dh-global-chat {
+    right: 10px;
+    bottom: 160px;
+    width: calc(100vw - 20px);
+    height: min(560px, calc(100dvh - 180px));
+  }
+}
+</style>
+
+
+<script>
+(function () {
+  "use strict";
+
+  // 原本的敦煌首页文件名
+  const HOME_PAGE = "./Dunhuang%20AI.html";
+
+  // 避免在已有按钮的页面重复创建
+  const hasOriginalAI =
+    !!document.getElementById("aiFloating");
+
+  const hasOriginalTop =
+    !!document.querySelector(".floating-top");
+
+  if (hasOriginalAI && hasOriginalTop) return;
+
+  const tools = document.createElement("div");
+  tools.className = "dh-global-tools";
+
+  // Create buttons
+  const aiButton = document.createElement("button");
+  aiButton.className = "dh-global-ai";
+  aiButton.type = "button";
+  aiButton.textContent = "✦";
+  aiButton.title = "Dunhuang AI Guide";
+  aiButton.setAttribute("aria-label", "Open AI Guide");
+
+  const topButton = document.createElement("button");
+  topButton.className = "dh-global-top";
+  topButton.type = "button";
+  topButton.textContent = "↑";
+  topButton.title = "Back to Top";
+  topButton.setAttribute("aria-label", "Back to Top");
+
+  if (!hasOriginalAI) tools.appendChild(aiButton);
+  if (!hasOriginalTop) tools.appendChild(topButton);
+
+  document.body.appendChild(tools);
+
+  /* BACK TO TOP */
+
+  topButton.addEventListener("click", function () {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  /* AI WINDOW */
+
+  if (hasOriginalAI) return;
+
+  const panel = document.createElement("div");
+  panel.className = "dh-global-chat";
+  panel.hidden = true;
+
+  const frame = document.createElement("iframe");
+  frame.className = "dh-global-frame";
+  frame.title = "Dunhuang AI Guide";
+
+  const close = document.createElement("button");
+  close.className = "dh-global-close";
+  close.type = "button";
+  close.textContent = "×";
+  close.setAttribute("aria-label", "Close AI Guide");
+
+  const loading = document.createElement("div");
+  loading.className = "dh-global-loading";
+  loading.textContent = "Opening Dunhuang AI Guide...";
+
+  panel.append(frame, loading, close);
+  document.body.appendChild(panel);
+
+  let loaded = false;
+
+  function getLanguage() {
+    const lang = (
+      document.documentElement.lang || "en"
+    ).toLowerCase();
+
+    if (lang.startsWith("zh")) return "zh";
+    if (lang.startsWith("ms") || lang.startsWith("bm")) return "ms";
+    return "en";
+  }
+
+  /* Reuse the real AI window from homepage */
+
+  frame.addEventListener("load", function () {
+
+    try {
+      const doc = frame.contentDocument;
+
+      if (!doc || !doc.getElementById("aiFloating")) {
+        throw new Error("Homepage AI not found");
+      }
+
+      // Hide homepage content inside the iframe.
+      // Show only the original AI chat.
+      const style = doc.createElement("style");
+
+      style.textContent = `
+        html, body {
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+          background: #fffaf0 !important;
+        }
+
+        body > :not(#aiWindow) {
+          display: none !important;
+        }
+
+        #aiWindow {
+          position: fixed !important;
+          inset: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          max-width: none !important;
+          max-height: none !important;
+          border-radius: 0 !important;
+          display: flex !important;
+          box-shadow: none !important;
+          z-index: 100 !important;
+        }
+
+        #aiWindow[hidden] {
+          display: none !important;
+        }
+
+        #aiClose {
+          display: none !important;
+        }
+      `;
+
+      doc.head.appendChild(style);
+
+      // Set language to match the current page
+      const languageButton = doc.querySelector(
+        '.language-switcher button[data-lang="' +
+        getLanguage() + '"]'
+      );
+
+      languageButton?.click();
+
+      // Open homepage's existing AI functionality
+      const button = doc.getElementById("aiFloating");
+
+      const aiWindow = doc.getElementById("aiWindow");
+
+      if (aiWindow.hidden) {
+        button.click();
+      }
+
+      loaded = true;
+      loading.style.display = "none";
+
+    } catch (error) {
+
+      loading.innerHTML = "";
+
+      const fallback = document.createElement("a");
+      fallback.href = HOME_PAGE;
+      fallback.textContent = "Open AI on Homepage ↗";
+      fallback.style.color = "#96583f";
+
+      loading.appendChild(fallback);
+
+      console.warn("AI guide:", error);
+    }
+
+  });
+
+
+  /* OPEN AI */
+
+  function openAI() {
+
+    panel.hidden = false;
+    aiButton.setAttribute("aria-expanded", "true");
+
+    if (!loaded && !frame.src) {
+      frame.src = HOME_PAGE;
+    }
+
+  }
+
+
+  /* CLOSE AI */
+
+  function closeAI() {
+
+    panel.hidden = true;
+    aiButton.setAttribute("aria-expanded", "false");
+
+    try {
+      frame.contentWindow.speechSynthesis?.cancel();
+    } catch {}
+
+  }
+
+
+  aiButton.addEventListener("click", () => {
+
+    if (panel.hidden) {
+      openAI();
+    } else {
+      closeAI();
+    }
+
+  });
+
+  close.addEventListener("click", closeAI);
+
+  document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape" && !panel.hidden) {
+      closeAI();
+    }
+
+  });
+
+})();
+</script>
+
+<!-- END GLOBAL FLOATING TOOLS -->
+
+<!-- ==========================================
+     DUNHUANG MEMORY BOOK
+     PORTRAIT POSTER DISPLAY FIX
+========================================== -->
+
+<style>
+
+/* 01. 调整回忆书整体比例 */
+
+#bookStage .book {
+    width: min(560px, 100%);
+    min-height: 0;
+
+    margin: 0 auto;
+
+    padding: 13px 13px 13px 24px;
+
+    border-radius: 6px 21px 21px 6px;
+}
+
+
+/* 02. 调整内部书页 */
+
+#bookStage .book-page {
+    min-height: 740px;
+
+    padding: 30px 32px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* 03. 恢复旅行海报的竖版比例 */
+
+#bookStage img.book-entry-image {
+    display: block;
+
+    width: min(100%, 420px);
+    height: auto;
+
+    aspect-ratio: 9 / 11;
+
+    object-fit: contain;
+    object-position: center;
+
+    margin: 22px auto 26px;
+
+    background: transparent;
+
+    border: 1px solid #e3ccb0;
+    border-radius: 5px;
+
+    box-shadow:
+        0 10px 25px rgba(83, 52, 35, 0.12);
+}
+
+
+/* 04. 无照片时的占位区域 */
+
+#bookStage .book-entry-image.memory-thumb-fallback {
+    width: min(100%, 420px);
+    aspect-ratio: 9 / 11;
+    height: auto;
+    min-height: 300px;
+
+    margin: 22px auto 26px;
+}
+
+
+/* 05. 文字继续放在海报下方 */
+
+#bookStage .book-entry-date,
+#bookStage .book-entry-title,
+#bookStage .book-entry-diary {
+    width: 100%;
+    text-align: left;
+}
+
+#bookStage .book-entry-title {
+    margin: 12px 0 17px;
+}
+
+
+/* 06. 保持原来的翻页动画 */
+
+#bookStage .book-page.flip-next,
+#bookStage .book-page.flip-prev {
+    backface-visibility: hidden;
+}
+
+
+/* 07. 手机适配 */
+
+@media (max-width: 640px) {
+
+    #bookStage .book {
+        width: 100%;
+        padding: 10px 10px 10px 18px;
+    }
+
+    #bookStage .book-page {
+        min-height: 0;
+        padding: 22px 17px;
+    }
+
+    #bookStage img.book-entry-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 9 / 11;
+
+        margin: 20px auto;
+    }
+
+    #bookStage .book-entry-title {
+        font-size: 32px;
+    }
+}
+
+</style>
+
+<!-- END MEMORY BOOK PORTRAIT FIX -->
+
+<!-- ==========================================
+     DUNHUANG · FLOATING HOME BUTTON
+     BACK TO HOMEPAGE
+     EN / 中文 / BM
+========================================== -->
+
+<style>
+
+/* HOME BUTTON */
+
+.dh-floating-home {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid #d8b47c;
+
+  background: #96583f;
+  color: #fffaf3;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,.25);
+
+  transition:
+    background .3s,
+    transform .3s,
+    box-shadow .3s;
+}
+
+.dh-floating-home:hover {
+  background: #75432f;
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.3);
+}
+
+.dh-floating-home:focus-visible {
+  outline: 3px solid #d8b47c;
+  outline-offset: 4px;
+}
+
+.dh-floating-home-icon {
+  font-size: 27px;
+  line-height: 1;
+}
+
+.dh-floating-home-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+/* Fallback if page has no floating container */
+
+.dh-floating-home.dh-home-standalone {
+  position: fixed;
+  right: 30px;
+  bottom: 205px;
+  z-index: 20000;
+}
+
+/* Senior mode */
+
+body.senior-mode .dh-floating-home {
+  width: 82px;
+  height: 82px;
+}
+
+body.senior-mode .dh-floating-home-icon {
+  font-size: 34px;
+}
+
+/* Mobile */
+
+@media(max-width:700px) {
+
+  .dh-floating-home {
+    width: 55px;
+    height: 55px;
+  }
+
+  .dh-floating-home-icon {
+    font-size: 23px;
+  }
+
+  .dh-floating-home-text {
+    font-size: 9px;
+  }
+
+  .dh-floating-home.dh-home-standalone {
+    right: 18px;
+    bottom: 170px;
+  }
+
+  body.senior-mode .dh-floating-home {
+    width: 65px;
+    height: 65px;
+  }
+
+}
+
+</style>
+
+
+<script>
+(function () {
+  "use strict";
+
+  /* ======================================
+     01 · HOMEPAGE LINK
+  ====================================== */
+
+  const HOME_PAGE = "./Dunhuang Improve.html#home";
+
+
+  /* ======================================
+     02 · DO NOT SHOW ON HOMEPAGE
+  ====================================== */
+
+  const filename = decodeURIComponent(
+    window.location.pathname.split("/").pop() || ""
+  ).toLowerCase();
+
+  const homeFiles = [
+    "dunhuang improve.html",
+    "dunhuang ai.html",
+    "index.html"
+  ];
+
+  if (homeFiles.includes(filename)) return;
+
+
+  /* ======================================
+     03 · THREE LANGUAGES
+  ====================================== */
+
+  const translations = {
+
+    en: {
+      text: "HOME",
+      title: "Back to Homepage"
+    },
+
+    zh: {
+      text: "主页",
+      title: "返回主页"
+    },
+
+    ms: {
+      text: "UTAMA",
+      title: "Kembali ke Laman Utama"
+    }
+
+  };
+
+
+  function getLanguage() {
+
+    const code = (
+      document.documentElement.lang || "en"
+    ).toLowerCase();
+
+    if (code.startsWith("zh")) return "zh";
+    if (code.startsWith("ms")) return "ms";
+
+    return "en";
+
+  }
+
+
+  /* ======================================
+     04 · CREATE BUTTON
+  ====================================== */
+
+  function initHomeButton() {
+
+    if (
+      document.querySelector(".dh-floating-home")
+    ) return;
+
+
+    const home = document.createElement("a");
+
+    home.className = "dh-floating-home";
+    home.href = HOME_PAGE;
+
+
+    const icon = document.createElement("span");
+
+    icon.className = "dh-floating-home-icon";
+    icon.textContent = "⌂";
+
+
+    const label = document.createElement("span");
+
+    label.className = "dh-floating-home-text";
+
+
+    home.append(icon, label);
+
+
+    /* ==================================
+       05 · POSITION ABOVE AI
+    ================================== */
+
+    const floatingControls = document.querySelector(
+      ".dh-global-tools, .floating-controls"
+    );
+
+
+    if (floatingControls) {
+
+      // Place HOME above existing AI button
+
+      floatingControls.prepend(home);
+
+    } else {
+
+      // Fallback for pages with another layout
+
+      home.classList.add("dh-home-standalone");
+
+      document.body.appendChild(home);
+
+      function positionAboveAI() {
+
+        const ai = document.querySelector(
+          "#aiFloating, .dh-global-ai, .ai-floating"
+        );
+
+        if (!ai) return;
+
+        const rect = ai.getBoundingClientRect();
+
+        if (!rect.width || !rect.height) return;
+
+        const size = home.offsetWidth;
+
+        home.style.bottom =
+          Math.max(
+            12,
+            window.innerHeight - rect.top + 18
+          ) + "px";
+
+        home.style.right =
+          Math.max(
+            12,
+            window.innerWidth - rect.right +
+            (rect.width - size) / 2
+          ) + "px";
+
+      }
+
+      positionAboveAI();
+
+      window.addEventListener(
+        "resize",
+        positionAboveAI
+      );
+
+    }
+
+
+    /* ==================================
+       06 · UPDATE LANGUAGE
+    ================================== */
+
+    function updateHomeLanguage() {
+
+      const t = translations[getLanguage()];
+
+      label.textContent = t.text;
+
+      home.title = t.title;
+
+      home.setAttribute(
+        "aria-label",
+        t.title
+      );
+
+    }
+
+
+    const observer = new MutationObserver(
+      updateHomeLanguage
+    );
+
+    observer.observe(
+      document.documentElement,
+      {
+        attributes: true,
+        attributeFilter: ["lang"]
+      }
+    );
+
+
+    updateHomeLanguage();
+
+  }
+
+
+  /* ======================================
+     07 · INITIALIZATION
+  ====================================== */
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initHomeButton
+    );
+
+  } else {
+
+    initHomeButton();
+
+  }
+
+})();
+</script>
+
+<!-- END FLOATING HOME BUTTON -->
+
+<!-- ==========================================
+     DUNHUANG · GLOBAL LANGUAGE SYNC
+     Strategy / Check-in / Memories
+
+     Keep EN / 中文 / BM across pages
+========================================== -->
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "dunhuang-language";
+  const LANGUAGES = ["en", "zh", "ms"];
+
+  /* ======================================
+     01 · READ LANGUAGE
+  ====================================== */
+
+  function validLanguage(code) {
+    return LANGUAGES.includes(code);
+  }
+
+  function getSavedLanguage() {
+
+    const urlLanguage = new URLSearchParams(
+      window.location.search
+    ).get("lang");
+
+    if (validLanguage(urlLanguage)) {
+      return urlLanguage;
+    }
+
+    try {
+
+      const saved = localStorage.getItem(
+        STORAGE_KEY
+      );
+
+      if (validLanguage(saved)) {
+        return saved;
+      }
+
+    } catch (error) {}
+
+    return "en";
+  }
+
+
+  /* ======================================
+     02 · SAVE LANGUAGE
+  ====================================== */
+
+  function saveLanguage(code) {
+
+    if (!validLanguage(code)) return;
+
+    try {
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        code
+      );
+
+    } catch (error) {}
+
+  }
+
+
+  /* ======================================
+     03 · RESTORE LANGUAGE ON PAGE LOAD
+
+     Use each page's ORIGINAL
+     language switching function
+     through its language button.
+  ====================================== */
+
+  function restoreLanguage() {
+
+    const lang = getSavedLanguage();
+
+    saveLanguage(lang);
+
+    const button = document.querySelector(
+      'button[data-lang="' + lang + '"]'
+    );
+
+    if (button) {
+
+      button.click();
+
+    }
+
+  }
+
+
+  /* ======================================
+     04 · REMEMBER USER SELECTION
+
+     EN       → en
+     中文     → zh
+     BM       → ms
+  ====================================== */
+
+  document.addEventListener(
+    "click",
+    function (event) {
+
+      const button = event.target.closest(
+        "button[data-lang]"
+      );
+
+      if (!button) return;
+
+      const selected = button.dataset.lang;
+
+      saveLanguage(selected);
+
+    },
+    true
+  );
+
+
+  /* ======================================
+     05 · PASS LANGUAGE TO NEXT PAGE
+
+     Preserve the selected language
+     when navigating between:
+     strategy.html
+     checkin.html
+     memories.html
+  ====================================== */
+
+  document.addEventListener(
+    "click",
+    function (event) {
+
+      const link = event.target.closest(
+        "a[href]"
+      );
+
+      if (!link) return;
+
+      const url = new URL(
+        link.getAttribute("href"),
+        window.location.href
+      );
+
+      if (url.origin !== window.location.origin) {
+        return;
+      }
+
+      const filename = url.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+      const targetPages = [
+        "strategy.html",
+        "checkin.html",
+        "memories.html"
+      ];
+
+      if (!targetPages.includes(filename)) {
+        return;
+      }
+
+      const language = getSavedLanguage();
+
+      url.searchParams.set(
+        "lang",
+        language
+      );
+
+      link.href = url.href;
+
+    },
+    true
+  );
+
+
+  /* ======================================
+     06 · INITIALIZE
+  ====================================== */
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      restoreLanguage
+    );
+
+  } else {
+
+    restoreLanguage();
+
+  }
+
+  window.addEventListener(
+    "pageshow",
+    function (event) {
+
+      if (event.persisted) {
+        restoreLanguage();
+      }
+
+    }
+  );
+
+})();
+</script>
+
+<!-- END GLOBAL LANGUAGE SYNC -->
+<style>
+
+/* ==========================================
+   MEMORIES · 敦煌统一视觉设计
+========================================== */
+
+
+/* 01 · 全站背景 */
+
+body {
+    position: relative;
+    isolation: isolate;
+
+    padding-top: var(--memory-nav-height, 90px);
+
+    background: #f5f0e6 !important;
+}
+
+body::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        url("./photo/dunhuang-long-bg.png")
+        center top / 100% auto repeat-y;
+
+    opacity: .75;
+}
+
+
+/* ==========================================
+   02 · 飞天鼠标
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    html,
+    body,
+    body * {
+
+        cursor: url("./photo/apsara-mouse-large.png")
+            6 14, auto !important;
+    }
+
+    a,
+    button,
+    select,
+    label {
+
+        cursor: url("./photo/apsara-mouse-large.png")
+            6 14, pointer !important;
+    }
+
+    input,
+    textarea {
+
+        cursor: text !important;
+    }
+
+}
+
+
+/* ==========================================
+   03 · 同款导航
+========================================== */
+
+#navbar {
+
+    position: fixed !important;
+
+    display: grid !important;
+
+    grid-template-columns:
+        auto minmax(0, 1fr) auto;
+
+    gap: clamp(8px, 1.2vw, 25px);
+
+    min-height: 90px;
+
+    padding: 15px 4%;
+
+    background: transparent !important;
+
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+
+    isolation: isolate;
+    overflow: visible !important;
+
+    z-index: 9999;
+}
+
+#navbar::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+        #171c19
+        url("./photo/navbar-dunhuang-bg.png")
+        center / 100% 100% no-repeat;
+
+    opacity: 0;
+
+    transition: opacity .5s;
+}
+
+#navbar.scrolled::before,
+body.senior-mode #navbar::before {
+
+    opacity: 1;
+}
+
+
+/* Logo */
+
+#navbar .logo {
+
+    grid-column: 1;
+    grid-row: 1;
+
+    color: #65432e !important;
+}
+
+
+/* 语言按钮 */
+
+#navbar .nav-actions {
+
+    grid-column: 3;
+    grid-row: 1;
+
+    margin: 0;
+}
+
+#navbar .lang-btn,
+#navbar .senior-button {
+
+    color: #65432e !important;
+
+    border-color:
+        rgba(101, 67, 46, .45);
+}
+
+#navbar.scrolled .logo,
+#navbar.scrolled .lang-btn,
+#navbar.scrolled .senior-button,
+body.senior-mode #navbar .logo,
+body.senior-mode #navbar .lang-btn,
+body.senior-mode #navbar .senior-button {
+
+    color: #fff9ed !important;
+}
+
+#navbar .lang-btn.active,
+#navbar .lang-btn:hover,
+#navbar .senior-button.active,
+#navbar .senior-button:hover {
+
+    background: #d8b47c !important;
+    color: #171c19 !important;
+    border-color: #d8b47c !important;
+}
+
+
+/* ==========================================
+   04 · 灯笼导航
+========================================== */
+
+#navbar .nav-links {
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    flex-wrap: nowrap;
+
+    gap: 8px;
+
+    padding: 0;
+    margin: 0;
+
+    --lantern-width: clamp(75px, 6.2vw, 116px);
+}
+
+#navbar .nav-links > li {
+
+    position: relative;
+
+    flex: 0 0 var(--lantern-width);
+
+    height: 60px;
+
+    list-style: none;
+}
+
+#navbar .nav-links > li > a {
+
+    position: absolute;
+
+    top: -4px;
+    left: 0;
+
+    width: 100%;
+
+    aspect-ratio: 480 / 699;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        url("./photo/nav-lantern.png")
+        center / contain no-repeat;
+
+    padding: 0 13% 9%;
+
+    color: #f5e6be !important;
+
+    font-size: clamp(10px, .83vw, 14px);
+    font-weight: 600;
+
+    line-height: 1.25;
+
+    text-align: center;
+
+    letter-spacing: 0;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    text-shadow: 0 1px 4px #111;
+
+    transform-origin: top center;
+
+    animation:
+        dhMemoryLanternSway 5s ease-in-out infinite;
+
+    z-index: 2;
+}
+
+@keyframes dhMemoryLanternSway {
+
+    0%, 100% {
+        transform: rotate(-1.5deg);
+    }
+
+    50% {
+        transform: rotate(1.5deg);
+    }
+
+}
+
+#navbar .nav-links > li:nth-child(even) > a {
+
+    animation-delay: -2.5s;
+}
+
+#navbar .nav-links > li:hover,
+#navbar .nav-links > li:focus-within {
+
+    z-index: 20;
+}
+
+#navbar .nav-links > li:hover > a,
+#navbar .nav-links > li:focus-within > a {
+
+    animation-play-state: paused;
+
+    filter: brightness(1.15);
+}
+
+
+/* ==========================================
+   05 · 飘带菜单
+========================================== */
+
+#navbar .dh-memory-ribbon {
+
+    position: absolute;
+
+    top: calc(var(--lantern-width) * 1.45625 - 8px);
+
+    left: 50%;
+
+    width: 190px;
+
+    max-height: calc(100vh - 190px);
+
+    overflow-y: auto;
+
+    padding: 25px 20px 30px;
+
+    background:
+        url("./photo/nav-ribbon.png")
+        center / 100% 100% no-repeat;
+
+    filter: drop-shadow(0 8px 12px #0003);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform:
+        translateX(-50%) scaleY(.8);
+
+    transform-origin: top center;
+
+    transition:
+
+        opacity .25s,
+
+        transform .3s,
+
+        visibility .25s;
+
+    z-index: 1;
+}
+
+#navbar li:hover > .dh-memory-ribbon,
+#navbar li:focus-within > .dh-memory-ribbon {
+
+    opacity: 1;
+
+    visibility: visible;
+    pointer-events: auto;
+
+    transform:
+        translateX(-50%) scaleY(1);
+}
+
+#navbar li.dh-ribbon-closed > .dh-memory-ribbon {
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#navbar .dh-memory-ribbon a {
+
+    display: block;
+
+    padding: 10px 4px;
+
+    color: #584329 !important;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+
+    line-height: 1.4;
+
+    letter-spacing: 0;
+
+    white-space: normal;
+
+    border-bottom:
+        1px solid #8f6b3b33;
+}
+
+#navbar .dh-memory-ribbon a:last-child {
+
+    border-bottom: 0;
+}
+
+#navbar .dh-memory-ribbon a:hover,
+#navbar .dh-memory-ribbon a[aria-current="page"] {
+
+    color: #9b492e !important;
+
+    background: rgba(157, 111, 49, .12);
+}
+
+body.senior-mode #navbar .nav-links > li > a {
+
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   06 · 同款主标题框
+========================================== */
+
+header.hero {
+
+    display: block !important;
+
+    min-height: 0 !important;
+
+    padding: 105px 6% 30px !important;
+
+    background: transparent !important;
+
+    color: #65402a;
+
+    text-align: center;
+
+    overflow: visible !important;
+}
+
+
+/* 隐藏原来的纯色背景与装饰书 */
+
+header.hero::before,
+header.hero::after,
+header.hero .hero-book {
+
+    display: none !important;
+}
+
+header.hero .hero-inner {
+
+    display: block !important;
+
+    max-width: 1280px;
+
+    margin: auto;
+}
+
+
+/* 标题框整体尺寸 */
+
+.dh-memory-title-frame {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 80px auto 0;
+
+    padding: 95px 15% 75px;
+
+    box-sizing: border-box;
+}
+
+.dh-memory-title-frame::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        url("./photo/accommodation-title-panel.png")
+        center / 100% 100% no-repeat;
+
+    opacity: .75;
+
+    pointer-events: none;
+}
+
+
+/* 莲花飘带 */
+
+.dh-memory-title-ornament {
+
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 108%;
+    max-width: none;
+    height: auto;
+
+    transform: translate(-50%, -50%);
+
+    opacity: .9;
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+
+/* 上方小标题 */
+
+header.hero .eyebrow {
+
+    margin: 0;
+
+    color: #a4774e !important;
+
+    font-family:
+        "DM Sans",
+        "Noto Sans SC",
+        sans-serif;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    line-height: 1.7;
+}
+
+
+/* 大标题 */
+
+header.hero h1 {
+
+    font-family:
+        "Cormorant Garamond",
+        "Noto Serif SC",
+        serif;
+
+    font-weight: 600;
+
+    font-size: clamp(36px, 5.4vw, 76px);
+
+    line-height: 1.15;
+
+    margin: 18px 0 22px;
+
+    color: #65402a !important;
+
+    overflow-wrap: break-word;
+}
+
+html[lang^="zh"] header.hero h1 {
+
+    font-size: clamp(38px, 6vw, 85px);
+}
+
+header.hero h1 em {
+
+    font: inherit;
+
+    color: inherit;
+}
+
+
+/* 标题介绍 */
+
+header.hero p {
+
+    max-width: 740px;
+
+    margin: 0 auto;
+
+    color: #795e49 !important;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+
+/* 标题下方按钮 */
+
+header.hero .hero-actions {
+
+    justify-content: center;
+
+    margin: 20px auto 0;
+
+    gap: 14px;
+}
+
+header.hero .hero-actions a {
+
+    padding: 13px 26px;
+
+    background: #96583f;
+
+    border: 1px solid #96583f;
+    border-radius: 30px;
+
+    color: #fffaf3;
+
+    font-size: 14px;
+}
+
+header.hero .hero-actions a:last-child {
+
+    background: #fff9edaa;
+
+    color: #96583f;
+}
+
+header.hero .hero-actions a:hover {
+
+    background: #74432e;
+
+    color: #fffaf3;
+}
+
+
+/* ==========================================
+   07 · 三个旅行阶段
+========================================== */
+
+.dh-stage-nav {
+
+    width: 92%;
+    max-width: 1450px;
+
+    margin: 15px auto;
+
+    padding: 9px;
+
+    background: rgba(255, 249, 237, .62);
+
+    border: 2px solid #b99665;
+
+    border-radius: 12px;
+
+    box-shadow:
+
+        inset 0 0 0 4px #f8e8d1,
+
+        inset 0 0 0 5px #d8b47c;
+}
+
+.dh-stage-inner {
+
+    max-width: 1150px;
+
+    gap: 12px;
+}
+
+.dh-stage-link {
+
+    border: 1px solid #d2b48c;
+
+    background: #fff8eb88;
+
+    color: #795e49;
+}
+
+.dh-stage-link.active {
+
+    background: #96583f;
+
+    border-color: #96583f;
+
+    color: #fff9ed;
+}
+
+
+/* ==========================================
+   08 · 每个 Part 的整体边框
+========================================== */
+
+main.page {
+
+    width: min(1450px, 92%);
+
+    padding: 35px 0 55px;
+}
+
+#workStage,
+#bookStage {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background: transparent !important;
+
+    border: 2px solid #b99665;
+    border-radius: 12px;
+
+    padding: 35px clamp(20px, 3vw, 44px);
+
+    box-shadow:
+        0 5px 20px rgba(94, 61, 47, .08);
+}
+
+
+/* 内部半透明方形 */
+
+#workStage::before,
+#bookStage::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 7px;
+
+    border: 1px solid #d8b47c;
+    border-radius: 6px;
+
+    background: rgba(255, 249, 237, .55);
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* 板块标题 */
+
+.section-intro {
+
+    margin-bottom: 28px;
+}
+
+.section-intro h2 {
+
+    color: #65432e !important;
+
+    margin: 8px 0;
+}
+
+.section-intro p {
+
+    color: #726052;
+}
+
+.workspace {
+
+    gap: 20px;
+
+    align-items: start;
+}
+
+
+/* ==========================================
+   09 · 回忆编辑区与右侧回忆列表
+========================================== */
+
+#memoryEditor,
+#workStage .sidebar {
+
+    box-sizing: border-box;
+
+    background: #fcf1e2 !important;
+
+    border: 30px solid transparent !important;
+
+    border-image:
+        url("./photo/strategy-pass-cover.png")
+        300 stretch !important;
+
+    border-radius: 0 !important;
+
+    padding: 10px 12px 15px !important;
+
+    box-shadow: none !important;
+}
+
+#workStage .sidebar {
+
+    top: calc(var(--memory-nav-height, 90px) + 65px);
+}
+
+.card-title h3 {
+
+    color: #674332;
+
+    font-size: 32px;
+}
+
+.card-title {
+
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   10 · 输入框
+========================================== */
+
+.field input,
+.field textarea,
+.field select {
+
+    background: rgba(255, 250, 243, .85);
+
+    border: 1px solid #d8b996;
+
+    border-radius: 7px;
+
+    color: #674332;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+
+    border-color: #a87347;
+
+    box-shadow:
+        0 0 0 3px rgba(168, 115, 71, .12);
+}
+
+
+/* 照片上传区 */
+
+.photo-upload {
+
+    background: rgba(255, 250, 243, .65);
+
+    border: 2px dashed #c19a70;
+
+    border-radius: 10px;
+
+    color: #96583f;
+}
+
+
+/* ==========================================
+   11 · 照片海报编辑区
+========================================== */
+
+#memoryEditor .remix {
+
+    margin-top: 25px;
+
+    background: #fcf1e2 !important;
+
+    border: 23px solid transparent !important;
+
+    border-image:
+        url("./photo/strategy-pass-cover.png")
+        300 stretch !important;
+
+    border-radius: 0 !important;
+
+    padding: 12px 8px 15px;
+}
+
+.remix-heading h4 {
+
+    color: #674332;
+}
+
+.remix-heading p {
+
+    color: #917052;
+}
+
+
+/* 海报模板按钮 */
+
+.template-tab {
+
+    background: #fffaf3;
+
+    border: 1px solid #c7a57e;
+
+    border-radius: 30px;
+
+    color: #96583f;
+}
+
+.template-tab.active {
+
+    background: #96583f;
+
+    border-color: #96583f;
+
+    color: #fffaf3;
+}
+
+
+/* 海报预览框 */
+
+.poster-frame {
+
+    padding: 10px;
+
+    background: #e9d6ba;
+
+    border: 5px double #b99166;
+
+    border-radius: 5px;
+
+    box-shadow:
+        0 8px 20px rgba(83, 52, 35, .12);
+}
+
+.poster-frame canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+}
+
+.poster-hint {
+
+    color: #795e49;
+}
+
+
+/* ==========================================
+   12 · 保存后的回忆卡片
+========================================== */
+
+.memory-item {
+
+    box-sizing: border-box;
+
+    background: #fff8ec !important;
+
+    border: 15px solid transparent !important;
+
+    border-image:
+        url("./photo/strategy-pass-cover.png")
+        300 stretch !important;
+
+    border-radius: 0 !important;
+
+    padding: 7px 5px;
+}
+
+.memory-info strong {
+
+    color: #674332;
+}
+
+.memory-empty {
+
+    background: rgba(255, 250, 243, .65);
+
+    border-color: #c19a70;
+}
+
+
+/* ==========================================
+   13 · 按钮统一
+========================================== */
+
+.btn,
+.finish-btn {
+
+    background: #96583f;
+
+    border-color: #96583f;
+
+    color: #fffaf3;
+
+    border-radius: 30px;
+}
+
+.btn:hover,
+.finish-btn:hover {
+
+    background: #74432e;
+}
+
+.btn.secondary {
+
+    background: #fffaf3;
+
+    border-color: #c7a57e;
+
+    color: #96583f;
+}
+
+.btn.secondary:hover {
+
+    background: #ead8bd;
+}
+
+
+/* ==========================================
+   14 · 同款滚动条
+========================================== */
+
+.memory-items,
+.book-entry-diary {
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #a87347 #e7d5ba;
+}
+
+.memory-items::-webkit-scrollbar,
+.book-entry-diary::-webkit-scrollbar {
+
+    width: 10px;
+}
+
+.memory-items::-webkit-scrollbar-track,
+.book-entry-diary::-webkit-scrollbar-track {
+
+    background: #e7d5ba;
+
+    border-radius: 10px;
+}
+
+.memory-items::-webkit-scrollbar-thumb,
+.book-entry-diary::-webkit-scrollbar-thumb {
+
+    background: #a87347;
+
+    border: 2px solid #e7d5ba;
+
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   15 · 敦煌回忆书
+========================================== */
+
+
+/* 保留原本的书脊、阴影和翻页结构 */
+
+#bookStage .book {
+
+    width: min(560px, 100%);
+
+    background: #754636;
+
+    box-shadow:
+
+        12px 16px 0 rgba(161, 125, 91, .3),
+
+        20px 25px 40px rgba(73, 49, 38, .2);
+}
+
+
+/* 每一页的敦煌边框 */
+
+#bookStage .book-page {
+
+    box-sizing: border-box;
+
+    background: #fcf1e2 !important;
+
+    border: 26px solid transparent !important;
+
+    border-image:
+        url("./photo/strategy-pass-cover.png")
+        300 stretch !important;
+
+    border-radius: 3px 12px 12px 3px;
+
+    padding: 15px 15px !important;
+
+    box-shadow:
+
+        inset 8px 0 15px rgba(135, 104, 75, .08);
+}
+
+
+/* 回忆书封面及结束页 */
+
+#bookStage .book-page:has(.book-cover-content) {
+
+    border-width: 34px !important;
+
+    padding: 20px 15px !important;
+}
+
+#bookStage .book-cover-content h2 {
+
+    color: #96583f;
+
+    font-size: clamp(36px, 5vw, 58px);
+}
+
+#bookStage .book-cover-content .big-symbol {
+
+    color: #b28e5d;
+}
+
+#bookStage .book-cover-content p {
+
+    color: #9d795d;
+}
+
+
+/* 书页中的照片 */
+
+#bookStage img.book-entry-image {
+
+    object-fit: contain;
+
+    aspect-ratio: 9 / 11;
+
+    border: 1px solid #cda777;
+
+    background: transparent;
+
+    border-radius: 5px;
+}
+
+
+/* 保留原本的翻页动画 */
+
+#bookStage .book-page.flip-next,
+#bookStage .book-page.flip-prev {
+
+    backface-visibility: hidden;
+}
+
+
+/* 翻页按钮 */
+
+#bookStage .book-controls {
+
+    margin-top: 15px;
+
+    gap: 12px;
+}
+
+
+/* ==========================================
+   16 · 底部
+========================================== */
+
+body > .footer {
+
+    background: #171c19;
+
+    color: #d8b47c;
+
+    border-style: solid;
+    border-color: transparent;
+
+    border-width: 40px 15px 13px;
+
+    border-image:
+        url("./photo/footer-outer-frame.png")
+        156 55 42 55 stretch;
+
+    padding: 15px 20px 25px;
+}
+
+
+/* ==========================================
+   17 · 平板适配
+========================================== */
+
+@media (max-width: 1249px) {
+
+    #navbar {
+
+        grid-template-columns: 1fr auto;
+
+        gap: 10px;
+    }
+
+    #navbar .nav-actions {
+
+        grid-column: 2;
+
+        grid-row: 1;
+    }
+
+    #navbar .nav-links {
+
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        flex-wrap: wrap;
+
+        gap: 8px 16px;
+    }
+
+    #navbar .nav-links > li {
+
+        flex: 0 0 auto;
+
+        height: auto;
+    }
+
+    #navbar .nav-links > li > a {
+
+        position: static;
+
+        aspect-ratio: auto;
+
+        background: none;
+
+        padding: 4px;
+
+        color: #65432e !important;
+
+        animation: none;
+
+        text-shadow: none;
+
+        font-size: 13px;
+    }
+
+    #navbar.scrolled .nav-links > li > a,
+    body.senior-mode #navbar .nav-links > li > a {
+
+        color: #fff9ed !important;
+    }
+
+    #navbar .dh-memory-ribbon {
+
+        top: 100%;
+
+        max-height: 50vh;
+    }
+
+    header.hero {
+
+        padding-top: 45px !important;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .workspace {
+
+        grid-template-columns: 1fr;
+    }
+
+    #workStage .sidebar {
+
+        position: static;
+    }
+
+}
+
+
+/* ==========================================
+   18 · 手机适配
+========================================== */
+
+@media (max-width: 700px) {
+
+    header.hero {
+
+        padding: 38px 5% 20px !important;
+    }
+
+    .dh-memory-title-frame {
+
+        margin-top: 40px;
+
+        padding: 48px 14% 40px;
+    }
+
+    header.hero h1,
+    html[lang^="zh"] header.hero h1 {
+
+        font-size: clamp(28px, 6vw, 42px);
+    }
+
+    header.hero .eyebrow {
+
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+    }
+
+    header.hero p {
+
+        font-size: 13px;
+    }
+
+    header.hero .hero-actions a {
+
+        font-size: 12px;
+
+        padding: 10px 16px;
+    }
+
+    main.page {
+
+        width: 94%;
+
+        padding-top: 20px;
+    }
+
+    #workStage,
+    #bookStage {
+
+        padding: 25px 14px;
+    }
+
+    #memoryEditor,
+    #workStage .sidebar {
+
+        border-width: 20px !important;
+
+        padding: 8px !important;
+    }
+
+    #memoryEditor .remix {
+
+        border-width: 17px !important;
+
+        padding: 8px 5px;
+    }
+
+    .form-grid,
+    .remix-controls,
+    .poster-layout {
+
+        grid-template-columns: 1fr;
+    }
+
+    .memory-item {
+
+        border-width: 12px !important;
+    }
+
+    #bookStage .book-page,
+    #bookStage .book-page:has(.book-cover-content) {
+
+        border-width: 20px !important;
+
+        padding: 12px 8px !important;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #navbar {
+
+        grid-template-columns: 1fr;
+
+        justify-items: center;
+
+        padding: 10px 3%;
+    }
+
+    #navbar .logo,
+    #navbar .nav-actions,
+    #navbar .nav-links {
+
+        grid-column: 1;
+
+        grid-row: auto;
+    }
+
+    #navbar .nav-links {
+
+        gap: 5px 10px;
+    }
+
+    #navbar .nav-actions {
+
+        flex-wrap: wrap;
+    }
+
+    #navbar .logo {
+
+        font-size: 28px;
+    }
+
+    #navbar .lang-btn,
+    #navbar .senior-button {
+
+        min-height: 36px;
+
+        padding: 6px 9px;
+    }
+
+    #navbar .dh-memory-ribbon {
+
+        position: fixed;
+
+        top: var(--memory-nav-height, 170px);
+
+        left: 50%;
+    }
+
+    .dh-stage-inner {
+
+        gap: 6px;
+    }
+
+    .dh-stage-link {
+
+        padding: 10px 4px;
+    }
+
+}
+
+
+/* 减少动画模式 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #navbar .nav-links > li > a {
+
+        animation: none;
+    }
+
+}
+
+
+/* 保留原本 PDF 导出效果 */
+
+@media print {
+
+    body {
+
+        padding-top: 0 !important;
+    }
+
+    body::before {
+
+        display: none !important;
+    }
+
+}
+
+</style>
+
+
+
+<script>
+
+(function () {
+
+    "use strict";
+
+
+    /* ==========================================
+       01 · 初始化
+    ========================================== */
+
+    const nav = document.getElementById("navbar");
+
+    const menu = nav?.querySelector(".nav-links");
+
+    const hero = document.querySelector(
+        "header.hero .hero-inner"
+    );
+
+    if (!nav || !menu || !hero) return;
+
+    if (nav.dataset.dhMemoryVisual) return;
+
+    nav.dataset.dhMemoryVisual = "true";
+
+
+    /* ==========================================
+       02 · 添加标题框
+    ========================================== */
+
+    const frame = hero.firstElementChild;
+
+    frame.classList.add("dh-memory-title-frame");
+
+
+    /* 莲花图片 */
+
+    const ornament = document.createElement("img");
+
+    ornament.src = "./photo/ticket-divider.png";
+
+    ornament.className =
+        "dh-memory-title-ornament";
+
+    ornament.alt = "";
+
+    ornament.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    frame.prepend(ornament);
+
+
+    /* 将功能按钮移到标题框下方 */
+
+    const actions = frame.querySelector(
+        ".hero-actions"
+    );
+
+    if (actions) {
+
+        frame.after(actions);
+
+    }
+
+
+    /* ==========================================
+       03 · 三语导航
+    ========================================== */
+
+    const HOME = "./Dunhuang Improve.html";
+
+
+    function language() {
+
+        const lang =
+            document.documentElement.lang.toLowerCase();
+
+        if (lang.startsWith("zh")) return "zh";
+
+        if (lang.startsWith("ms")) return "ms";
+
+        return "en";
+
+    }
+
+
+    function languageIndex() {
+
+        return {
+
+            en: 0,
+
+            zh: 1,
+
+            ms: 2
+
+        }[language()];
+
+    }
+
+
+    function homeURL(section, action = "") {
+
+        return HOME
+
+            + "?lang=" + language()
+
+            + (
+
+                action
+
+                    ? "&dhNav=" + encodeURIComponent(action)
+
+                    : ""
+
+            )
+
+            + "#" + section;
+
+    }
+
+
+    function pageURL(page) {
+
+        return page + "?lang=" + language();
+
+    }
+
+
+    /* ==========================================
+       04 · 飘带菜单资料
+    ========================================== */
+
+    const menus = {
+
+        navExplore: [
+
+            [
+                "Cultural History",
+                "历史文化",
+                "Sejarah Budaya",
+                "history"
+            ],
+
+            [
+                "Adventure",
+                "沙漠探险",
+                "Pengembaraan",
+                "adventure"
+            ],
+
+            [
+                "Nature",
+                "自然风光",
+                "Alam Semula Jadi",
+                "nature"
+            ],
+
+            [
+                "Gastronomy",
+                "敦煌美食",
+                "Gastronomi",
+                "food"
+            ],
+
+            [
+                "Cultural Experiences",
+                "文化体验",
+                "Pengalaman Budaya",
+                "experience"
+            ]
+
+        ],
+
+        navJourney: [
+
+            [
+                "Ticket Booking",
+                "门票预约",
+                "Tempahan Tiket",
+                "./ticket improve.html"
+            ],
+
+            [
+                "Transport Guide",
+                "交通指南",
+                "Panduan Pengangkutan",
+                "./transport improve.html"
+            ],
+
+            [
+                "Accommodation",
+                "住宿推荐",
+                "Penginapan",
+                "./accommodation improve.html"
+            ],
+
+            [
+                "Best Season",
+                "最佳季节",
+                "Musim Terbaik",
+                "./season improve.html"
+            ],
+
+            [
+                "Travel Strategy",
+                "旅行攻略",
+                "Strategi Perjalanan",
+                "./strategy.html"
+            ],
+
+            [
+                "Check-in",
+                "敦煌打卡",
+                "Daftar Masuk",
+                "./checkin.html"
+            ],
+
+            [
+                "Travel Memories",
+                "旅行回忆",
+                "Kenangan Perjalanan",
+                "#memoryTop"
+            ]
+
+        ],
+
+        navStories: [
+
+            [
+                "Nine-Colored Deer",
+                "九色鹿的传说",
+                "Rusa Sembilan Warna",
+                "story-0"
+            ],
+
+            [
+                "Flying Apsaras",
+                "飞天的极乐世界",
+                "Apsara Terbang",
+                "story-1"
+            ],
+
+            [
+                "Library Cave",
+                "藏经洞的发现",
+                "Gua Manuskrip",
+                "story-2"
+            ]
+
+        ],
+
+        navFAQ: [
+
+            [
+                "Location",
+                "敦煌位置",
+                "Lokasi",
+                "faq-0"
+            ],
+
+            [
+                "Attractions",
+                "推荐景点",
+                "Tarikan",
+                "faq-1"
+            ],
+
+            [
+                "Best Time to Visit",
+                "最佳旅游时间",
+                "Masa Terbaik",
+                "faq-2"
+            ],
+
+            [
+                "Historical Significance",
+                "历史意义",
+                "Kepentingan Sejarah",
+                "faq-3"
+            ],
+
+            [
+                "Ticket Reservations",
+                "门票预约",
+                "Tempahan Tiket",
+                "faq-4"
+            ]
+
+        ]
+
+    };
+
+
+    const sections = {
+
+        navHome: "home",
+
+        navExplore: "experiences",
+
+        navJourney: "journey",
+
+        navStories: "stories",
+
+        navFAQ: "faq",
+
+        navAbout: "about"
+
+    };
+
+
+    document.querySelector(
+        "header.hero"
+    ).id = "memoryTop";
+
+
+    /* ==========================================
+       05 · 更新导航文字和跳转
+    ========================================== */
+
+    function updateMemoryVisual() {
+
+        const lang = language();
+
+        const i = languageIndex();
+
+
+        /* 原本已有旅人说灯笼，不重复添加 */
+
+        for (const li of menu.children) {
+
+            const link = li.querySelector(
+                ":scope > a"
+            );
+
+            if (!link) continue;
+
+
+            /* Memories 使用 data-i */
+
+            const key = link.dataset.i;
+
+
+            if (key && sections[key]) {
+
+                link.href = key === "navAbout"
+
+                    ? pageURL("./about improve.html")
+
+                    : homeURL(sections[key]);
+
+            }
+
+
+            if (key && menus[key]) {
+
+                let ribbon = li.querySelector(
+                    ".dh-memory-ribbon"
+                );
+
+
+                if (!ribbon) {
+
+                    ribbon = document.createElement("div");
+
+                    ribbon.className =
+                        "dh-memory-ribbon";
+
+                    ribbon.id =
+                        "dh-memory-ribbon-" + key;
+
+                    li.append(ribbon);
+
+                    link.setAttribute(
+                        "aria-controls",
+                        ribbon.id
+                    );
+
+                    link.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+
+                    function openRibbon() {
+
+                        li.classList.remove(
+                            "dh-ribbon-closed"
+                        );
+
+                        link.setAttribute(
+                            "aria-expanded",
+                            "true"
+                        );
+
+                    }
+
+
+                    function closeRibbon() {
+
+                        link.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    }
+
+
+                    li.addEventListener(
+                        "mouseenter",
+                        openRibbon
+                    );
+
+                    li.addEventListener(
+                        "focusin",
+                        openRibbon
+                    );
+
+                    li.addEventListener(
+                        "mouseleave",
+                        closeRibbon
+                    );
+
+                    li.addEventListener(
+
+                        "focusout",
+
+                        function (event) {
+
+                            if (!li.contains(event.relatedTarget)) {
+
+                                closeRibbon();
+
+                            }
+
+                        }
+
+                    );
+
+
+                    li.addEventListener(
+
+                        "keydown",
+
+                        function (event) {
+
+                            if (event.key === "Escape") {
+
+                                link.focus();
+
+                                li.classList.add(
+                                    "dh-ribbon-closed"
+                                );
+
+                                closeRibbon();
+
+                            }
+
+                        }
+
+                    );
+
+                }
+
+
+                ribbon.replaceChildren();
+
+
+                for (const item of menus[key]) {
+
+                    const a = document.createElement("a");
+
+                    a.textContent = item[i];
+
+                    a.href = key === "navJourney"
+
+                        ? (
+
+                            item[3] === "#memoryTop"
+
+                                ? "#memoryTop"
+
+                                : pageURL(item[3])
+
+                        )
+
+                        : homeURL(
+                            sections[key],
+                            item[3]
+                        );
+
+
+                    if (item[3] === "#memoryTop") {
+
+                        a.setAttribute(
+                            "aria-current",
+                            "page"
+                        );
+
+                    }
+
+
+                    a.addEventListener(
+
+                        "click",
+
+                        function () {
+
+                            li.classList.add(
+                                "dh-ribbon-closed"
+                            );
+
+                            link.setAttribute(
+                                "aria-expanded",
+                                "false"
+                            );
+
+                            a.blur();
+
+                        }
+
+                    );
+
+                    ribbon.append(a);
+
+                }
+
+            }
+
+        }
+
+
+        /* Logo */
+
+        nav.querySelector(".logo").href =
+            homeURL("home");
+
+
+        /* 保持原有主页按钮 */
+
+        const floating = document.querySelector(
+            ".dh-floating-home"
+        );
+
+        if (floating) {
+
+            floating.href = homeURL("home");
+
+        }
+
+
+        /* 标题上方小字三语切换 */
+
+        const eyebrow = frame.querySelector(
+            ".eyebrow"
+        );
+
+        if (eyebrow) {
+
+            eyebrow.textContent = [
+
+                "DUNHUANG · MEMORY COLLECTION",
+
+                "敦煌 · 旅行回忆",
+
+                "DUNHUANG · KOLEKSI KENANGAN"
+
+            ][i];
+
+        }
+
+
+        /* 去掉原标题强制换行 */
+
+        frame.querySelectorAll(
+            "h1 br"
+        ).forEach(function (br) {
+
+            br.replaceWith(
+
+                document.createTextNode(
+                    lang === "zh" ? "" : " "
+                )
+
+            );
+
+        });
+
+
+        /* 返回 Check-in 按钮 */
+
+        const backButton = document.querySelector(
+            'header.hero [data-i="backCheckin"]'
+        );
+
+        if (backButton) {
+
+            backButton.href =
+                pageURL("./checkin.html");
+
+        }
+
+    }
+
+
+    /* ==========================================
+       06 · 导航高度自动适应
+    ========================================== */
+
+    function updateHeaderSize() {
+
+        const height = nav.offsetHeight;
+
+        document.documentElement.style.setProperty(
+
+            "--memory-nav-height",
+
+            height + "px"
+
+        );
+
+        document.documentElement.style.scrollPaddingTop =
+            (
+                height
+                + (innerWidth >= 1250 ? 75 : 18)
+            ) + "px";
+
+    }
+
+    function updateScroll() {
+        nav.classList.toggle(
+            "scrolled",
+            scrollY > 30
+        );
+    }
+
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(
+            updateHeaderSize
+        ).observe(nav);
+
+    }
+
+    window.addEventListener(
+        "resize",
+        updateHeaderSize
+    );
+
+    window.addEventListener(
+        "scroll",
+        updateScroll,
+        { passive: true }
+    );
+
+    /* ==========================================
+       07 · 自动同步语言
+    ========================================== */
+    new MutationObserver(
+        updateMemoryVisual
+    ).observe(
+        document.documentElement,
+        {
+            attributes: true,
+            attributeFilter: ["lang"]
+        }
+    );
+
+    nav.querySelectorAll(".lang-btn").forEach(
+        function (button) {
+            button.addEventListener(
+                "click",
+                function () {
+                    queueMicrotask(updateMemoryVisual);
+                }
+            );
+        }
+    );
+
+
+    /* 初始化 */
+
+    updateMemoryVisual();
+    updateHeaderSize();
+    updateScroll();
+})();
+
+</script>
+<style>
+
+/* Memories · 旅行挂坠 */
+
+.dh-memory-pendants {
+
+    position: fixed;
+
+    top: max(
+        95px,
+        calc(var(--memory-nav-height, 90px) + 5px)
+    );
+
+    right: 30px;
+
+    z-index: 950;
+
+    width: 135px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 28px;
+}
+
+
+/* 上方挂坠 */
+
+.dh-memory-pendant {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 135px;
+
+    text-decoration: none;
+
+    transform-origin: top center;
+
+    animation:
+        dhMemoryPendantSwing 5s ease-in-out infinite;
+}
+
+
+/* 顶部圆孔 */
+
+.dh-memory-pendant-knot {
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+
+    background: #b58c65;
+
+    border: 2px solid #f5dcb8;
+
+    box-shadow: 0 2px 5px #0002;
+}
+
+
+/* 挂绳 */
+
+.dh-memory-pendant-string {
+
+    width: 2px;
+    height: 58px;
+
+    background: linear-gradient(
+        to bottom,
+        #c39a71,
+        #956544
+    );
+
+    box-shadow: 1px 0 2px #0002;
+}
+
+
+/* 圆形按钮 */
+
+.dh-memory-pendant-circle {
+
+    box-sizing: border-box;
+
+    width: 130px;
+    height: 130px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 10px;
+
+    border: 5px double #ba8c62;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #fffaf1,
+        #f1dfc6
+    );
+
+    color: #674332;
+
+    box-shadow:
+
+        0 0 0 3px rgba(255,244,227,.65),
+
+        0 9px 24px rgba(69,39,26,.2);
+
+    transition:
+
+        transform .3s,
+
+        background .3s,
+
+        box-shadow .3s;
+}
+
+
+/* 下方的圆球 */
+
+.dh-memory-pendant-strategy {
+
+    text-decoration: none;
+}
+
+.dh-memory-pendant-strategy
+.dh-memory-pendant-circle {
+
+    width: 120px;
+    height: 120px;
+}
+
+
+/* 星星 */
+
+.dh-memory-pendant-star {
+
+    font-size: 20px;
+    line-height: 1;
+
+    color: #ad8055;
+}
+
+
+/* 标题 */
+
+.dh-memory-pendant-label {
+
+    font-family:
+        "Noto Serif SC",
+        "Cormorant Garamond",
+        serif;
+
+    font-weight: 700;
+    font-size: 15px;
+
+    white-space: pre-line;
+
+    text-align: center;
+    line-height: 1.5;
+}
+
+
+/* 小标题 */
+
+.dh-memory-pendant-subtitle {
+
+    font-family:
+        "DM Sans",
+        "Noto Sans SC",
+        sans-serif;
+
+    font-size: 10px;
+
+    color: #96583f;
+}
+
+
+/* 箭头 */
+
+.dh-memory-pendant-arrow {
+
+    color: #96583f;
+
+    font-size: 17px;
+
+    line-height: 1;
+}
+
+
+/* Hover */
+
+.dh-memory-pendant:hover {
+
+    animation-play-state: paused;
+}
+
+.dh-memory-pendants a:hover
+.dh-memory-pendant-circle {
+
+    transform: translateY(-5px) scale(1.04);
+
+    background: #f8e5ca;
+
+    box-shadow:
+
+        0 0 0 4px rgba(255,244,227,.8),
+
+        0 14px 30px rgba(69,39,26,.3);
+}
+
+.dh-memory-pendants a:focus-visible {
+
+    outline: 3px solid #96583f;
+    outline-offset: 5px;
+
+    border-radius: 50%;
+}
+
+@keyframes dhMemoryPendantSwing {
+
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+
+}
+
+
+/* 三语字体 */
+
+html:lang(en) .dh-memory-pendant-label,
+html:lang(ms) .dh-memory-pendant-label {
+
+    font-size: 13px;
+}
+
+
+/* 长辈模式 */
+
+body.senior-mode .dh-memory-pendant-label {
+
+    font-size: 17px;
+}
+
+
+/* 手机端 */
+
+@media (max-width: 700px),
+       (max-height: 720px) {
+
+    .dh-memory-pendants {
+
+        position: relative;
+
+        top: auto;
+        right: auto;
+
+        width: 100%;
+
+        margin: 15px auto 25px;
+
+        flex-direction: row;
+
+        justify-content: center;
+        align-items: flex-end;
+
+        gap: 20px;
+    }
+
+    .dh-memory-pendant {
+
+        width: 110px;
+    }
+
+    .dh-memory-pendant-string {
+
+        height: 25px;
+    }
+
+    .dh-memory-pendant-circle,
+    .dh-memory-pendant-strategy
+    .dh-memory-pendant-circle {
+
+        width: 110px;
+        height: 110px;
+    }
+
+    .dh-memory-pendant-label {
+
+        font-size: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dh-memory-pendant {
+
+        animation: none;
+    }
+
+}
+
+</style>
+
+
+<div class="dh-memory-pendants"
+     id="dhMemoryPendants">
+
+
+    <!-- 上方：返回 Check-in -->
+
+    <a href="./checkin.html"
+       class="dh-memory-pendant"
+       id="dhMemoryGoCheckin">
+
+        <span class="dh-memory-pendant-knot"></span>
+
+        <span class="dh-memory-pendant-string"></span>
+
+        <span class="dh-memory-pendant-circle">
+
+            <span class="dh-memory-pendant-star">
+                ✧
+            </span>
+
+            <span class="dh-memory-pendant-label"
+                  id="dhMemoryCheckinLabel"></span>
+
+            <span class="dh-memory-pendant-subtitle"
+                  id="dhMemoryCheckinSubtitle"></span>
+
+            <span class="dh-memory-pendant-arrow">
+                ↗
+            </span>
+
+        </span>
+
+    </a>
+
+
+    <!-- 下方：返回 Strategy -->
+
+    <a href="./strategy.html"
+       class="dh-memory-pendant-strategy"
+       id="dhMemoryGoStrategy">
+
+        <span class="dh-memory-pendant-circle">
+
+            <span class="dh-memory-pendant-star">
+                ✧
+            </span>
+
+            <span class="dh-memory-pendant-label"
+                  id="dhMemoryStrategyLabel"></span>
+
+            <span class="dh-memory-pendant-arrow">
+                ↗
+            </span>
+
+        </span>
+
+    </a>
+
+</div>
+
+
+<script>
+
+(function () {
+
+    const group = document.getElementById(
+        "dhMemoryPendants"
+    );
+
+    const stage = document.querySelector(
+        ".dh-stage-nav"
+    );
+
+    if (group && stage) {
+
+        stage.before(group);
+    }
+
+
+    const translations = {
+
+        zh: {
+
+            checkin: "返回我的\n旅行打卡",
+
+            subtitle: "前往 Check-in",
+
+            strategy: "返回我的\n旅行攻略"
+
+        },
+
+        en: {
+
+            checkin: "Back to\nMy Check-in",
+
+            subtitle: "Go to Check-in",
+
+            strategy: "Back to\nMy Travel Guide"
+
+        },
+
+        ms: {
+
+            checkin: "Kembali ke\nDaftar Masuk",
+
+            subtitle: "Ke Check-in",
+
+            strategy: "Kembali ke\nPanduan Saya"
+
+        }
+
+    };
+
+
+    function updateLanguage() {
+
+        const lang = document.documentElement.lang;
+
+        const code = lang.startsWith("zh")
+
+            ? "zh"
+
+            : lang.startsWith("ms")
+
+                ? "ms"
+
+                : "en";
+
+
+        const t = translations[code];
+
+        document.getElementById(
+            "dhMemoryCheckinLabel"
+        ).textContent = t.checkin;
+
+
+        document.getElementById(
+            "dhMemoryCheckinSubtitle"
+        ).textContent = t.subtitle;
+
+
+        document.getElementById(
+            "dhMemoryStrategyLabel"
+        ).textContent = t.strategy;
+
+
+        document.getElementById(
+            "dhMemoryGoCheckin"
+        ).href = "./checkin.html?lang=" + code;
+
+
+        document.getElementById(
+            "dhMemoryGoStrategy"
+        ).href = "./strategy.html?lang=" + code;
+
+    }
+
+
+    new MutationObserver(
+
+        updateLanguage
+
+    ).observe(
+
+        document.documentElement,
+
+        {
+
+            attributes: true,
+
+            attributeFilter: ["lang"]
+
+        }
+
+    );
+
+
+    updateLanguage();
+
+})();
+
+</script>
+<style>
+
+/* ==========================================
+   DUNHUANG · MEMORY BOOK COVER
+========================================== */
+
+/* 移除之前的书页装饰背景 */
+
+#bookStage .book-page,
+#dhMemoryPrintRoot .book-page {
+    position: relative;
+    isolation: isolate;
+
+    background: #f8efe1 !important;
+    background-image: none !important;
+}
+
+/* 去掉旧的装饰边框 */
+
+.book-page:has(.dh-book-front)::before,
+.book-page:has(.dh-book-front)::after,
+.book-page:has(.dh-book-paper)::before,
+.book-page:has(.dh-book-paper)::after {
+    display: none !important;
+}
+
+
+/* ==========================================
+   01 · 完整封面
+========================================== */
+
+#bookStage .book-page:has(.dh-book-front) {
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: hidden;
+}
+
+.dh-book-front {
+    position: relative;
+
+    width: 100%;
+    overflow: hidden;
+
+    container-type: inline-size;
+}
+
+/* 地图封面原始比例 */
+
+.dh-book-front.map {
+    aspect-ratio: 1121 / 1403;
+}
+
+/* 手账封面原始比例 */
+
+.dh-book-front.scrapbook {
+    aspect-ratio: 1151 / 1367;
+}
+
+.dh-book-cover-art {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    display: block;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   02 · 封面文字
+========================================== */
+
+.dh-book-front-meta {
+    position: absolute;
+
+    top: 7%;
+    left: 10%;
+    right: 10%;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: clamp(7px, 2cqi, 12px);
+    letter-spacing: 1px;
+    color: #805638;
+}
+
+.dh-book-front-text {
+    position: absolute;
+
+    left: 12%;
+    right: 12%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 8px;
+}
+
+/* 地图版文字放在金色框中 */
+
+.dh-book-front.map .dh-book-front-text {
+    top: 44%;
+    bottom: 29%;
+}
+
+/* 手账版文字放在照片下方 */
+
+.dh-book-front.scrapbook .dh-book-front-text {
+    top: 72%;
+    bottom: 8%;
+}
+
+.dh-book-front-text h2 {
+    margin: 0;
+
+    font-family: var(--serif);
+    font-size: clamp(20px, 6.6cqi, 42px);
+    font-weight: 600;
+    line-height: 1.12;
+
+    color: #633f2c;
+    letter-spacing: 0;
+}
+
+.dh-book-front-text p {
+    margin: 0;
+
+    font-size: clamp(9px, 2.35cqi, 14px);
+    line-height: 1.5;
+
+    color: #76543b;
+}
+
+.dh-book-front-text .overline {
+    font-size: clamp(7px, 1.8cqi, 11px);
+    letter-spacing: 1px;
+    color: #805638;
+}
+
+
+/* ==========================================
+   03 · 内页背景
+========================================== */
+
+.dh-book-paper {
+    position: absolute !important;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    /* 内页背景的透明度 */
+
+    opacity: 0.18;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 保证照片和文字在背景上方 */
+
+.book-page:has(.dh-book-paper)
+> :not(.dh-book-paper) {
+    position: relative;
+    z-index: 1;
+}
+
+#bookStage .book-page:has(.dh-book-paper) {
+    padding: 36px 40px !important;
+}
+
+#bookStage img.book-entry-image {
+    display: block;
+
+    width: 100%;
+    height: auto !important;
+
+    aspect-ratio: auto !important;
+
+    object-fit: contain !important;
+
+    margin: 24px auto;
+
+    background: transparent;
+}
+
+
+/* ==========================================
+   04 · 手机适配
+========================================== */
+
+@media (max-width: 640px) {
+
+    #bookStage .book-page:has(.dh-book-paper) {
+        padding: 24px 20px !important;
+    }
+
+    .dh-book-front-text {
+        gap: 5px;
+    }
+
+}
+
+
+/* ==========================================
+   05 · PDF 导出保留封面背景
+========================================== */
+
+@media print {
+
+    #dhMemoryPrintRoot .book-page:has(.dh-book-front) {
+        padding: 0 !important;
+    }
+
+    .dh-book-front,
+    .dh-book-paper {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+}
+
+</style>
+<style>
+
+/* ==========================================
+   DUNHUANG · UNIFIED BOTTOM BANNER
+========================================== */
+
+.dh-unified-bottom-banner {
+
+    box-sizing: border-box;
+
+    width: min(1450px, 92%);
+    margin: 0 auto 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: #171c19;
+    color: #fff9ed;
+
+    border-style: solid;
+    border-color: transparent;
+    border-radius: 0;
+
+    border-width: 66px 18px 15px;
+
+    border-image:
+        url("./photo/footer-outer-frame.png")
+        156 55 42 55 stretch;
+
+    padding: 14px 18px 20px;
+
+}
+
+
+/* 标题 */
+
+.dh-unified-bottom-banner h3 {
+
+    font-family:
+        "Cormorant Garamond",
+        "Noto Serif SC",
+        serif;
+
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    margin: 0 0 8px;
+
+    color: #fff9ed;
+
+}
+
+
+/* 说明文字 */
+
+.dh-unified-bottom-banner p {
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin: 0;
+
+    color: #dfd7c9;
+
+}
+
+
+/* 跳转按钮 */
+
+.dh-unified-bottom-banner a {
+
+    flex-shrink: 0;
+
+    padding: 13px 17px;
+
+    border: 1px solid #d8b47c88;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #d8b47c;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.25s ease;
+
+}
+
+.dh-unified-bottom-banner a:hover {
+
+    color: #171c19;
+    background: #d8b47c;
+
+}
+
+
+/* ==========================================
+   UNIFIED FOOTER
+========================================== */
+
+body > footer.footer.dh-unified-footer {
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    box-sizing: border-box;
+
+    margin: 0 !important;
+    padding: 27px 20px !important;
+
+    background: #171c19 !important;
+    background-image: none !important;
+
+    border: none !important;
+    border-image: none !important;
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    color: #d8b47c !important;
+
+    text-align: center;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+}
+
+
+/* 移除 Memories 原来的 Footer 装饰 */
+
+body > footer.footer.dh-unified-footer::before,
+body > footer.footer.dh-unified-footer::after {
+
+    display: none !important;
+    content: none !important;
+
+}
+
+
+/* 手机适配 */
+
+@media (max-width: 640px) {
+
+    .dh-unified-bottom-banner {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        border-width: 40px 12px 12px;
+
+        padding: 12px 14px 16px;
+
+        margin-bottom: 35px;
+
+    }
+
+    .dh-unified-bottom-banner h3 {
+
+        font-size: 25px;
+
+    }
+
+}
+
+@media print {
+
+    .dh-unified-bottom-banner,
+    .dh-unified-footer {
+
+        display: none !important;
+
+    }
+
+}
+
+</style>
+
+
+<script>
+
+(function () {
+
+    const footer = document.querySelector(
+        "body > footer.footer"
+    );
+
+    if (!footer) return;
+
+    footer.classList.add("dh-unified-footer");
+
+    /* 自动识别当前页面 */
+
+    const isStrategy = Boolean(
+        document.getElementById("planner")
+    );
+
+    const isMemories = Boolean(
+        document.getElementById("memoryEditor")
+    );
+
+    if (!isStrategy && !isMemories) return;
+
+
+    /* 防止重复添加 */
+
+    if (
+        document.getElementById(
+            "dhUnifiedBottomBanner"
+        )
+    ) return;
+
+
+    /* 创建独立引导框 */
+
+    const banner = document.createElement("section");
+
+    banner.id = "dhUnifiedBottomBanner";
+    banner.className = "dh-unified-bottom-banner";
+
+    banner.innerHTML = `
+
+        <div>
+            <h3 id="dhBottomTitle"></h3>
+            <p id="dhBottomDesc"></p>
+        </div>
+
+        <a id="dhBottomLink"
+           href="./checkin.html">
+        </a>
+
+    `;
+
+    footer.before(banner);
+
+
+    /* 三语内容 */
+
+    const content = {
+
+        strategy: {
+
+            zh: [
+                "准备好开启你的敦煌之旅了吗？",
+                "带着你的专属旅行攻略，开启属于自己的敦煌旅程。",
+                "前往旅行打卡 ↗"
+            ],
+
+            en: [
+                "Ready to begin your Dunhuang journey?",
+                "Take your personal travel plan and start exploring Dunhuang.",
+                "GO TO CHECK-IN ↗"
+            ],
+
+            ms: [
+                "Bersedia untuk memulakan perjalanan ke Dunhuang?",
+                "Bawa rancangan perjalanan anda dan mulakan pengembaraan.",
+                "PERGI KE CHECK-IN ↗"
+            ]
+
+        },
+
+        memories: {
+
+            zh: [
+                "旅程结束，回忆未完。",
+                "返回旅行打卡，继续补充属于你的敦煌故事。",
+                "返回旅行打卡 ↗"
+            ],
+
+            en: [
+                "The journey ends, but memories remain.",
+                "Return to check-in and revisit your Dunhuang experiences.",
+                "BACK TO CHECK-IN ↗"
+            ],
+
+            ms: [
+                "Perjalanan berakhir, tetapi kenangan kekal.",
+                "Kembali ke check-in untuk mengimbau pengalaman anda.",
+                "KEMBALI KE CHECK-IN ↗"
+            ]
+
+        }
+
+    };
+
+
+    function updateBottomLanguage() {
+
+        const rawLanguage =
+            document.documentElement.lang.toLowerCase();
+
+        const lang = rawLanguage.startsWith("zh")
+            ? "zh"
+            : rawLanguage.startsWith("ms")
+                ? "ms"
+                : "en";
+
+        const page = isStrategy
+            ? "strategy"
+            : "memories";
+
+        const words = content[page][lang];
+
+        document.getElementById(
+            "dhBottomTitle"
+        ).textContent = words[0];
+
+        document.getElementById(
+            "dhBottomDesc"
+        ).textContent = words[1];
+
+        const link = document.getElementById(
+            "dhBottomLink"
+        );
+
+        link.textContent = words[2];
+
+        link.href = "./checkin.html?lang=" + lang;
+
+    }
+
+    updateBottomLanguage();
+
+    new MutationObserver(
+        updateBottomLanguage
+    ).observe(document.documentElement, {
+
+        attributes: true,
+        attributeFilter: ["lang"]
+
+    });
+
+})();
+
+</script>
+</body>
+</html>
